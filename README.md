@@ -6,7 +6,7 @@ This documentation is organized around the real ProtVis workflow rather than iso
 
 ## Documentation baseline
 
-The current cookbook targets **ProtVis 0.7.9 (`dev`)**, checked on **2026-09-13** against the current `dev` implementation. ProtVis is evolving quickly, so interface labels and defaults may change between releases. The current source code is the authoritative reference when a discrepancy is found.
+The current cookbook targets **ProtVis 0.0.1 (`dev`)**, checked on **2026-09-13** against the current `dev` implementation. ProtVis is evolving quickly, so interface labels and defaults may change between releases. The current source code is the authoritative reference when a discrepancy is found.
 
 Recent workflow changes covered by this edition include the conditional **Search** route for Raw/mzML projects, bundled Sage support on Windows, Sage staging/finalization in `ProtVis_dataset`, the data-source-independent `Step2_remove_unreliable_peptide.rda` handoff to **Correct Noise**, recovery of completed Sage outputs, and duplicate-run protection for long-running GUI actions.
 

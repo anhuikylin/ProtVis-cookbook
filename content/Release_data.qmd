@@ -46,5 +46,5 @@ Keep the exact quantitative input used for inference, sample metadata, statistic
 Do not use screenshots as the only copy of a scientific result.
 
 ::: {.callout-tip}
-Record both **ProtVis 0.9.1** and the exact git commit used for the final analysis, because the `dev` branch is actively changing.
+Record both **ProtVis 0.0.1** and the exact git commit used for the final analysis, because the `dev` branch is actively changing.
 :::

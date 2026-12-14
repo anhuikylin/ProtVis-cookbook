@@ -1,6 +1,6 @@
 ---
 title: "Installation"
-description: "Install ProtVis 0.9.1 from the active development repository and verify Sage, FragPipe and optional analysis components."
+description: "Install ProtVis 0.0.1 from the active development repository and verify Sage, FragPipe and optional analysis components."
 ---
 
 ## Recommended environment
@@ -8,7 +8,7 @@ description: "Install ProtVis 0.9.1 from the active development repository and v
 ProtVis is an R package with a Shiny interface and headless backend. Use a recent R installation and a writable package library. On Windows, Rtools may be required when a dependency must be compiled from source.
 
 ::: {.callout-note}
-This cookbook follows **ProtVis 0.9.1** from **`anhuikylin/ProtVis@dev`**. The `dev` branch changes continuously, so record the installed package version and preferably the commit used for a final analysis.
+This cookbook follows **ProtVis 0.0.1** from **`anhuikylin/ProtVis@dev`**. The `dev` branch changes continuously, so record the installed package version and preferably the commit used for a final analysis.
 :::
 
 ## Clean installation
@@ -24,7 +24,7 @@ Verify:
 
 ```r
 packageVersion("ProtVis")
-# 0.9.1 for the current cookbook baseline
+# 0.0.1 for the current cookbook baseline
 ```
 
 ## Updating an existing installation

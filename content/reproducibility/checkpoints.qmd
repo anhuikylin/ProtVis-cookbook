@@ -5,7 +5,7 @@ description: "Save, inspect, restore and resume schema-v4 ProtVis projects while
 
 ## Two complementary recovery layers
 
-ProtVis 0.9.1 uses both **schema-v4 run history** and serialized **checkpoints/stage files**. The active `ProtVis_dataset` is authoritative; checkpoints make that state recoverable, while the append-only run registry preserves earlier executions even when they are no longer current.
+ProtVis 0.0.1 uses both **schema-v4 run history** and serialized **checkpoints/stage files**. The active `ProtVis_dataset` is authoritative; checkpoints make that state recoverable, while the append-only run registry preserves earlier executions even when they are no longer current.
 
 ![Checkpoint-aware analysis and recovery in ProtVis. Validated project states support resuming interrupted analyses and restarting from a selected stage.](../../images/protvis-checkpoint-recovery.svg){#fig-protvis-checkpoint-recovery fig-alt="Checkpoint-aware ProtVis workflow with saved project states, resume paths and node-level failure isolation." width="98%" fig-align="center"}
 

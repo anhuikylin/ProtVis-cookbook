@@ -1,6 +1,6 @@
 ---
 title: "ProtVis_dataset schema v4"
-description: "Understand the canonical S4 project object, append-only run registry, workflow graph, artifact index, assay registry and provenance model in ProtVis 0.9.1."
+description: "Understand the canonical S4 project object, append-only run registry, workflow graph, artifact index, assay registry and provenance model in ProtVis 0.0.1."
 ---
 
 ## Why ProtVis uses one project object

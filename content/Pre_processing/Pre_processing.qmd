@@ -13,7 +13,7 @@ Schema v4 appends every successful stage as a new run. The active matrix advance
 
 ## Source-aware defaults
 
-ProtVis 0.9.1 can resolve **Auto (source recommended)** settings. For MaxQuant, the archived-compatible preset is:
+ProtVis 0.0.1 can resolve **Auto (source recommended)** settings. For MaxQuant, the archived-compatible preset is:
 
 **replicate correction → log2(intensity × 1e7) → kNN (GUI seed 12345; engine defaults also apply) → sample-median normalization + historical row shift**
 

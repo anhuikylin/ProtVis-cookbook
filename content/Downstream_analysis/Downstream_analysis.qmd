@@ -5,7 +5,7 @@ description: "Move from project QC and observed transformed intensities to Recom
 
 ## Current analysis logic
 
-ProtVis 0.9.1 separates **visual/QC matrices** from the **default inferential matrix**. Overview/QC can use normalized data, but **Recommended DEP** deliberately analyzes the observed transformed Step4 matrix before imputation.
+ProtVis 0.0.1 separates **visual/QC matrices** from the **default inferential matrix**. Overview/QC can use normalized data, but **Recommended DEP** deliberately analyzes the observed transformed Step4 matrix before imputation.
 
 Recommended order:
 
