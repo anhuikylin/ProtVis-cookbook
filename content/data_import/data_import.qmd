@@ -5,7 +5,7 @@ description: "Choose the source-specific route that creates or restores the vali
 
 ## Source-aware input
 
-ProtVis 0.0.1 does not force every proteomics source through one parser. **Project init** records the source and then routes the project through the appropriate input/search step before all workflows converge on `ProtVis_dataset` schema v4.
+ProtVis 1.0.1 does not force every proteomics source through one parser. **Project init** records the source and then routes the project through the appropriate input/search step before all workflows converge on `ProtVis_dataset` schema v4.
 
 | Route | Source-specific step | Canonical outcome |
 |---|---|---|

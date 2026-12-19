@@ -13,7 +13,7 @@ description: "A practical, reproducible user guide for ProtVis proteomics analys
 
 ::: {.callout-note}
 ## Documentation version
-This edition is aligned to **ProtVis 0.0.1 on the `anhuikylin/ProtVis` `dev` branch**, reviewed on **2026-09-21**. ProtVis is under active development; this cookbook follows the current source and marks archived reproduction modes explicitly.
+This edition is aligned to **ProtVis 1.0.1 on the `anhuikylin/ProtVis` `dev` branch**. ProtVis is under active development; this cookbook follows the current source and marks archived reproduction modes explicitly.
 :::
 
 ## ProtVis at a glance

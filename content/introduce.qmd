@@ -1,6 +1,6 @@
 ---
 title: "Overview"
-description: "How the current ProtVis 0.0.1 workflow is organized around search/import, schema-v4 provenance and reproducible downstream analysis."
+description: "How the current ProtVis 1.0.1 workflow is organized around search/import, schema-v4 provenance and reproducible downstream analysis."
 ---
 
 ## What is ProtVis?

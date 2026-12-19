@@ -5,7 +5,7 @@ description: "Run standard GO/KEGG over-representation analysis or reproduce dir
 
 ## Two enrichment workspaces
 
-ProtVis 0.0.1 preserves the standard GO/KEGG workflow and adds a separate **Directional KEGG** reproduction workspace. They answer different questions and should not be mixed.
+ProtVis 1.0.1 preserves the standard GO/KEGG workflow and adds a separate **Directional KEGG** reproduction workspace. They answer different questions and should not be mixed.
 
 ## Standard GO/KEGG enrichment
 

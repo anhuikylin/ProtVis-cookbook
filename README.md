@@ -1,12 +1,12 @@
 # ProtVis Cookbook
 
-The **ProtVis Cookbook** is the user manual for [ProtVis](https://github.com/xuebinzhang-lab/ProtVis), an interactive proteomics and metaproteomics analysis platform.
+The **ProtVis Cookbook** is the user manual for [ProtVis](https://github.com/anhuikylin/ProtVis), an interactive proteomics and metaproteomics analysis platform.
 
 This documentation is organized around the real ProtVis workflow rather than isolated feature descriptions: project initialization, Raw/mzML + Sage search or tabular data input, preprocessing, quality assessment, differential abundance, functional interpretation, multi-omics, PTM analysis, release/export, and utility modules.
 
 ## Documentation baseline
 
-The current cookbook targets **ProtVis 0.0.1 (`dev`)**, checked on **2026-09-13** against the current `dev` implementation. ProtVis is evolving quickly, so interface labels and defaults may change between releases. The current source code is the authoritative reference when a discrepancy is found.
+The current cookbook targets **ProtVis 1.0.1 (`dev`)**. ProtVis is evolving quickly, so interface labels and defaults may change between releases. The current source code is the authoritative reference when a discrepancy is found.
 
 Recent workflow changes covered by this edition include the conditional **Search** route for Raw/mzML projects, bundled Sage support on Windows, Sage staging/finalization in `ProtVis_dataset`, the data-source-independent `Step2_remove_unreliable_peptide.rda` handoff to **Correct Noise**, recovery of completed Sage outputs, and duplicate-run protection for long-running GUI actions.
 

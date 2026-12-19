@@ -9,7 +9,7 @@ description: "Resolve a protein once and inspect UniProt/MaizeGDB annotation, se
 
 ::: {.callout-note}
 ## Current implementation
-This chapter is aligned to **ProtVis 0.0.1** on `anhuikylin/ProtVis@dev`, including the current P2Rank-first binding-pocket workflow.
+This chapter is aligned to **ProtVis 1.0.1** on `anhuikylin/ProtVis@dev`, including the current P2Rank-first binding-pocket workflow.
 :::
 
 ## Start with an identifier or sequence

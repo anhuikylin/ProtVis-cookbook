@@ -5,7 +5,7 @@ description: "Audit project QC, workflow state, provenance, search quality and r
 
 ## Purpose
 
-**Project Dashboard** is the project-wide audit page in ProtVis 0.0.1. Open it after Project init, database search or preprocessing to answer four questions: what data are active, whether the matrix is sufficiently complete, which runs are current/failed/invalidated, and where the project can safely resume.
+**Project Dashboard** is the project-wide audit page in ProtVis 1.0.1. Open it after Project init, database search or preprocessing to answer four questions: what data are active, whether the matrix is sufficiently complete, which runs are current/failed/invalidated, and where the project can safely resume.
 
 The dashboard reads the active `ProtVis_dataset`; it does not create an alternative copy of the project.
 

@@ -17,7 +17,7 @@ Use this module for **raw count-style gene-expression data** appropriate for DES
 
 ## Current interface
 
-The screenshot below predates the new GSEA card but still shows the PCA/volcano portion of the same module. ProtVis 0.0.1 now adds a third full-width **KEGG Gene Set Enrichment Analysis** card below these two panels.
+The screenshot below predates the new GSEA card but still shows the PCA/volcano portion of the same module. ProtVis 1.0.1 now adds a third full-width **KEGG Gene Set Enrichment Analysis** card below these two panels.
 
 ![Earlier ProtVis transcriptome-analysis interface showing expression/group uploads, PCA settings, volcano settings, PCA output and differential-expression volcano plot. The current interface additionally contains a KEGG GSEA card.](../../images/screenshots/PixPin_2026-09-13_23-19-34.png){#fig-transcriptome-analysis fig-alt="ProtVis transcriptome analysis with Gene Expression Data and Group Information uploads, PCA Analysis and Volcano Plot. Current version additionally provides a KEGG GSEA panel." width="100%" fig-align="center"}
 
