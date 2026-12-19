@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-1929dfa9a19cf5c305b1855e2250b679.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-78061b2d5f782b9bb5d90c953012b67e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-266a644cb75e1ad6d45e0979549a47db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -777,6 +777,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="why-protvis-uses-one-project-object">Why ProtVis uses one project object</h2>
 <p><code>ProtVis_dataset</code> is the canonical state container for the current application. It keeps the active quantitative matrix aligned with sample/protein metadata while preserving annotations, search evidence, analysis runs, artifacts, workflow dependencies and provenance.</p>
 <p>The object does not inherit from <code>mass_dataset</code>. Legacy workspaces can be migrated where supported, but new analyses use <code>ProtVis_dataset</code> directly.</p>
+<div id="fig-protvis-dataset-stages" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Panel A illustrates a standardized ProtVis_dataset saved at each analytical stage, uniting sample information, feature information, abundance matrix, protein annotations, analysis results, and settings and processing history. Panel B shows three ways saved stages are used: resuming from saved step 3 after an interruption during step 4, reopening step 3 after completing step 6 to inspect saved measurements, and revising a setting at step 4 and repeating step 4 and dependent steps." data-fig-cap="Standardized ProtVis_dataset structure and stage-based workflow reuse (Resume, Inspect, Revise)." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-protvis-dataset-stages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../images/screenshots/Figure 3.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" data-fig-cap="Standardized ProtVis_dataset structure and stage-based workflow reuse (Resume, Inspect, Revise)." alt="Panel A illustrates a standardized ProtVis_dataset saved at each analytical stage, uniting sample information, feature information, abundance matrix, protein annotations, analysis results, and settings and processing history. Panel B shows three ways saved stages are used: resuming from saved step 3 after an interruption during step 4, reopening step 3 after completing step 6 to inspect saved measurements, and revising a setting at step 4 and repeating step 4 and dependent steps.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-protvis-dataset-stages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Standardized ProtVis_dataset saved at each analytical stage (Panel A) integrates sample information, feature information, the abundance matrix, protein annotations, analysis results, and settings and processing history. Saved states and checkpoints support resuming after an interruption, inspecting an earlier stage, or revising a processing decision and repeating dependent steps (Panel B).
+</figcaption>
+</figure>
+</div>
 </section>
 <section id="physical-s4-slots" class="level2">
 <h2 class="anchored" data-anchor-id="physical-s4-slots">Physical S4 slots</h2>
