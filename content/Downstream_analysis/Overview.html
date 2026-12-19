@@ -50,9 +50,12 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-1929dfa9a19cf5c305b1855e2250b679.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-266a644cb75e1ad6d45e0979549a47db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-78061b2d5f782b9bb5d90c953012b67e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -84,6 +87,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="shortcut icon" type="image/x-icon" href="https://raw.githubusercontent.com/xuebinzhang-lab/ProtVis/dev/app/www/ProtVis_ico.ico">
 
 
+<link rel="stylesheet" href="../../assets/responsive.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -265,7 +269,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../content/Downstream_analysis/Downstream_analysis.html">Downstream analysis</a></li><li class="breadcrumb-item"><a href="../../content/Downstream_analysis/Overview.html">Overview &amp; QC</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../content/Downstream_analysis/Downstream_analysis.html">Downstream analysis</a></li><li class="breadcrumb-item"><a href="../../content/Downstream_analysis/Overview.html">Data summary · Overview</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -410,6 +414,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../content/reproducibility/publication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Publication reproduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../../content/reproducibility/cli.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Headless / CLI</span></a>
   </div>
@@ -469,7 +479,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/Downstream_analysis/Overview.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Overview &amp; QC</span></a>
+ <span class="menu-text">Data summary · Overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -621,7 +631,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/Toolkits/Plant_mPLoc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Plant-mPLoc</span></a>
+ <span class="menu-text">Subcellular localization</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -700,7 +710,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#current-interface" id="toc-current-interface" class="nav-link" data-scroll-target="#current-interface">Current interface</a></li>
   <li><a href="#correlation" id="toc-correlation" class="nav-link" data-scroll-target="#correlation">Correlation</a></li>
   <li><a href="#expression-pattern" id="toc-expression-pattern" class="nav-link" data-scroll-target="#expression-pattern">Expression pattern</a></li>
-  <li><a href="#dimensionality-reduction-archived-umap-reproduction" id="toc-dimensionality-reduction-archived-umap-reproduction" class="nav-link" data-scroll-target="#dimensionality-reduction-archived-umap-reproduction">Dimensionality reduction: archived UMAP reproduction</a></li>
+  <li><a href="#dimensionality-reduction-built-in-umap-preset" id="toc-dimensionality-reduction-built-in-umap-preset" class="nav-link" data-scroll-target="#dimensionality-reduction-built-in-umap-preset">Dimensionality reduction: built-in UMAP preset</a></li>
   <li><a href="#normalized-intensity-density" id="toc-normalized-intensity-density" class="nav-link" data-scroll-target="#normalized-intensity-density">Normalized intensity density</a></li>
   <li><a href="#protein-coefficient-of-variation" id="toc-protein-coefficient-of-variation" class="nav-link" data-scroll-target="#protein-coefficient-of-variation">Protein coefficient of variation</a></li>
   <li><a href="#relationship-to-project-dashboard" id="toc-relationship-to-project-dashboard" class="nav-link" data-scroll-target="#relationship-to-project-dashboard">Relationship to Project Dashboard</a></li>
@@ -711,7 +721,7 @@ ul.task-list li input[type="checkbox"] {
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../content/Downstream_analysis/Downstream_analysis.html">Downstream analysis</a></li><li class="breadcrumb-item"><a href="../../content/Downstream_analysis/Overview.html">Overview &amp; QC</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../content/Downstream_analysis/Downstream_analysis.html">Downstream analysis</a></li><li class="breadcrumb-item"><a href="../../content/Downstream_analysis/Overview.html">Data summary · Overview</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Overview &amp; QC</h1>
 </div>
@@ -737,18 +747,18 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="purpose" class="level2">
 <h2 class="anchored" data-anchor-id="purpose">Purpose</h2>
-<p>Use <strong>Downstream analysis → Overview</strong> after preprocessing to inspect broad sample/data quality. Project-wide provenance and workflow validity are handled separately by <a href="../../content/reproducibility/Project_Dashboard.html">Project Dashboard</a>.</p>
-<p>The current Overview loader prefers Step4 + Step6 snapshots. If only the active <code>ProtVis_dataset</code> is available, general QC can still use the current matrix, but the archived UMAP reproduction requires <code>Step4_data_transformed.rda</code>.</p>
+<p>Use <strong>Data summary → Overview</strong> after preprocessing to inspect broad sample/data quality. Project-wide provenance and workflow validity are handled separately by <a href="../../content/reproducibility/Project_Dashboard.html">Project Dashboard</a>.</p>
+<p>The current Overview loader prefers Step4 + Step6 snapshots. If only the active <code>ProtVis_dataset</code> is available, general QC can still use the current matrix, but the built-in UMAP preset requires <code>Step4_data_transformed.rda</code>.</p>
 </section>
 <section id="current-interface" class="level2">
 <h2 class="anchored" data-anchor-id="current-interface">Current interface</h2>
-<div id="fig-overview-qc-gui" class="quarto-float quarto-figure quarto-figure-center anchored" alt="ProtVis Overview screenshot. Current interface provides correlation, expression pattern, archived UMAP reproduction, normalized intensity density and protein coefficient-of-variation analysis." data-fig-align="center">
+<div id="fig-overview-qc-gui" class="quarto-float quarto-figure quarto-figure-center anchored" alt="ProtVis Overview screenshot. Current interface provides correlation, expression pattern, built-in UMAP preset, normalized intensity density and protein coefficient-of-variation analysis." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-overview-qc-gui-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../../images/screenshots/PixPin_2026-09-13_18-34-05.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="ProtVis Overview screenshot. Current interface provides correlation, expression pattern, archived UMAP reproduction, normalized intensity density and protein coefficient-of-variation analysis.">
+<a href="../../images/screenshots/PixPin_2026-09-13_18-34-05.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Earlier Overview/QC screenshot. Current 1.0.1 keeps correlation and expression-pattern analysis but the dimensionality-reduction panel is now an explicit built-in UMAP preset workflow, with normalized intensity density and protein-CV panels added."><img src="../../images/screenshots/PixPin_2026-09-13_18-34-05.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="ProtVis Overview screenshot. Current interface provides correlation, expression pattern, built-in UMAP preset, normalized intensity density and protein coefficient-of-variation analysis."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-overview-qc-gui-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Earlier Overview/QC screenshot. Current 1.0.1 keeps correlation and expression-pattern analysis but the dimensionality-reduction panel is now an explicit archived UMAP reproduction workflow, with normalized intensity density and protein-CV panels added.
+Figure&nbsp;1: Earlier Overview/QC screenshot. Current 1.0.1 keeps correlation and expression-pattern analysis but the dimensionality-reduction panel is now an explicit built-in UMAP preset workflow, with normalized intensity density and protein-CV panels added.
 </figcaption>
 </figure>
 </div>
@@ -762,9 +772,9 @@ Figure&nbsp;1: Earlier Overview/QC screenshot. Current 1.0.1 keeps correlation a
 <h2 class="anchored" data-anchor-id="expression-pattern">Expression pattern</h2>
 <p>Select the top variable proteins, choose row/column/no scaling, clustering and color settings, then run the heatmap. This is a global pattern/QC view, not a differential-abundance test.</p>
 </section>
-<section id="dimensionality-reduction-archived-umap-reproduction" class="level2">
-<h2 class="anchored" data-anchor-id="dimensionality-reduction-archived-umap-reproduction">Dimensionality reduction: archived UMAP reproduction</h2>
-<p>The current <strong>Dimensionality Reduction</strong> control is no longer a generic PCA/PCoA/t-SNE/UMAP/NMDS selector. It is an explicit <strong>Run UMAP</strong> route for the archived Figure 3 reproduction:</p>
+<section id="dimensionality-reduction-built-in-umap-preset" class="level2">
+<h2 class="anchored" data-anchor-id="dimensionality-reduction-built-in-umap-preset">Dimensionality reduction: built-in UMAP preset</h2>
+<p>The current <strong>Dimensionality Reduction</strong> control is no longer a generic PCA/PCoA/t-SNE/UMAP/NMDS selector. It is an explicit <strong>Run UMAP</strong> route for the built-in UMAP preset:</p>
 <ul>
 <li>transformed <strong>pre-KNN</strong> intensity matrix (Step4);</li>
 <li>five early developmental groups;</li>
@@ -1379,6 +1389,38 @@ Warning
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

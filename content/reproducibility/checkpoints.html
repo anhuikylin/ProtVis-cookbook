@@ -71,7 +71,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../content/reproducibility/cli.html" rel="next">
+<link href="../../content/reproducibility/publication.html" rel="next">
 <link href="../../content/reproducibility/ProtVis_dataset.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -85,9 +85,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-1929dfa9a19cf5c305b1855e2250b679.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-266a644cb75e1ad6d45e0979549a47db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-78061b2d5f782b9bb5d90c953012b67e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -119,6 +122,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="shortcut icon" type="image/x-icon" href="https://raw.githubusercontent.com/xuebinzhang-lab/ProtVis/dev/app/www/ProtVis_ico.ico">
 
 
+<link rel="stylesheet" href="../../assets/responsive.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -445,6 +449,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../content/reproducibility/publication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Publication reproduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../../content/reproducibility/cli.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Headless / CLI</span></a>
   </div>
@@ -504,7 +514,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/Downstream_analysis/Overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Overview &amp; QC</span></a>
+ <span class="menu-text">Data summary · Overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -656,7 +666,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/Toolkits/Plant_mPLoc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Plant-mPLoc</span></a>
+ <span class="menu-text">Subcellular localization</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -732,6 +742,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#two-complementary-recovery-layers" id="toc-two-complementary-recovery-layers" class="nav-link active" data-scroll-target="#two-complementary-recovery-layers">Two complementary recovery layers</a></li>
+  <li><a href="#explorer" id="toc-explorer" class="nav-link" data-scroll-target="#explorer">Inspect, resume or revise</a></li>
   <li><a href="#canonical-checkpoint-stages" id="toc-canonical-checkpoint-stages" class="nav-link" data-scroll-target="#canonical-checkpoint-stages">Canonical checkpoint stages</a></li>
   <li><a href="#save-and-list-checkpoints" id="toc-save-and-list-checkpoints" class="nav-link" data-scroll-target="#save-and-list-checkpoints">Save and list checkpoints</a></li>
   <li><a href="#restore-the-newest-valid-state" id="toc-restore-the-newest-valid-state" class="nav-link" data-scroll-target="#restore-the-newest-valid-state">Restore the newest valid state</a></li>
@@ -778,10 +789,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="two-complementary-recovery-layers" class="level2">
 <h2 class="anchored" data-anchor-id="two-complementary-recovery-layers">Two complementary recovery layers</h2>
 <p>ProtVis 1.0.1 uses both <strong>schema-v4 run history</strong> and serialized <strong>checkpoints/stage files</strong>. The active <code>ProtVis_dataset</code> is authoritative; checkpoints make that state recoverable, while the append-only run registry preserves earlier executions even when they are no longer current.</p>
-<div id="fig-protvis-checkpoint-recovery" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Checkpoint-aware ProtVis workflow with saved project states, resume paths and node-level failure isolation.">
+<div id="fig-protvis-checkpoint-recovery" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Checkpoint-aware ProtVis workflow with saved project states, resume paths and node-level failure isolation." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-protvis-checkpoint-recovery-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../../images/protvis-checkpoint-recovery.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:98.0%" alt="Checkpoint-aware ProtVis workflow with saved project states, resume paths and node-level failure isolation.">
+<a href="../../images/protvis-checkpoint-recovery.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Checkpoint-aware analysis and recovery in ProtVis. Validated project states support resuming interrupted analyses and restarting from a selected stage."><img src="../../images/protvis-checkpoint-recovery.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:98.0%" alt="Checkpoint-aware ProtVis workflow with saved project states, resume paths and node-level failure isolation."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-protvis-checkpoint-recovery-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Checkpoint-aware analysis and recovery in ProtVis. Validated project states support resuming interrupted analyses and restarting from a selected stage.
@@ -789,16 +800,43 @@ Figure&nbsp;1: Checkpoint-aware analysis and recovery in ProtVis. Validated proj
 </figure>
 </div>
 <p>The project saves sample information, feature information, the abundance matrix, protein annotations, analysis results, and settings and processing history together in <code>ProtVis_dataset</code> at each analytical stage. From saved states and checkpoints, researchers can resume after an interruption, reopen an earlier stage to inspect saved measurements, or revise a processing decision and repeat dependent steps.</p>
-<div id="fig-protvis-dataset-recovery" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" data-fig-cap="Standardized ProtVis_dataset saved at each stage and stage-based workflow recovery (Resume, Inspect, Revise)." alt="Panel A shows a standardized ProtVis_dataset saved at each analytical stage combining sample information, feature information, abundance matrix, protein annotations, analysis results, and settings and processing history. Panel B shows how researchers use a saved stage: resume after an interruption by loading saved step 3 and continuing with step 4, inspect an earlier stage by reopening step 3 after completing step 6, and revise a processing decision by changing a setting at step 4 and repeating step 4 and dependent steps.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-protvis-dataset-recovery-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../../images/screenshots/Figure 3.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" data-fig-cap="Standardized ProtVis_dataset saved at each stage and stage-based workflow recovery (Resume, Inspect, Revise)." alt="Panel A shows a standardized ProtVis_dataset saved at each analytical stage combining sample information, feature information, abundance matrix, protein annotations, analysis results, and settings and processing history. Panel B shows how researchers use a saved stage: resume after an interruption by loading saved step 3 and continuing with step 4, inspect an earlier stage by reopening step 3 after completing step 6, and revise a processing decision by changing a setting at step 4 and repeating step 4 and dependent steps.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-protvis-dataset-recovery-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Standardized ProtVis_dataset saved at each analytical stage (Panel A) connects sample information, feature information, the abundance matrix, protein annotations, analysis results, and settings and processing history. Saved states and checkpoints support three recovery workflows (Panel B: Resume, Inspect, Revise): resuming from saved step 3 after an interruption at step 4, reopening step 3 after completing step 6 to inspect saved measurements, or changing a setting at step 4 and repeating dependent steps.
-</figcaption>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../../images/figure-3.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Article Figure 3. Standardized data organization and checkpoint-based recovery."><img src="../../images/figure-3.svg" class="img-fluid figure-img" style="width:100.0%" alt="Panel A shows six parts of a saved dataset. Panel B shows how to resume at step 4, inspect step 3 or revise step 4 and its dependents."></a></p>
+<figcaption>Article Figure 3. Standardized data organization and checkpoint-based recovery.</figcaption>
 </figure>
 </div>
+</section>
+<section id="explorer" class="level2">
+<h2 class="anchored" data-anchor-id="explorer">Inspect, resume or revise</h2>
+<p>Open <strong>Project → Dataset explorer</strong>. Click <strong>Refresh</strong>, select a <strong>Saved stage</strong> and click <strong>Inspect</strong>. The active dataset stays unchanged while you inspect a snapshot.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Goal in article Figure 3B</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Continue after an interruption</td>
+<td>Inspect the last successful stage, check the next <strong>Pipeline node</strong> and the plan, then click <strong>Resume</strong>.</td>
+</tr>
+<tr class="even">
+<td>Review earlier measurements</td>
+<td>Select <strong>Abundance</strong> or <strong>Compare with active</strong> under <strong>Dataset section</strong>. Use <strong>Download table</strong> to keep a copy and <strong>View active</strong> to return.</td>
+</tr>
+<tr class="odd">
+<td>Change a processing decision</td>
+<td>Choose the node to rerun, edit <strong>Node settings (JSON)</strong> and check which dependent steps will run. Select <strong>Revise completed steps</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>Execution starts in a new directory. <strong>Activate inspected version</strong> changes the active state. Use <strong>Project with stage history (.rds)</strong> to carry earlier stages to another session and open the export in <strong>Project → Pipeline and export</strong>.</p>
 </section>
 <section id="canonical-checkpoint-stages" class="level2">
 <h2 class="anchored" data-anchor-id="canonical-checkpoint-stages">Canonical checkpoint stages</h2>
@@ -1452,8 +1490,8 @@ Tip
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../content/reproducibility/cli.html" class="pagination-link" aria-label="Headless / CLI">
-        <span class="nav-page-text">Headless / CLI</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../content/reproducibility/publication.html" class="pagination-link" aria-label="Publication reproduction">
+        <span class="nav-page-text">Publication reproduction</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1471,6 +1509,38 @@ Tip
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

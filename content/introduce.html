@@ -85,9 +85,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-1929dfa9a19cf5c305b1855e2250b679.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-266a644cb75e1ad6d45e0979549a47db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-78061b2d5f782b9bb5d90c953012b67e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -119,6 +122,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="shortcut icon" type="image/x-icon" href="https://raw.githubusercontent.com/xuebinzhang-lab/ProtVis/dev/app/www/ProtVis_ico.ico">
 
 
+<link rel="stylesheet" href="../assets/responsive.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -445,6 +449,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../content/reproducibility/publication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Publication reproduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../content/reproducibility/cli.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Headless / CLI</span></a>
   </div>
@@ -504,7 +514,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../content/Downstream_analysis/Overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Overview &amp; QC</span></a>
+ <span class="menu-text">Data summary · Overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -656,7 +666,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../content/Toolkits/Plant_mPLoc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Plant-mPLoc</span></a>
+ <span class="menu-text">Subcellular localization</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -738,11 +748,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#raw-lc-ms-fasta" id="toc-raw-lc-ms-fasta" class="nav-link" data-scroll-target="#raw-lc-ms-fasta">Raw / LC-MS + FASTA</a></li>
   <li><a href="#quantitative-software-output" id="toc-quantitative-software-output" class="nav-link" data-scroll-target="#quantitative-software-output">Quantitative software output</a></li>
   </ul></li>
-  <li><a href="#unified-input-and-data-management" id="toc-unified-input-and-data-management" class="nav-link" data-scroll-target="#unified-input-and-data-management">Unified input and data management</a></li>
+  <li><a href="#inputs" id="toc-inputs" class="nav-link" data-scroll-target="#inputs">Unified input and data management</a></li>
   <li><a href="#protvis_dataset-schema-v4" id="toc-protvis_dataset-schema-v4" class="nav-link" data-scroll-target="#protvis_dataset-schema-v4">ProtVis_dataset schema v4</a></li>
   <li><a href="#recommended-dep-is-now-the-default" id="toc-recommended-dep-is-now-the-default" class="nav-link" data-scroll-target="#recommended-dep-is-now-the-default">Recommended DEP is now the default</a></li>
-  <li><a href="#reproduction-modes" id="toc-reproduction-modes" class="nav-link" data-scroll-target="#reproduction-modes">Reproduction modes</a></li>
-  <li><a href="#project-wide-qc-and-recovery" id="toc-project-wide-qc-and-recovery" class="nav-link" data-scroll-target="#project-wide-qc-and-recovery">Project-wide QC and recovery</a></li>
+  <li><a href="#choosing-a-workflow" id="toc-choosing-a-workflow" class="nav-link" data-scroll-target="#choosing-a-workflow">Choosing a workflow</a></li>
+  <li><a href="#recovery" id="toc-recovery" class="nav-link" data-scroll-target="#recovery">Project-wide QC and recovery</a></li>
   <li><a href="#scripted-analysis" id="toc-scripted-analysis" class="nav-link" data-scroll-target="#scripted-analysis">Scripted analysis</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/edit/main/content/introduce.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/blob/main/content/introduce.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -804,36 +814,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>Raw-project database search with <strong>Sage</strong> or <strong>FragPipe</strong></td>
 </tr>
 <tr class="odd">
-<td><strong>Project Dashboard</strong></td>
-<td>project QC, workflow state, provenance, run registry and resume</td>
+<td><strong>Project</strong></td>
+<td>Data input, Publication reproduction, Pipeline and export, Dataset explorer, Results &amp; candidates, Project Dashboard</td>
 </tr>
 <tr class="even">
+<td><strong>Data summary</strong></td>
+<td>Overview, Protein counts &amp; cumulative abundance</td>
+</tr>
+<tr class="odd">
 <td><strong>Pre-processing</strong></td>
 <td>MaxQuant preparation when applicable, noise correction, transformation, imputation and normalization</td>
 </tr>
-<tr class="odd">
-<td><strong>Downstream analysis</strong></td>
-<td>Overview/QC, DEP, enrichment, GSEA and Pathview</td>
-</tr>
 <tr class="even">
+<td><strong>Downstream analysis</strong></td>
+<td>DEP, enrichment, GSEA and Pathview</td>
+</tr>
+<tr class="odd">
 <td><strong>Multi-omics</strong></td>
 <td>expression profile, WGCNA, metaproteomics, nine quadrant, co-enrichment and Venn</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>PTM</strong></td>
 <td>modification-centric analysis</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>PSM Explorer</strong></td>
 <td>Protein → Peptide → PSM → MS/MS evidence inspection</td>
 </tr>
-<tr class="odd">
-<td><strong>Release data</strong></td>
+<tr class="even">
+<td><strong>Toolkits → Release data</strong></td>
 <td>convert working-stage <code>.rda</code> content to shareable tables</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Toolkits</strong></td>
-<td>protein extraction, Plant-mPLoc, background construction, structure/network/plot utilities and DEG analysis</td>
+<td>protein extraction, subcellular localization, background construction, structure/network/plot utilities and DEG analysis</td>
 </tr>
 </tbody>
 </table>
@@ -851,30 +865,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>MaxQuant, Proteome Discoverer, DIA-NN, Spectronaut, FragPipe, Skyline, Mascot, OpenMS and user-defined matrices are parsed into the same protein-by-sample structure. MaxQuant has a dedicated Output Preparation step; other formats use source-specific parsers.</p>
 </section>
 </section>
-<section id="unified-input-and-data-management" class="level2">
-<h2 class="anchored" data-anchor-id="unified-input-and-data-management">Unified input and data management</h2>
+<section id="inputs" class="level2">
+<h2 class="anchored" data-anchor-id="inputs">Unified input and data management</h2>
 <p>The Raw/LC-MS route and quantitative-table route follow different source-specific steps, then converge on a unified project. Raw spectra are searched against a FASTA database; outputs from supported proteomics software or a user-defined matrix are imported and harmonized. ProtVis keeps search-level results—including PSMs, precursors, peptides and protein groups—alongside the protein matrix and sample information in the project workflow. This makes the relationship between source files, quality checks, harmonized data and downstream analyses easier to follow than workflows that rely on manual reformatting and separate records.</p>
-<div id="fig-unified-input-data-management" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-cap="Unified database search, data cleaning and downstream data management in ProtVis." alt="Two-module ProtVis workflow diagram. Module 1 (Identification and Quantification) connects instrument raw data converted to mzML plus FASTA, or native MS data, into either ProtVis Search or representative proteomics software (MaxQuant, Proteome Discoverer, DIA-NN, Spectronaut, FragPipe, Skyline, OpenMS) to produce PSM, precursor, peptide and protein-group results. Module 2 (Data Cleaning and Downstream Analysis) contrasts ProtVis Data Management—which imports, parses, validates, QCs, harmonizes and integrates results with user-defined matrices and sample information into ProtVis_dataset—against traditional manual workflows involving manual reformatting, separate files and manual record keeping." data-fig-align="center">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-unified-input-data-management-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../images/screenshots/Figure 2.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" data-fig-cap="Unified database search, data cleaning and downstream data management in ProtVis." alt="Two-module ProtVis workflow diagram. Module 1 (Identification and Quantification) connects instrument raw data converted to mzML plus FASTA, or native MS data, into either ProtVis Search or representative proteomics software (MaxQuant, Proteome Discoverer, DIA-NN, Spectronaut, FragPipe, Skyline, OpenMS) to produce PSM, precursor, peptide and protein-group results. Module 2 (Data Cleaning and Downstream Analysis) contrasts ProtVis Data Management—which imports, parses, validates, QCs, harmonizes and integrates results with user-defined matrices and sample information into ProtVis_dataset—against traditional manual workflows involving manual reformatting, separate files and manual record keeping.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-unified-input-data-management-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Module 1 (Identification &amp; Quantification) supports ProtVis Search on mzML spectra and FASTA databases or representative proteomics software outputs (MaxQuant, Proteome Discoverer, DIA-NN, Spectronaut, FragPipe, Skyline, and OpenMS), producing PSM, precursor, peptide, and protein-group results. Module 2 (Data Cleaning &amp; Downstream Analysis) shows ProtVis Data Management importing, validating, and harmonizing these results with user-defined matrices and sample information into ProtVis_dataset, contrasted with manual reformatting, separate files, and manual record keeping in traditional workflows.
-</figcaption>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../images/figure-2.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Article Figure 2. Proteomics data processing and unified data management."><img src="../images/figure-2.svg" class="img-fluid figure-img" style="width:100.0%" alt="Search and external software feed PSM, precursor, peptide and protein group evidence into validation and a shared dataset."></a></p>
+<figcaption>Article Figure 2. Proteomics data processing and unified data management.</figcaption>
 </figure>
 </div>
 </section>
 <section id="protvis_dataset-schema-v4" class="level2">
 <h2 class="anchored" data-anchor-id="protvis_dataset-schema-v4">ProtVis_dataset schema v4</h2>
 <p>Figure S1 provides a schematic, visual representation of <code>ProtVis_dataset</code>. The object brings sample information, variable information, the expression matrix, annotations, analysis results and provenance together as one project state. The processing pipeline and downstream analysis modules operate on this connected data, while extra files and provenance preserve the associated context.</p>
-<div id="fig-protvis-dataset-schematic" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-cap="Schematic representation of ProtVis_dataset." alt="ProtVis_dataset is depicted as an integrated project object connecting sample information, variable information, the expression matrix, annotation, analysis results and provenance. Processing steps include creation, import and validation, data cleaning and transformation, and normalization; connected analysis outputs include dimensionality reduction, differential analysis, enrichment and network analysis. Extra files and provenance are tracked with the project." data-fig-align="center">
+<div id="fig-protvis-dataset-schematic" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="ProtVis_dataset is depicted as an integrated project object connecting sample information, variable information, the expression matrix, annotation, analysis results and provenance. Processing steps include creation, import and validation, data cleaning and transformation, and normalization; connected analysis outputs include dimensionality reduction, differential analysis, enrichment and network analysis. Extra files and provenance are tracked with the project." data-fig-cap="Schematic representation of ProtVis_dataset.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-protvis-dataset-schematic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../images/screenshots/Figure S1.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" data-fig-cap="Schematic representation of ProtVis_dataset." alt="ProtVis_dataset is depicted as an integrated project object connecting sample information, variable information, the expression matrix, annotation, analysis results and provenance. Processing steps include creation, import and validation, data cleaning and transformation, and normalization; connected analysis outputs include dimensionality reduction, differential analysis, enrichment and network analysis. Extra files and provenance are tracked with the project.">
+<a href="../images/screenshots/Figure S1.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: Schematic representation of ProtVis_dataset and its connected analysis context."><img src="../images/screenshots/Figure S1.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" data-fig-cap="Schematic representation of ProtVis_dataset." alt="ProtVis_dataset is depicted as an integrated project object connecting sample information, variable information, the expression matrix, annotation, analysis results and provenance. Processing steps include creation, import and validation, data cleaning and transformation, and normalization; connected analysis outputs include dimensionality reduction, differential analysis, enrichment and network analysis. Extra files and provenance are tracked with the project."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-protvis-dataset-schematic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Schematic representation of ProtVis_dataset and its connected analysis context.
+Figure&nbsp;1: Schematic representation of ProtVis_dataset and its connected analysis context.
 </figcaption>
 </figure>
 </div>
@@ -899,31 +909,22 @@ Figure&nbsp;2: Schematic representation of ProtVis_dataset and its connected ana
 <section id="recommended-dep-is-now-the-default" class="level2">
 <h2 class="anchored" data-anchor-id="recommended-dep-is-now-the-default">Recommended DEP is now the default</h2>
 <p>The current DEP module no longer treats an imputed normalized matrix as the default inferential input. <strong>Recommended DEP</strong> uses the observed Step4 log2 matrix, optional sample median centering, a detection filter, robust trend limma statistics and BH FDR control. It also preserves proteins detected only in one group as a separate presence/absence candidate stream.</p>
-<p>An <strong>Archived reproduction</strong> mode remains available when historical figures/settings must be reproduced exactly. Additional comparison engines include DEqMS, proDA and MSstats when their required inputs are available.</p>
 </section>
-<section id="reproduction-modes" class="level2">
-<h2 class="anchored" data-anchor-id="reproduction-modes">Reproduction modes</h2>
-<p>Several current modules intentionally distinguish normal analysis from archived figure reproduction. In particular:</p>
-<ul>
-<li><strong>Enrichment analysis</strong> contains the directional KEGG/Figure 3 reproduction workflow with configurable blue-gradient presentation;</li>
-<li><strong>GSEA</strong> contains <strong>Standard GSEA</strong> plus a <strong>B73-Y12 Figure reproduction</strong> mode that can load multiple previous DEP comparisons, focus on <code>Root_VE</code>, and either use the frozen historical target or recalculate from loaded DEP results;</li>
-<li><strong>Overview</strong> contains an archived Figure 3 UMAP reproduction route.</li>
-</ul>
-<p>Use archived modes only when you need historical comparability; use the recommended/default analytical route for new projects.</p>
+<section id="choosing-a-workflow" class="level2">
+<h2 class="anchored" data-anchor-id="choosing-a-workflow">Choosing a workflow</h2>
+<p>For a new experiment, start with <a href="../content/Downstream_analysis/DEP_analysis.html">Recommended DEP</a> and use your own tested background for <a href="../content/Downstream_analysis/Enrichment_analysis.html">over-representation analysis</a>. The built-in UMAP, DEP, KEGG and <a href="../content/Downstream_analysis/GSEA.html">GSEA</a> settings demonstrate specific analyses.</p>
+<p>For the complete B73/Y12 proteomics profile, use <a href="../content/reproducibility/publication.html">Project → Publication reproduction</a>. It starts from three study files and keeps the result separate from the active project.</p>
 </section>
-<section id="project-wide-qc-and-recovery" class="level2">
-<h2 class="anchored" data-anchor-id="project-wide-qc-and-recovery">Project-wide QC and recovery</h2>
+<section id="recovery" class="level2">
+<h2 class="anchored" data-anchor-id="recovery">Project-wide QC and recovery</h2>
 <p><strong>Project Dashboard</strong> summarizes proteins, samples, completeness, median protein CV, missingness, workflow state, input fingerprints and search QC. Its <strong>Resume workflow</strong> action continues from the newest valid checkpoint/node. Re-running an upstream node can invalidate dependent downstream nodes while preserving their historical runs.</p>
-<div id="fig-overview-checkpoint-recovery" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-cap="Standardized ProtVis_dataset organization and stage-based workflow recovery (Resume, Inspect, Revise)." alt="Panel A shows a standardized ProtVis_dataset saved at each analytical stage containing sample information, feature information, abundance matrix, protein annotations, analysis results, and settings and processing history. Panel B illustrates three ways researchers use a saved stage: resume after an interruption from saved step 3 to continue with step 4, inspect an earlier stage by reopening step 3 after completing step 6, and revise a processing decision at step 4 and repeat step 4 and dependent steps." data-fig-align="center">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-overview-checkpoint-recovery-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="../images/screenshots/Figure 3.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" data-fig-cap="Standardized ProtVis_dataset organization and stage-based workflow recovery (Resume, Inspect, Revise)." alt="Panel A shows a standardized ProtVis_dataset saved at each analytical stage containing sample information, feature information, abundance matrix, protein annotations, analysis results, and settings and processing history. Panel B illustrates three ways researchers use a saved stage: resume after an interruption from saved step 3 to continue with step 4, inspect an earlier stage by reopening step 3 after completing step 6, and revise a processing decision at step 4 and repeat step 4 and dependent steps.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-overview-checkpoint-recovery-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Standardized ProtVis_dataset saved at each analytical stage (Panel A) and how researchers use saved stages to resume after an interruption, inspect an earlier stage, or revise a processing decision and repeat dependent steps (Panel B).
-</figcaption>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="../images/figure-3.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Article Figure 3. Standardized data organization and checkpoint-based recovery."><img src="../images/figure-3.svg" class="img-fluid figure-img" style="width:100.0%" alt="Panel A shows six parts of a saved dataset. Panel B shows how to resume at step 4, inspect step 3 or revise step 4 and its dependents."></a></p>
+<figcaption>Article Figure 3. Standardized data organization and checkpoint-based recovery.</figcaption>
 </figure>
 </div>
+<p>See <a href="../content/reproducibility/checkpoints.html#explorer">how to inspect, resume or revise a saved stage</a>.</p>
 </section>
 <section id="scripted-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="scripted-analysis">Scripted analysis</h2>
@@ -1508,6 +1509,38 @@ Figure&nbsp;3: Standardized ProtVis_dataset saved at each analytical stage (Pane
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

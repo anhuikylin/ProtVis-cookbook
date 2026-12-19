@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Submit a complete plant protein sequence to the public Plant-mPLoc service and record single- or multi-location predictions.">
+<meta name="description" content="Compare plant protein localization predictions from WoLF PSORT, Plant-mPLoc and BUSCA.">
 
-<title>Plant-mPLoc – ProtVis Cookbook</title>
+<title>Subcellular localization – ProtVis Cookbook</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -85,9 +50,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-1929dfa9a19cf5c305b1855e2250b679.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-266a644cb75e1ad6d45e0979549a47db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-78061b2d5f782b9bb5d90c953012b67e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -119,6 +84,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="shortcut icon" type="image/x-icon" href="https://raw.githubusercontent.com/xuebinzhang-lab/ProtVis/dev/app/www/ProtVis_ico.ico">
 
 
+<link rel="stylesheet" href="../../assets/responsive.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -300,7 +266,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../content/Toolkits/Toolkits.html">Toolkits</a></li><li class="breadcrumb-item"><a href="../../content/Toolkits/Plant_mPLoc.html">Plant-mPLoc</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../content/Toolkits/Toolkits.html">Toolkits</a></li><li class="breadcrumb-item"><a href="../../content/Toolkits/Plant_mPLoc.html">Subcellular localization</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -445,6 +411,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../content/reproducibility/publication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Publication reproduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../../content/reproducibility/cli.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Headless / CLI</span></a>
   </div>
@@ -504,7 +476,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/Downstream_analysis/Overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Overview &amp; QC</span></a>
+ <span class="menu-text">Data summary · Overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -656,7 +628,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/Toolkits/Plant_mPLoc.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Plant-mPLoc</span></a>
+ <span class="menu-text">Subcellular localization</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -731,12 +703,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#purpose" id="toc-purpose" class="nav-link active" data-scroll-target="#purpose">Purpose</a></li>
-  <li><a href="#input" id="toc-input" class="nav-link" data-scroll-target="#input">Input</a></li>
-  <li><a href="#advanced-settings" id="toc-advanced-settings" class="nav-link" data-scroll-target="#advanced-settings">Advanced settings</a></li>
-  <li><a href="#run-the-prediction" id="toc-run-the-prediction" class="nav-link" data-scroll-target="#run-the-prediction">Run the prediction</a></li>
-  <li><a href="#external-service-limitation" id="toc-external-service-limitation" class="nav-link" data-scroll-target="#external-service-limitation">External-service limitation</a></li>
-  <li><a href="#programmatic-use" id="toc-programmatic-use" class="nav-link" data-scroll-target="#programmatic-use">Programmatic use</a></li>
+  <li><a href="#run-a-prediction" id="toc-run-a-prediction" class="nav-link active" data-scroll-target="#run-a-prediction">Run a prediction</a></li>
+  <li><a href="#review-conflicting-calls" id="toc-review-conflicting-calls" class="nav-link" data-scroll-target="#review-conflicting-calls">Review conflicting calls</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/edit/main/content/Toolkits/Plant_mPLoc.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/blob/main/content/Toolkits/Plant_mPLoc.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -744,14 +712,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../content/Toolkits/Toolkits.html">Toolkits</a></li><li class="breadcrumb-item"><a href="../../content/Toolkits/Plant_mPLoc.html">Plant-mPLoc</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../content/Toolkits/Toolkits.html">Toolkits</a></li><li class="breadcrumb-item"><a href="../../content/Toolkits/Plant_mPLoc.html">Subcellular localization</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Plant-mPLoc</h1>
+<h1 class="title">Subcellular localization</h1>
 </div>
 
 <div>
   <div class="description">
-    Submit a complete plant protein sequence to the public Plant-mPLoc service and record single- or multi-location predictions.
+    Compare plant protein localization predictions from WoLF PSORT, Plant-mPLoc and BUSCA.
   </div>
 </div>
 
@@ -768,53 +736,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="purpose" class="level2">
-<h2 class="anchored" data-anchor-id="purpose">Purpose</h2>
-<p><strong>Toolkits → Plant-mPLoc</strong> predicts plant-protein subcellular localization from an amino-acid sequence. ProtVis submits the sequence to the public Plant-mPLoc academic server and parses one or more predicted cellular locations.</p>
-<p>The current integration recognizes 12 location classes, including chloroplast, cytoplasm, nucleus, mitochondrion, cell membrane, cell wall, endoplasmic reticulum, Golgi apparatus, extracellular space, peroxisome, plastid and vacuole.</p>
+<p>Open <strong>Toolkits → Subcellular localization</strong> to assess a candidate protein. These predictors send sequences to external services. Use only sequences that you can share with the selected providers.</p>
+<section id="run-a-prediction" class="level2">
+<h2 class="anchored" data-anchor-id="run-a-prediction">Run a prediction</h2>
+<ol type="1">
+<li>Select <strong>LOAD DEMO SEQUENCE</strong> to try the interface. For your protein, enter the <strong>Protein ID</strong> and paste the full amino-acid sequence or use <strong>Upload protein FASTA</strong>.</li>
+<li>Check the ID and sequence length. A truncated sequence may omit a targeting signal.</li>
+<li>Under <strong>Prediction sources</strong>, keep <strong>WoLF PSORT</strong> for the default run. Add <strong>Plant-mPLoc</strong> or <strong>BUSCA</strong> to compare predictions.</li>
+<li>Click <strong>PREDICT LOCALIZATION</strong>. Review the status of each provider before interpreting the predicted location. BUSCA jobs may remain queued.</li>
+</ol>
 </section>
-<section id="input" class="level2">
-<h2 class="anchored" data-anchor-id="input">Input</h2>
-<p>Enter a <strong>Protein ID</strong> and a complete protein sequence using the 20 standard one-letter amino-acid codes. Whitespace is removed automatically and non-standard characters are rejected.</p>
-<p>Click <strong>LOAD DEMO SEQUENCE</strong> to test the module with the bundled plant-protein sequence.</p>
-</section>
-<section id="advanced-settings" class="level2">
-<h2 class="anchored" data-anchor-id="advanced-settings">Advanced settings</h2>
-<p>The module exposes <strong>Timeout (seconds)</strong>, default 90, and <strong>Allow the legacy server certificate</strong>, enabled by default.</p>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Warning
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Disabling certificate verification reduces transport security. Use it only for this legacy academic endpoint when normal validation fails, and do not submit confidential sequences to a service you do not trust.</p>
-</div>
-</div>
-</section>
-<section id="run-the-prediction" class="level2">
-<h2 class="anchored" data-anchor-id="run-the-prediction">Run the prediction</h2>
-<p>Click <strong>PREDICT LOCALIZATION</strong>. The result area reports status, protein ID/sequence length, number of predicted locations, prediction badges, result table, raw server response and method/publication information.</p>
-<p>Use <strong>DOWNLOAD RESULT</strong> to save the parsed prediction as CSV.</p>
-</section>
-<section id="external-service-limitation" class="level2">
-<h2 class="anchored" data-anchor-id="external-service-limitation">External-service limitation</h2>
-<p>Plant-mPLoc is not executed locally. Internet access and the availability/layout of the external server are required. If the server changes its HTML form or result page, ProtVis may receive a page but fail to identify the prediction. The <strong>Raw response</strong> tab is useful for troubleshooting.</p>
-</section>
-<section id="programmatic-use" class="level2">
-<h2 class="anchored" data-anchor-id="programmatic-use">Programmatic use</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> ProtVis<span class="sc">::</span><span class="fu">predict_plant_mploc</span>(</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">sequence =</span> my_sequence,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="st">"ZmProtein"</span>,</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">timeout =</span> <span class="dv">90</span>,</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">ignore_ssl =</span> <span class="cn">TRUE</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>res<span class="sc">$</span>prediction</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>When an active <code>ProtVis_dataset</code> exists, the GUI records the prediction as a schema-v4 analysis run with the protein ID, settings and result table.</p>
+<section id="review-conflicting-calls" class="level2">
+<h2 class="anchored" data-anchor-id="review-conflicting-calls">Review conflicting calls</h2>
+<p>Check whether every service used the same isoform. Record the provider, sequence, individual calls and date. A timeout supplies no evidence about localization. If the automatic services are unavailable, follow <strong>DeepLoc 2.1 website result</strong> to import an external result for the same protein.</p>
+<p>Agreement between predictors can help prioritize candidates for experimental validation. It cannot establish localization in a particular tissue or developmental stage.</p>
 
 
 </section>

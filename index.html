@@ -49,9 +49,12 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-1929dfa9a19cf5c305b1855e2250b679.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-266a644cb75e1ad6d45e0979549a47db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-78061b2d5f782b9bb5d90c953012b67e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -83,6 +86,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="shortcut icon" type="image/x-icon" href="https://raw.githubusercontent.com/xuebinzhang-lab/ProtVis/dev/app/www/ProtVis_ico.ico">
 
 
+<link rel="stylesheet" href="assets/responsive.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -409,6 +413,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./content/reproducibility/publication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Publication reproduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./content/reproducibility/cli.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Headless / CLI</span></a>
   </div>
@@ -468,7 +478,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./content/Downstream_analysis/Overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Overview &amp; QC</span></a>
+ <span class="menu-text">Data summary · Overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -620,7 +630,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./content/Toolkits/Plant_mPLoc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Plant-mPLoc</span></a>
+ <span class="menu-text">Subcellular localization</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -695,9 +705,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#from-raw-mass-spectra-and-quantitative-proteomes-to-biological-insight" id="toc-from-raw-mass-spectra-and-quantitative-proteomes-to-biological-insight" class="nav-link active" data-scroll-target="#from-raw-mass-spectra-and-quantitative-proteomes-to-biological-insight">From raw mass spectra and quantitative proteomes to biological insight</a></li>
+  <li><a href="#start-with-your-data" id="toc-start-with-your-data" class="nav-link active" data-scroll-target="#start-with-your-data">Start with your data</a></li>
   <li><a href="#protvis-at-a-glance" id="toc-protvis-at-a-glance" class="nav-link" data-scroll-target="#protvis-at-a-glance">ProtVis at a glance</a></li>
-  <li><a href="#recommended-analysis-paths" id="toc-recommended-analysis-paths" class="nav-link" data-scroll-target="#recommended-analysis-paths">Recommended analysis paths</a></li>
+  <li><a href="#from-import-to-interpretation" id="toc-from-import-to-interpretation" class="nav-link" data-scroll-target="#from-import-to-interpretation">From import to interpretation</a></li>
   <li><a href="#reproducibility-by-design" id="toc-reproducibility-by-design" class="nav-link" data-scroll-target="#reproducibility-by-design">Reproducibility by design</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/blob/main/index.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -730,97 +740,55 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="from-raw-mass-spectra-and-quantitative-proteomes-to-biological-insight" class="level2 hero">
-<h2 class="anchored" data-anchor-id="from-raw-mass-spectra-and-quantitative-proteomes-to-biological-insight">From raw mass spectra and quantitative proteomes to biological insight</h2>
-<p><strong>ProtVis</strong> is an R/Shiny proteomics platform that connects raw-data search, multi-source quantitative import, preprocessing, project QC, differential protein analysis, functional interpretation, multi-omics, PTM evidence and publication-ready visualization in one traceable workflow.</p>
-<p><a href="./content/installation.html">Install ProtVis</a> · <a href="./content/Project_init/Project_init.html">Start a project</a> · <a href="./content/data_import/raw_sage_search.html">Run Sage</a> · <a href="./content/data_import/fragpipe_search.html">Run FragPipe</a> · <a href="./content/reproducibility/ProtVis_dataset.html">Understand schema v4</a></p>
+<section id="start-with-your-data" class="level2 hero">
+<h2 class="anchored" data-anchor-id="start-with-your-data">Start with your data</h2>
+<p><a href="./content/installation.html">Install ProtVis</a> · <a href="./content/data_import/data_import.html#try">Try a built-in example</a> · <a href="./content/reproducibility/publication.html">Reproduce the study</a></p>
 </section>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Documentation version
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>This edition is aligned to <strong>ProtVis 1.0.1 on the <code>anhuikylin/ProtVis</code> <code>dev</code> branch</strong>. ProtVis is under active development; this cookbook follows the current source and marks archived reproduction modes explicitly.</p>
-</div>
-</div>
+<p>This guide follows <strong>ProtVis 1.0.1</strong> (<a href="https://github.com/anhuikylin/ProtVis/tree/d0c1e2ddf64c6cbb5d3ce5683bcf57e80f038bee">dev · d0c1e2d</a>). Select a figure to enlarge it.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>What you have</th>
+<th>Where to start</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Instrument files or mzML and FASTA</td>
+<td><a href="./content/Project_init/Project_init.html">Project init</a>, then <a href="./content/data_import/raw_sage_search.html">Sage</a> or <a href="./content/data_import/fragpipe_search.html">FragPipe</a></td>
+</tr>
+<tr class="even">
+<td>A software export or a quantitative matrix</td>
+<td><a href="./content/data_import/data_import.html#upload">Project → Data input</a> · <a href="./content/introduce.html#inputs">Figure 2</a></td>
+</tr>
+<tr class="odd">
+<td>A saved analysis</td>
+<td><a href="./content/reproducibility/checkpoints.html#explorer">Project → Dataset explorer</a> · <a href="./content/introduce.html#recovery">Figure 3</a></td>
+</tr>
+<tr class="even">
+<td>The three B73/Y12 study files</td>
+<td><a href="./content/reproducibility/publication.html">Project → Publication reproduction</a></td>
+</tr>
+</tbody>
+</table>
 <section id="protvis-at-a-glance" class="level2">
 <h2 class="anchored" data-anchor-id="protvis-at-a-glance">ProtVis at a glance</h2>
 <p>The current workflow has two principal entry routes. <strong>Raw LC-MS data + FASTA</strong> enter through <strong>Search</strong>, where ProtVis provides <strong>Sage</strong> and <strong>FragPipe</strong> backends. Quantitative outputs from mainstream proteomics software or a user-defined matrix enter through source-specific import/parsing. Both routes converge on the same <code>ProtVis_dataset</code> schema v4.</p>
-<div id="fig-protvis-overview-workflow" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="Overview workflow in ProtVis. Data input supports raw LC-MS plus FASTA through Sage search and quantitative outputs from mainstream proteomics software or a user-defined matrix. ProtVis_dataset connects preprocessing, data summary including abundance heatmap, differential abundance and functional analysis, multi-omics/WGCNA, candidate-protein function and modification analysis, and candidate-pathway enzymes, reactions, and products to measure.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-protvis-overview-workflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/screenshots/Figure 1.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="Overview workflow in ProtVis. Data input supports raw LC-MS plus FASTA through Sage search and quantitative outputs from mainstream proteomics software or a user-defined matrix. ProtVis_dataset connects preprocessing, data summary including abundance heatmap, differential abundance and functional analysis, multi-omics/WGCNA, candidate-protein function and modification analysis, and candidate-pathway enzymes, reactions, and products to measure.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-protvis-overview-workflow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Overview workflow in ProtVis. Raw LC-MS data and FASTA enter through database search, while mainstream proteomics software outputs and user-defined matrices enter through quantitative import. Both converge on ProtVis_dataset and continue through preprocessing, data summary, downstream analysis, multi-omics/WGCNA, candidate-protein characterization (function and modifications), and candidate-pathway exploration (enzymes/reactions and products to measure).
-</figcaption>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/figure-1.jpeg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Article Figure 1. Overview of the ProtVis analysis workflow."><img src="images/figure-1.jpeg" class="img-fluid figure-img" style="width:100.0%" alt="Search mzML with FASTA or import quantitative tables, then process, check and interpret protein abundances across samples."></a></p>
+<figcaption>Article Figure 1. Overview of the ProtVis analysis workflow.</figcaption>
 </figure>
 </div>
-<div class="feature-grid">
-<div class="feature-card">
-<strong>Dual Search backends</strong>
-<p>
-Use bundled Sage for lightweight FASTA + mzML search or integrated FragPipe headless workflows for broader DDA/DIA/PTM searches.
-</p>
-</div>
-<div class="feature-card">
-<strong>Multi-source import</strong>
-<p>
-MaxQuant, Proteome Discoverer, DIA-NN, Spectronaut, FragPipe, Skyline, Mascot, OpenMS and user-defined quantitative matrices converge on one data model.
-</p>
-</div>
-<div class="feature-card">
-<strong>ProtVis_dataset schema v4</strong>
-<p>
-Append-only run history, result registry, workflow graph, artifact index, assay registry, aligned metadata and structured provenance preserve the full analysis lineage.
-</p>
-</div>
-<div class="feature-card">
-<strong>Project Dashboard</strong>
-<p>
-Audit proteins/samples, completeness, CV, missingness, workflow state, input-file fingerprints and Sage/FragPipe search QC; resume from the latest valid node.
-</p>
-</div>
-<div class="feature-card">
-<strong>Recommended DEP</strong>
-<p>
-Analyze observed pre-imputation log2 intensities with detection filtering, median centering, robust limma/BH FDR, plus a separate presence/absence evidence stream.
-</p>
-</div>
-<div class="feature-card">
-<strong>Biological interpretation</strong>
-<p>
-Continue into GO/KEGG enrichment, directional KEGG, GSEA, Pathview, PPI, WGCNA, co-enrichment, metaproteomics and expression profiling.
-</p>
-</div>
-<div class="feature-card">
-<strong>PSM-level evidence</strong>
-<p>
-Use PSM Explorer to inspect Protein → Peptide → PSM → MS/MS evidence with PTM-aware theoretical fragments and annotated spectra.
-</p>
-</div>
-<div class="feature-card">
-<strong>GUI + CLI</strong>
-<p>
-The Shiny interface and <code>run_protvis_cli()</code> share the same project, search, checkpoint, provenance and export backend.
-</p>
-</div>
-</div>
 </section>
-<section id="recommended-analysis-paths" class="level2">
-<h2 class="anchored" data-anchor-id="recommended-analysis-paths">Recommended analysis paths</h2>
-<p>For <strong>vendor RAW data</strong>:</p>
-<p><strong>RAW → mzML when required → Project init → Search (Sage or FragPipe) → Project Dashboard → Pre-processing → Overview/QC → Recommended DEP → Interpretation</strong></p>
-<p>For <strong>already converted mzML + FASTA</strong>:</p>
-<p><strong>Project init → Search → Project Dashboard → Pre-processing → Overview/QC → Recommended DEP → Interpretation</strong></p>
-<p>For <strong>MaxQuant</strong>:</p>
-<p><strong>Project init → MaxQuant Output Preparation → Project Dashboard → Pre-processing → Overview/QC → Recommended DEP → Interpretation</strong></p>
-<p>For <strong>other tabular outputs</strong>, use the matching source parser and then enter the shared workflow.</p>
+<section id="from-import-to-interpretation" class="level2">
+<h2 class="anchored" data-anchor-id="from-import-to-interpretation">From import to interpretation</h2>
+<ol type="1">
+<li>Open <a href="./content/reproducibility/Project_Dashboard.html">Project Dashboard</a>. Check sample IDs, group assignments and missing values before <a href="./content/Pre_processing/Pre_processing.html">preprocessing</a>.</li>
+<li>Use <a href="./content/Downstream_analysis/Overview.html">Data summary → Overview</a> to examine sample agreement and variation. Check <strong>Protein counts &amp; cumulative abundance</strong> for samples dominated by a few proteins.</li>
+<li>Define a contrast in <a href="./content/Downstream_analysis/DEP_analysis.html">DEP analysis</a>. For a selected protein list use <a href="./content/Downstream_analysis/Enrichment_analysis.html">enrichment analysis</a>. For a ranked comparison see <a href="./content/Downstream_analysis/GSEA.html">GSEA</a>.</li>
+<li>In <strong>Project → Results &amp; candidates</strong>, select a run and source table. Save candidate IDs, open the first ID in Protein Workbench or send a numeric selection to <a href="./content/Multi_omics_data/Multi_omics_data.html">Multi-omics</a>.</li>
+</ol>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1415,6 +1383,38 @@ The Shiny interface and <code>run_protvis_cli()</code> share the same project, s
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

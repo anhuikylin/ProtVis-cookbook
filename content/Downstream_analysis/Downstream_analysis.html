@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-1929dfa9a19cf5c305b1855e2250b679.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-266a644cb75e1ad6d45e0979549a47db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-78061b2d5f782b9bb5d90c953012b67e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -84,6 +84,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="shortcut icon" type="image/x-icon" href="https://raw.githubusercontent.com/xuebinzhang-lab/ProtVis/dev/app/www/ProtVis_ico.ico">
 
 
+<link rel="stylesheet" href="../../assets/responsive.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -410,6 +411,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../content/reproducibility/publication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Publication reproduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../../content/reproducibility/cli.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Headless / CLI</span></a>
   </div>
@@ -469,7 +476,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/Downstream_analysis/Overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Overview &amp; QC</span></a>
+ <span class="menu-text">Data summary · Overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -621,7 +628,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/Toolkits/Plant_mPLoc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Plant-mPLoc</span></a>
+ <span class="menu-text">Subcellular localization</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -737,10 +744,10 @@ ul.task-list li input[type="checkbox"] {
 <p>Recommended order:</p>
 <ol type="1">
 <li><strong>Project Dashboard</strong> — confirm current workflow/run validity and project-wide QC.</li>
-<li><strong>Overview &amp; QC</strong> — correlation, expression heatmap, archived UMAP reproduction, normalized intensity density and protein CV.</li>
-<li><strong>DEP analysis</strong> — use Recommended DEP for new work; use Archived reproduction only for historical comparability.</li>
-<li><strong>Enrichment analysis</strong> — standard GO/KEGG ORA or the directional KEGG reproduction workspace.</li>
-<li><strong>GSEA</strong> — standard ranked-list GSEA or B73-Y12 figure reproduction from stored DEP results.</li>
+<li><strong>Overview &amp; QC</strong> — correlation, expression heatmap, built-in UMAP preset, normalized intensity density and protein CV.</li>
+<li><strong>DEP analysis</strong> — use Recommended DEP for new work; use Built-in DEP workflow only for historical comparability.</li>
+<li><strong>Enrichment analysis</strong> — standard GO/KEGG ORA or the Enrichment Summary panel.</li>
+<li><strong>GSEA</strong> — <a href="../../content/Downstream_analysis/GSEA.html">count-based or built-in GSEA</a>, or the separate <a href="../../content/reproducibility/publication.html">publication profile</a>.</li>
 <li><strong>Pathview</strong> — project pathway-level effects onto KEGG maps.</li>
 <li>Add <strong>STRINGdb PPI, WGCNA, co-enrichment, metaproteomics</strong> or other specialized modules when they answer the biological question.</li>
 </ol>
@@ -1330,8 +1337,8 @@ Important
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../content/Downstream_analysis/Overview.html" class="pagination-link" aria-label="Overview &amp; QC">
-        <span class="nav-page-text">Overview &amp; QC</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../content/Downstream_analysis/Overview.html" class="pagination-link" aria-label="Data summary · Overview">
+        <span class="nav-page-text">Data summary · Overview</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

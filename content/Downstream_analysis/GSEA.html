@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Run standard file-driven GSEA or reproduce the B73-Y12 phenylpropanoid figure from archived/current DEP rankings.">
+<meta name="description" content="Choose between count-based GSEA, the built-in Root_VE workflow and the B73/Y12 publication profile.">
 
 <title>GSEA – ProtVis Cookbook</title>
 <style>
@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-1929dfa9a19cf5c305b1855e2250b679.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-266a644cb75e1ad6d45e0979549a47db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-78061b2d5f782b9bb5d90c953012b67e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -84,6 +84,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="shortcut icon" type="image/x-icon" href="https://raw.githubusercontent.com/xuebinzhang-lab/ProtVis/dev/app/www/ProtVis_ico.ico">
 
 
+<link rel="stylesheet" href="../../assets/responsive.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -410,6 +411,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../content/reproducibility/publication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Publication reproduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../../content/reproducibility/cli.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Headless / CLI</span></a>
   </div>
@@ -469,7 +476,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/Downstream_analysis/Overview.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Overview &amp; QC</span></a>
+ <span class="menu-text">Data summary · Overview</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -621,7 +628,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/Toolkits/Plant_mPLoc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Plant-mPLoc</span></a>
+ <span class="menu-text">Subcellular localization</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -696,14 +703,9 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#analysis-modes" id="toc-analysis-modes" class="nav-link active" data-scroll-target="#analysis-modes">Analysis modes</a></li>
+  <li><a href="#choose-the-input-first" id="toc-choose-the-input-first" class="nav-link active" data-scroll-target="#choose-the-input-first">Choose the input first</a></li>
   <li><a href="#standard-gsea" id="toc-standard-gsea" class="nav-link" data-scroll-target="#standard-gsea">Standard GSEA</a></li>
-  <li><a href="#b73-y12-figure-reproduction" id="toc-b73-y12-figure-reproduction" class="nav-link" data-scroll-target="#b73-y12-figure-reproduction">B73-Y12 Figure reproduction</a>
-  <ul class="collapse">
-  <li><a href="#load-comparisons" id="toc-load-comparisons" class="nav-link" data-scroll-target="#load-comparisons">Load comparisons</a></li>
-  <li><a href="#root_ve-reproduction-source" id="toc-root_ve-reproduction-source" class="nav-link" data-scroll-target="#root_ve-reproduction-source">Root_VE reproduction source</a></li>
-  </ul></li>
-  <li><a href="#outputs" id="toc-outputs" class="nav-link" data-scroll-target="#outputs">Outputs</a></li>
+  <li><a href="#built-in-gsea-workflow" id="toc-built-in-gsea-workflow" class="nav-link" data-scroll-target="#built-in-gsea-workflow">Built-in GSEA workflow</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/edit/main/content/Downstream_analysis/GSEA.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/blob/main/content/Downstream_analysis/GSEA.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -718,7 +720,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Run standard file-driven GSEA or reproduce the B73-Y12 phenylpropanoid figure from archived/current DEP rankings.
+    Choose between count-based GSEA, the built-in Root_VE workflow and the B73/Y12 publication profile.
   </div>
 </div>
 
@@ -735,14 +737,35 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="analysis-modes" class="level2">
-<h2 class="anchored" data-anchor-id="analysis-modes">Analysis modes</h2>
-<p>The current GSEA page starts with:</p>
-<ul>
-<li><strong>Standard GSEA</strong></li>
-<li><strong>B73-Y12 Figure reproduction</strong></li>
-</ul>
-<p>These modes intentionally use different inputs.</p>
+<section id="choose-the-input-first" class="level2">
+<h2 class="anchored" data-anchor-id="choose-the-input-first">Choose the input first</h2>
+<p>Open <strong>Downstream analysis → GSEA analysis</strong> for the first two workflows.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Starting point</th>
+<th>Route</th>
+<th>Ranking and inference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Count matrix and group labels</td>
+<td>Standard GSEA</td>
+<td>DESeq2 followed by clusterProfiler</td>
+</tr>
+<tr class="even">
+<td>Bundled Root_VE example or a stored DEP comparison</td>
+<td>Built-in GSEA workflow</td>
+<td>Bundled or recalculated ranking with fgseaMultilevel</td>
+</tr>
+<tr class="odd">
+<td>Corrected reporters, KEGG workbook and study GMT</td>
+<td><a href="../../content/reproducibility/publication.html">Project → Publication reproduction</a></td>
+<td>Two shoot rankings by log₂ fold change with same-sign permutation P values</td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="standard-gsea" class="level2">
 <h2 class="anchored" data-anchor-id="standard-gsea">Standard GSEA</h2>
@@ -755,48 +778,15 @@ ul.task-list li input[type="checkbox"] {
 <p>The standard workflow builds a differential ranking and runs <code>clusterProfiler::GSEA()</code>. Current controls include <code>minGSSize</code>, <code>maxGSSize</code>, Top X pathways, significant-only (<code>p.adjust &lt; 0.05</code>), NES/p.adjust sorting, and a selected pathway for the enrichment curve.</p>
 <p>Because the standard ranking step uses count-model logic, do not supply already log-transformed continuous protein intensities as though they were integer counts.</p>
 </section>
-<section id="b73-y12-figure-reproduction" class="level2">
-<h2 class="anchored" data-anchor-id="b73-y12-figure-reproduction">B73-Y12 Figure reproduction</h2>
-<p>This mode works from previously stored DEP results rather than forcing the user to rebuild a separate expression/count input.</p>
-<section id="load-comparisons" class="level3">
-<h3 class="anchored" data-anchor-id="load-comparisons">Load comparisons</h3>
-<p>Click <strong>LOAD PREVIOUS DEP RESULTS</strong>. You can select multiple DEP comparisons, <strong>Select all</strong>, <strong>Clear</strong>, or choose <strong>Root_VE only</strong>. A separate <strong>Focus comparison</strong> determines which selected comparison is displayed in detail.</p>
-<p>The reproduction pathway is currently fixed to <strong>Phenylpropanoid biosynthesis</strong> for the archived target.</p>
-</section>
-<section id="root_ve-reproduction-source" class="level3">
-<h3 class="anchored" data-anchor-id="root_ve-reproduction-source">Root_VE reproduction source</h3>
-<p>Two sources are available:</p>
+<section id="built-in-gsea-workflow" class="level2">
+<h2 class="anchored" data-anchor-id="built-in-gsea-workflow">Built-in GSEA workflow</h2>
+<p>Choose <strong>Built-in GSEA workflow</strong> under <strong>Analysis mode</strong>. This workflow focuses on <strong>Phenylpropanoid biosynthesis</strong>.</p>
 <ul>
-<li><strong>Exact supplied figure (historical Root_VE)</strong> — default exact target;</li>
-<li><strong>Recalculate from loaded DEP result</strong> — rebuild the ranking from the selected stored comparison.</li>
+<li>For the example, choose <strong>Bundled workflow data (Root_VE)</strong>. The interface describes 6,905 KEGG-annotated ranked proteins, 196 map00940 hits and a B73 − Y12 moderated t statistic.</li>
+<li>For your own comparisons, click <strong>LOAD PREVIOUS DEP RESULTS</strong>, select the comparisons and a <strong>Focus comparison</strong>, then choose <strong>Recalculate from loaded DEP result</strong>. This also makes Root_VE use your results.</li>
 </ul>
-<p>The frozen historical Root_VE target records <strong>11,049 ranked proteins</strong>, <strong>196 map00940 hits</strong>, the historical <strong>B73 − Y12 log2FC</strong> metric, and weighted GSEA <strong>p = 1</strong>. It is bundled specifically to match the supplied historical panel.</p>
-<p>When recalculating from stored DEP, the ranking metric can be:</p>
-<ul>
-<li>moderated t statistic (script method);</li>
-<li>log2 fold change;</li>
-<li>signed <code>-log10(P-value)</code>.</li>
-</ul>
-<p>Protein inclusion can use all tested proteins (the GSEA default) or custom thresholds.</p>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Keep comparison direction consistent
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Changing B73−Y12 to Y12−B73 reverses the ranked statistic and therefore the enrichment direction. Record the comparison direction and ranking metric with every exported GSEA figure.</p>
-</div>
-</div>
-</section>
-</section>
-<section id="outputs" class="level2">
-<h2 class="anchored" data-anchor-id="outputs">Outputs</h2>
-<p>Both modes provide ranked-pathway results and pathway-level visualization/export. In reproduction mode, selected comparisons can be recalculated while Root_VE can remain locked to the exact historical archive when exact panel reproduction is required.</p>
-<p>Use standard mode for new general-purpose GSEA; use archived mode only when the historical B73/Y12 figure is the explicit target.</p>
+<p>Use <strong>All tested proteins (GSEA default)</strong> to retain the ranking. Choose the moderated t statistic, log₂ fold change or signed −log₁₀(P-value) under <strong>Ranking metric</strong>. Record the metric, comparison direction, inclusion rule and pathway membership with the result.</p>
+<p>A positive enrichment score places hits toward the top of the descending ranking. Check the group order before naming the enriched genotype. For comparisons across runs, check the ranked universe and the test method as well as the pathway name.</p>
 
 
 </section>
