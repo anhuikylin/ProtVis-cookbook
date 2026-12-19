@@ -17,14 +17,15 @@ This cookbook follows **ProtVis 1.0.1** from **`anhuikylin/ProtVis@dev`**. The `
 options(repos = c(CRAN = "https://mirrors.tuna.tsinghua.edu.cn/CRAN/"))
 install.packages("pak")
 
-pak::pak("anhuikylin/ProtVis@dev")
+pak::pak(c("anhuikylin/ProtVisDatabase", "anhuikylin/ProtVis@dev"))
 ```
 
-Verify:
+ProtVisDatabase provides examples, backgrounds, templates and Sage executables. Install it alongside ProtVis before opening the app. Record both package versions and Git revisions for a reproducible run.
 
 ```r
-packageVersion("ProtVis")
-# 1.0.1 for the current cookbook baseline
+for (pkg in c("ProtVis", "ProtVisDatabase")) {
+  print(packageDescription(pkg, fields = c("Version", "RemoteSha")))
+}
 ```
 
 ## Updating an existing installation
@@ -41,7 +42,7 @@ Close other R sessions that are currently using ProtVis before reinstalling.
 
 ## Sage is bundled on all supported desktop/server platforms
 
-ProtVis now includes platform-specific Sage executables:
+ProtVis looks up the Sage executable in ProtVisDatabase for these platforms.
 
 | Platform | Bundled location |
 |---|---|
@@ -97,7 +98,7 @@ or:
 ProtVis::run_ProtVis()
 ```
 
-After launch, confirm that the navbar includes **Homepage**, **Project init**, **Search**, **Project Dashboard**, **Pre-processing**, **Downstream analysis**, **Multi-omics**, **PTM**, **PSM Explorer**, **Release data**, **Toolkits**, and **Help**. Search is shown only for Raw projects.
+After launch, open **Project → Data input** to [test a built-in example](data_import/data_import.qmd#try). **Project Dashboard** is also in **Project**. Selecting Raw in **Project init** reveals **Search**.
 
 ## Headless check
 

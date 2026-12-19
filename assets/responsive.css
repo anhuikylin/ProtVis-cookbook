@@ -1,0 +1,9 @@
+/* Keep technical identifiers readable without widening the page. */
+@media (max-width: 700px) {
+  main :is(th, td, h1, h2, h3, p, li, a),
+  main table code {
+    overflow-wrap: anywhere;
+  }
+  main table code { white-space: normal; }
+  main pre { overflow-x: auto; }
+}

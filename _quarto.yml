@@ -57,6 +57,8 @@ website:
             text: ProtVis_dataset schema v4
           - href: content/reproducibility/checkpoints.qmd
             text: Checkpoints & recovery
+          - href: content/reproducibility/publication.qmd
+            text: Publication reproduction
           - href: content/reproducibility/cli.qmd
             text: Headless / CLI
       - section: "Pre-processing"
@@ -76,7 +78,7 @@ website:
           - href: content/Downstream_analysis/Downstream_analysis.qmd
             text: Workflow overview
           - href: content/Downstream_analysis/Overview.qmd
-            text: Overview & QC
+            text: Data summary · Overview
           - href: content/Downstream_analysis/DEP_analysis.qmd
             text: DEP analysis
           - href: content/Downstream_analysis/Enrichment_analysis.qmd
@@ -124,7 +126,7 @@ website:
           - href: content/Toolkits/Protein_Extract.qmd
             text: Protein extract
           - href: content/Toolkits/Plant_mPLoc.qmd
-            text: Plant-mPLoc
+            text: Subcellular localization
           - href: content/Toolkits/Background_Make.qmd
             text: Background make
           - href: content/Toolkits/Protein_Links.qmd
@@ -152,6 +154,7 @@ format:
       light: [cosmo, assets/theme.scss]
       dark: [darkly, assets/theme-dark.scss]
     include-in-header: assets/protvis-icon.html
+    css: assets/responsive.css
     toc: true
     toc-depth: 3
     toc-title: "On this page"
@@ -161,6 +164,7 @@ format:
     link-external-newwindow: true
     fig-align: center
     fig-responsive: true
+    lightbox: auto
 
 execute:
   freeze: auto

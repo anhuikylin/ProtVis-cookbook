@@ -29,9 +29,9 @@ Current Recommended DEP defaults are:
 The **DEP mode** selector provides:
 
 - **Recommended DEP** — use for new analyses;
-- **Archived reproduction** — uses the historical Step6 normalized matrix/settings for exact comparability with older figures.
+- **Built-in DEP workflow** — uses the historical Step6 normalized matrix/settings for exact comparability with older figures.
 
-Archived reproduction can retain the historical matrix shift; do not use it merely because it produces more significant proteins.
+Built-in DEP workflow can retain the historical matrix shift; do not use it merely because it produces more significant proteins.
 
 ## Comparison table
 
@@ -67,7 +67,7 @@ DEP Summary can export both:
 
 ## Main result views
 
-![Earlier DEP interface screenshot. The current 1.0.1 layout adds Recommended DEP/Archived reproduction controls, detection filtering, FDR/multiple-testing choices and parallel evidence while retaining result tables, volcano/heatmap and summary views.](../../images/screenshots/PixPin_2026-09-13_18-38-39.png){#fig-dep-gui fig-alt="ProtVis DEP screenshot. Current interface now defaults to observed-data Recommended DEP with detection filtering, robust limma/BH FDR and separate presence-absence evidence." width="100%" fig-align="center"}
+![Earlier DEP interface screenshot. The current 1.0.1 layout adds Recommended DEP/Built-in DEP workflow controls, detection filtering, FDR/multiple-testing choices and parallel evidence while retaining result tables, volcano/heatmap and summary views.](../../images/screenshots/PixPin_2026-09-13_18-38-39.png){#fig-dep-gui fig-alt="ProtVis DEP screenshot. Current interface now defaults to observed-data Recommended DEP with detection filtering, robust limma/BH FDR and separate presence-absence evidence." width="100%" fig-align="center"}
 
 Review results in this order: **full result table → statistical thresholds/method metadata → volcano → heatmap → summary/evidence tables**. Visual thresholds should never be the only stored definition of significance.
 

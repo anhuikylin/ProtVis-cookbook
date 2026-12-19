@@ -17,7 +17,7 @@ Use the expandable [Protein Workbench](Protein_Workbench.qmd) documentation for 
 |---|---|
 | **Protein Workbench** | integrated protein-centric analysis hub |
 | **Protein Extract** | extract protein sequences from FASTA by identifiers |
-| **Plant-mPLoc** | plant subcellular-localization prediction |
+| **Subcellular localization** | plant subcellular-localization prediction |
 | **Background Make** | build GO/KEGG background workbooks |
 | **Protein Links** | UniProt/InterPro/SWISS-MODEL-oriented protein links and sequence search |
 | **Protein Structure** | bio3d-based structure/NMA inspection |

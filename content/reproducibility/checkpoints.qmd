@@ -11,8 +11,20 @@ ProtVis 1.0.1 uses both **schema-v4 run history** and serialized **checkpoints/s
 
 The project saves sample information, feature information, the abundance matrix, protein annotations, analysis results, and settings and processing history together in `ProtVis_dataset` at each analytical stage. From saved states and checkpoints, researchers can resume after an interruption, reopen an earlier stage to inspect saved measurements, or revise a processing decision and repeat dependent steps.
 
-![Standardized ProtVis_dataset saved at each analytical stage (Panel A) connects sample information, feature information, the abundance matrix, protein annotations, analysis results, and settings and processing history. Saved states and checkpoints support three recovery workflows (Panel B: Resume, Inspect, Revise): resuming from saved step 3 after an interruption at step 4, reopening step 3 after completing step 6 to inspect saved measurements, or changing a setting at step 4 and repeating dependent steps.](../../images/screenshots/Figure%203.svg){#fig-protvis-dataset-recovery fig-cap="Standardized ProtVis_dataset saved at each stage and stage-based workflow recovery (Resume, Inspect, Revise)." fig-alt="Panel A shows a standardized ProtVis_dataset saved at each analytical stage combining sample information, feature information, abundance matrix, protein annotations, analysis results, and settings and processing history. Panel B shows how researchers use a saved stage: resume after an interruption by loading saved step 3 and continuing with step 4, inspect an earlier stage by reopening step 3 after completing step 6, and revise a processing decision by changing a setting at step 4 and repeating step 4 and dependent steps." width="100%" fig-align="center"}
+![Article Figure 3. Standardized data organization and checkpoint-based recovery.](../../images/figure-3.svg){.lightbox fig-alt="Panel A shows six parts of a saved dataset. Panel B shows how to resume at step 4, inspect step 3 or revise step 4 and its dependents." width="100%"}
 
+
+## Inspect, resume or revise {#explorer}
+
+Open **Project → Dataset explorer**. Click **Refresh**, select a **Saved stage** and click **Inspect**. The active dataset stays unchanged while you inspect a snapshot.
+
+| Goal in article Figure 3B | Action |
+|---|---|
+| Continue after an interruption | Inspect the last successful stage, check the next **Pipeline node** and the plan, then click **Resume**. |
+| Review earlier measurements | Select **Abundance** or **Compare with active** under **Dataset section**. Use **Download table** to keep a copy and **View active** to return. |
+| Change a processing decision | Choose the node to rerun, edit **Node settings (JSON)** and check which dependent steps will run. Select **Revise completed steps**. |
+
+Execution starts in a new directory. **Activate inspected version** changes the active state. Use **Project with stage history (.rds)** to carry earlier stages to another session and open the export in **Project → Pipeline and export**.
 
 ## Canonical checkpoint stages
 

@@ -1,16 +1,17 @@
 ---
 title: "GSEA"
-description: "Run standard file-driven GSEA or reproduce the B73-Y12 phenylpropanoid figure from archived/current DEP rankings."
+description: "Choose between count-based GSEA, the built-in Root_VE workflow and the B73/Y12 publication profile."
 ---
 
-## Analysis modes
+## Choose the input first
 
-The current GSEA page starts with:
+Open **Downstream analysis → GSEA analysis** for the first two workflows.
 
-- **Standard GSEA**
-- **B73-Y12 Figure reproduction**
-
-These modes intentionally use different inputs.
+| Starting point | Route | Ranking and inference |
+|---|---|---|
+| Count matrix and group labels | Standard GSEA | DESeq2 followed by clusterProfiler |
+| Bundled Root_VE example or a stored DEP comparison | Built-in GSEA workflow | Bundled or recalculated ranking with fgseaMultilevel |
+| Corrected reporters, KEGG workbook and study GMT | [Project → Publication reproduction](../reproducibility/publication.qmd) | Two shoot rankings by log₂ fold change with same-sign permutation P values |
 
 ## Standard GSEA
 
@@ -24,40 +25,13 @@ The standard workflow builds a differential ranking and runs `clusterProfiler::G
 
 Because the standard ranking step uses count-model logic, do not supply already log-transformed continuous protein intensities as though they were integer counts.
 
-## B73-Y12 Figure reproduction
+## Built-in GSEA workflow
 
-This mode works from previously stored DEP results rather than forcing the user to rebuild a separate expression/count input.
+Choose **Built-in GSEA workflow** under **Analysis mode**. This workflow focuses on **Phenylpropanoid biosynthesis**.
 
-### Load comparisons
+- For the example, choose **Bundled workflow data (Root_VE)**. The interface describes 6,905 KEGG-annotated ranked proteins, 196 map00940 hits and a B73 − Y12 moderated t statistic.
+- For your own comparisons, click **LOAD PREVIOUS DEP RESULTS**, select the comparisons and a **Focus comparison**, then choose **Recalculate from loaded DEP result**. This also makes Root_VE use your results.
 
-Click **LOAD PREVIOUS DEP RESULTS**. You can select multiple DEP comparisons, **Select all**, **Clear**, or choose **Root_VE only**. A separate **Focus comparison** determines which selected comparison is displayed in detail.
+Use **All tested proteins (GSEA default)** to retain the ranking. Choose the moderated t statistic, log₂ fold change or signed −log₁₀(P-value) under **Ranking metric**. Record the metric, comparison direction, inclusion rule and pathway membership with the result.
 
-The reproduction pathway is currently fixed to **Phenylpropanoid biosynthesis** for the archived target.
-
-### Root_VE reproduction source
-
-Two sources are available:
-
-- **Exact supplied figure (historical Root_VE)** — default exact target;
-- **Recalculate from loaded DEP result** — rebuild the ranking from the selected stored comparison.
-
-The frozen historical Root_VE target records **11,049 ranked proteins**, **196 map00940 hits**, the historical **B73 − Y12 log2FC** metric, and weighted GSEA **p = 1**. It is bundled specifically to match the supplied historical panel.
-
-When recalculating from stored DEP, the ranking metric can be:
-
-- moderated t statistic (script method);
-- log2 fold change;
-- signed `-log10(P-value)`.
-
-Protein inclusion can use all tested proteins (the GSEA default) or custom thresholds.
-
-::: {.callout-warning}
-## Keep comparison direction consistent
-Changing B73−Y12 to Y12−B73 reverses the ranked statistic and therefore the enrichment direction. Record the comparison direction and ranking metric with every exported GSEA figure.
-:::
-
-## Outputs
-
-Both modes provide ranked-pathway results and pathway-level visualization/export. In reproduction mode, selected comparisons can be recalculated while Root_VE can remain locked to the exact historical archive when exact panel reproduction is required.
-
-Use standard mode for new general-purpose GSEA; use archived mode only when the historical B73/Y12 figure is the explicit target.
+A positive enrichment score places hits toward the top of the descending ranking. Check the group order before naming the enriched genotype. For comparisons across runs, check the ranked universe and the test method as well as the pathway name.

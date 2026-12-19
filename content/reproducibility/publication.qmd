@@ -1,0 +1,62 @@
+---
+title: "Publication reproduction"
+description: "Run the B73/Y12 proteomics analysis from corrected MaxQuant reporters, inspect the five contrasts and verify the exported tables."
+---
+
+Use **Project → Publication reproduction** for the B73/Y12 study. It runs in R and keeps its results separate from the active project. For a new study, use [Data input](../data_import/data_import.qmd) and [Recommended DEP](../Downstream_analysis/DEP_analysis.qmd).
+
+## Prepare three files
+
+Choose **Upload files** for local files. For a configured installation, set `PROTVIS_STUDY_DIR` to the directory containing these filenames before launching ProtVis and choose **Study files**. The general examples in ProtVisDatabase cannot substitute for these study inputs.
+
+| Upload control | File and expected contents |
+|---|---|
+| MaxQuant export | `Maxquant_Export.xlsx` with corrected reporters 1–5 for each of B73_TMT1–3 and Y12_TMT1–3 |
+| KEGG background | `Enrichmentdb2.xlsx` with sheets `t2g.kegg` (TERM, GENE) and `t2n.kegg` (TERM, NAME) |
+| Study gene sets (GMT) | `gsea_genesets_used.gmt` with map00940 and the matched M00039 and M00137 lists |
+
+Each run contributes five samples in channel order. Check **Root VE**, **Root V1–V2**, **Root V4**, **Shoot VE–V2** and **Shoot V4–V8**. Three biological replicates per genotype give 30 samples. Shoot refers to the entire aboveground seedling tissue.
+
+## Run and check the analysis
+
+1. Leave **Compute NES and P (50,000 permutations)** selected and **Use archived all-draw P for historical comparison** cleared.
+2. Click **Run reproduction**. Review **Differential abundance** for the five B73 − Y12 comparisons, **PCA** for root and shoot, and **Enrichment curves** for the two shoot stages.
+3. Choose **Download results**. Save `ProtVis_B73_Y12.zip` before changing inputs or options, which clears the current result.
+
+| Check | Where to look |
+|---|---|
+| Input identity and settings | Compare the three MD5 values in `README.txt` with the supplied files. Check `p_method` for `same_sign`. |
+| Samples and effects | Use `samples.csv` to group the columns in `S6.csv`. Compare the B73 minus Y12 group means for a protein with its corresponding `S8_*.csv` logFC. Positive values indicate higher B73 scores. |
+| Counts | Compare upregulated and downregulated totals in each S8 file with the B73 and Y12 columns of `S9.csv`. |
+| Enrichment | Check the three sets in each shoot stage in `GSEA_summary.csv`, then inspect `GSEA_hits.csv` and the running ES tables. |
+| Saved objects | Use `Summary.pdf` for plots, `analysis.rds` for the complete result and `ProtVis_dataset.rds` for the dataset snapshot. |
+
+## Run the same profile in R
+
+Set the directory to the location of the three study files.
+
+```r
+folder <- "path/to/study"
+x <- ProtVis::protvis_reproduce(
+  maxquant = file.path(folder, "Maxquant_Export.xlsx"),
+  background = file.path(folder, "Enrichmentdb2.xlsx"),
+  membership = file.path(folder, "gsea_genesets_used.gmt")
+)
+scores <- do.call(rbind, lapply(x$GSEA, function(z) z$summary))
+stopifnot(nrow(x$samples) == 30, length(x$S8) == 5,
+          nrow(scores) == 6, x$provenance$p_method == "same_sign",
+          all(abs(scores$P - (scores$tail_count + 1) /
+              (scores$same_n + 1)) < 1e-12))
+print(x$S9)
+print(scores)
+```
+
+## Interpret the outputs
+
+**Missing observations.** The study profile median-centers each sample in the rounded S5 matrix. It adds five plus the absolute minimum of each centered protein profile and assigns 1 to positions missing in S4. The common shift cancels when both groups have complete measurements. When one group is missing, the contrast depends on the assigned baseline and cannot establish a measured abundance ratio. Genotype and labeling chemistry are confounded.
+
+**Differential abundance.** S8 retains the native limma B statistic and reports the study-specific prior separately as `B_fixed_prior`. Classification uses adjusted P and logFC.
+
+**GSEA.** This profile ranks proteins by B73 − Y12 log₂ fold change. Each test resets the PCG64 stream to seed 42. NES uses the magnitude of the mean same-sign null score. The nominal P value is `(tail_count + 1) / (same_n + 1)`. It is unadjusted for multiple testing. The sign follows the observed enrichment score. No direction was prespecified. `P_legacy` uses all permutations in the denominator. Setting `permutations = 0L` skips null estimation.
+
+The two module lists preserve study membership and cannot independently validate the original annotation. See [GSEA analysis](../Downstream_analysis/GSEA.qmd) for the separate Root_VE example and [the source and reference checks](https://github.com/anhuikylin/ProtVis/tree/d0c1e2ddf64c6cbb5d3ce5683bcf57e80f038bee/dev/publication) for the test procedure.

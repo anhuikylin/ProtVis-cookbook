@@ -3,16 +3,30 @@ title: "Data input"
 description: "Choose the source-specific route that creates or restores the validated protein-by-sample matrix used by the shared ProtVis workflow."
 ---
 
-## Source-aware input
+## Try a built-in example {#try}
 
-ProtVis 1.0.1 does not force every proteomics source through one parser. **Project init** records the source and then routes the project through the appropriate input/search step before all workflows converge on `ProtVis_dataset` schema v4.
+1. Open **Project → Data input**. Choose a **Data source** and **Built-in examples**.
+2. Select a **Data level**, then an **Example file** from the available combinations. Check the provenance and use **Download example** to inspect the source file.
+3. Click **Load demo data**. Compare the preview with the file and download the **Import report**.
+4. Save any work in the current project before clicking **Start new project with preview**. Check sample names and group assignments in **Project Dashboard**.
 
-| Route | Source-specific step | Canonical outcome |
-|---|---|---|
-| Raw / LC-MS | **Search → Sage** or **Search → FragPipe** | searched PSM/peptide/protein evidence + active protein matrix |
-| MaxQuant | **MaxQuant Output Preparation** | filtered/harmonized protein matrix |
-| Proteome Discoverer, DIA-NN, Spectronaut, FragPipe report, Skyline, Mascot, OpenMS | source parser | harmonized protein matrix |
-| User-defined matrix | direct matrix validation | harmonized protein matrix |
+If examples are missing, verify [ProtVisDatabase installation](../installation.qmd) and restart ProtVis.
+
+## Upload your own data {#upload}
+
+Choose **Upload** and select the level that matches one row of your file. [Article Figure 2](../introduce.qmd#inputs) shows how the routes converge.
+
+| Data level | What to provide |
+|---|---|
+| Native / wide protein matrix | A supported software report or a matrix with one column per sample. The source adapter handles parsing. |
+| PSM | A spectrum match identifier and its protein assignment. |
+| Precursor | A precursor ID, or a composite key such as modified sequence and charge. |
+| Peptide | A peptide identifier at the intended modification resolution. |
+| Protein group | A group identifier for each sample and quantity. |
+
+For mapped long tables, resolve contaminants, decoys and shared evidence upstream. Map protein, feature, sample and **linear, non-negative** intensity fields. Use missing values for unavailable quantities. A feature should have one quantity per sample. Count identical repeated quantities once only when they repeat the same measurement. Investigate conflicting values in the source file.
+
+Upload the optional sample sheet with matching `sample_id` and `group` fields. Click **Validate and preview**, inspect retained rows and sample columns, then **Start new project with preview**. For spectra, follow the search route below.
 
 ## Raw / LC-MS route
 
@@ -43,7 +57,7 @@ Examples of recognized structures include:
 
 Parser-backed imports are standardized into a common expression matrix and sample metadata representation while preserving source identity in provenance.
 
-## Built-in examples
+## Load examples in R
 
 `protvis_builtin_datasets()` lists bundled examples and their source metadata. The current package includes examples for MaxQuant, Proteome Discoverer, DIA-NN, Spectronaut, FragPipe, Skyline and OpenMS, including an mzTab fixture.
 

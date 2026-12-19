@@ -3,9 +3,9 @@ title: "Enrichment analysis"
 description: "Run standard GO/KEGG over-representation analysis or reproduce directional KEGG enrichment from archived B73-Y12 DEP evidence."
 ---
 
-## Two enrichment workspaces
+## Choose an analysis
 
-ProtVis 1.0.1 preserves the standard GO/KEGG workflow and adds a separate **Directional KEGG** reproduction workspace. They answer different questions and should not be mixed.
+Use a single list for GO or KEGG enrichment. To compare several DEP contrasts, open **Enrichment Summary** and select the analysis mode explicitly.
 
 ## Standard GO/KEGG enrichment
 
@@ -30,23 +30,10 @@ Choose taxonomic group, GO and/or KEGG, then run **Analysis**. Each analysis pro
 
 Keep the exact background workbook with the project because enrichment p-values depend on the tested universe.
 
-## Directional KEGG
+## Enrichment Summary
 
-The newer **Directional KEGG** tab is designed for the archived maize/teosinte Figure 3 enrichment logic. It separates directional DEP evidence, can load the archived comparison context, and calculates KEGG pathway enrichment from the supplied/bundled background rather than embedding a static pre-rendered result table.
+For a new experiment, select **Standard ORA (tested universe + BH)**. Check the selected DEP comparisons, direction, mapping coverage and tested protein universe for each contrast. Compare adjusted P values and inspect the proteins contributing to each pathway.
 
-The current layout provides selection/evidence controls, comparison/background settings, plot controls and configurable blue-gradient colors. The archived gene-membership support lives under `inst/extdata/figure3_archive/` so the historical figure can be reproduced from the analysis inputs rather than from a stored picture.
+**Built-in KEGG workflow** is the initial selection in this panel. It expects compatible built-in DEP settings and quantitative evidence. If a provenance check fails, inspect the source comparison in [DEP analysis](DEP_analysis.qmd) before rerunning it.
 
-Use this workspace when exact historical directional membership is the target. For a new dataset, use the standard enrichment tab unless the directional design is explicitly part of the analysis plan.
-
-::: {.callout-important}
-## Reproduction mode is not a new significance recommendation
-The archived Figure 3 settings exist for reproducibility. Do not adopt its gene membership or presentation thresholds as generic defaults for another experiment.
-:::
-
-## Troubleshooting
-
-**Valid table but empty plot.** Check term significance/filtering and confirm IDs match the background namespace.
-
-**No DEP list appears.** Run/store DEP first or upload a gene list explicitly.
-
-**Pathways differ from an older figure.** Confirm comparison direction, exact background database/version, DEP membership definition and whether the directional archived membership was selected.
+To reproduce the study directly from the three source files, open [Publication reproduction](../reproducibility/publication.qmd). Its KEGG mapping workbook has a different sheet layout from the standard GO/KEGG upload above.
