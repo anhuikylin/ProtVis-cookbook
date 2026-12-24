@@ -9,7 +9,7 @@ description: "A practical, reproducible user guide for ProtVis proteomics analys
 [Install ProtVis](content/installation.qmd) · [Try a built-in example](content/data_import/data_import.qmd#try) · [Reproduce the study](content/reproducibility/publication.qmd)
 :::
 
-This guide follows **ProtVis 1.0.1** ([dev · d0c1e2d](https://github.com/anhuikylin/ProtVis/tree/d0c1e2ddf64c6cbb5d3ce5683bcf57e80f038bee)). Select a figure to enlarge it.
+This guide follows **ProtVis 0.9.16** ([dev · 7bace07](https://github.com/anhuikylin/ProtVis/tree/7bace0787f060f06133524113400314e504e653b)). The manuscript reports R 4.5.3 and ProtVisDatabase 0.1.4. [Install the documented versions](content/installation.qmd#manuscript-versions). Select a figure to enlarge it.
 
 | What you have | Where to start |
 |---|---|

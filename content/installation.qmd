@@ -1,6 +1,6 @@
 ---
 title: "Installation"
-description: "Install ProtVis 1.0.1 from the active development repository and verify Sage, FragPipe and optional analysis components."
+description: "Install ProtVis 0.9.16 from the active development repository and verify Sage, FragPipe and optional analysis components."
 ---
 
 ## Recommended environment
@@ -8,10 +8,26 @@ description: "Install ProtVis 1.0.1 from the active development repository and v
 ProtVis is an R package with a Shiny interface and headless backend. Use a recent R installation and a writable package library. On Windows, Rtools may be required when a dependency must be compiled from source.
 
 ::: {.callout-note}
-This cookbook follows **ProtVis 1.0.1** from **`anhuikylin/ProtVis@dev`**. The `dev` branch changes continuously, so record the installed package version and preferably the commit used for a final analysis.
+This cookbook follows **ProtVis 0.9.16** from **`anhuikylin/ProtVis@dev`**. The `dev` branch changes continuously, so record the installed package version and preferably the commit used for a final analysis.
 :::
 
-## Clean installation
+## Manuscript versions
+
+The study reports R 4.5.3, ProtVis 0.9.16 and ProtVisDatabase 0.1.4. To install the source revisions for this edition of the guide, start a fresh R 4.5.3 session with a separate library. These pins identify the documented code and data package versions. The original analysis commit was not specified in the manuscript.
+
+```r
+install.packages("remotes", repos = "https://cloud.r-project.org")
+remotes::install_github("anhuikylin/ProtVisDatabase@1b253c5df6061bee46842ebbc9ddc7fabaa77f1c", upgrade = "never")
+remotes::install_github("anhuikylin/ProtVis@7bace0787f060f06133524113400314e504e653b", upgrade = "never")
+stopifnot(
+  as.character(packageVersion("ProtVis")) == "0.9.16",
+  as.character(packageVersion("ProtVisDatabase")) == "0.1.4"
+)
+```
+
+ProtVisDatabase 0.1.4 includes the original protein tables. The additional mapped examples require ProtVisDatabase 0.1.5 or later.
+
+## Clean installation of the development versions
 
 ```r
 options(repos = c(CRAN = "https://mirrors.tuna.tsinghua.edu.cn/CRAN/"))

@@ -33,7 +33,7 @@ ProtVis calls `set.seed()` before imputation. Preserve this value in Methods whe
 
 ## GUI workflow
 
-![Earlier Data Imputation interface in ProtVis. The current 1.0.1 app keeps the same load/visualize/run workflow but replaces the old q/MinProb area with an explicit Random seed and removes Zero from the method list.](../../images/screenshots/PixPin_2026-09-13_18-22-01.png){#fig-data-imputation-gui fig-alt="ProtVis Data Imputation screenshot showing load, missingness visualization, method selection and input/output panels. Current interface now has Random seed and no q-for-MinProb control." width="100%" fig-align="center"}
+![Earlier Data Imputation interface in ProtVis. The current 0.9.16 app keeps the same load/visualize/run workflow but replaces the old q/MinProb area with an explicit Random seed and removes Zero from the method list.](../../images/screenshots/PixPin_2026-09-13_18-22-01.png){#fig-data-imputation-gui fig-alt="ProtVis Data Imputation screenshot showing load, missingness visualization, method selection and input/output panels. Current interface now has Random seed and no q-for-MinProb control." width="100%" fig-align="center"}
 
 1. **Load data** from the active Step4/project state.
 2. **Visualize missing values** before filling anything.

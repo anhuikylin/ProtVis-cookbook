@@ -10,7 +10,7 @@ description: "Choose the source-specific route that creates or restores the vali
 3. Click **Load demo data**. Compare the preview with the file and download the **Import report**.
 4. Save any work in the current project before clicking **Start new project with preview**. Check sample names and group assignments in **Project Dashboard**.
 
-If examples are missing, verify [ProtVisDatabase installation](../installation.qmd) and restart ProtVis.
+ProtVisDatabase 0.1.4 provides eight protein tables. The ten additional mapped examples require 0.1.5 or later. If examples are missing, verify [ProtVisDatabase installation](../installation.qmd) and restart ProtVis.
 
 ## Upload your own data {#upload}
 

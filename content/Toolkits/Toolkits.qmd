@@ -5,7 +5,7 @@ description: "Protein Workbench plus focused utilities for identifiers, localiza
 
 ## Protein Workbench is the integrated protein-centric entry point
 
-In the current **ProtVis 1.0.1** Toolkits menu, **Protein Workbench** is the first item. It resolves a single protein/gene/UniProt identifier or amino-acid sequence once, then reuses that context across annotation, PTM sites, domains, AlphaFold structure, localization, STRING interactions, plant evolutionary analysis and binding-pocket prediction.
+In the current **ProtVis 0.9.16** Toolkits menu, **Protein Workbench** is the first item. It resolves a single protein/gene/UniProt identifier or amino-acid sequence once, then reuses that context across annotation, PTM sites, domains, AlphaFold structure, localization, STRING interactions, plant evolutionary analysis and binding-pocket prediction.
 
 Use the expandable [Protein Workbench](Protein_Workbench.qmd) documentation for the complete workflow:
 

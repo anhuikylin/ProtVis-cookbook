@@ -5,7 +5,7 @@ description: "Run Recommended DEP on observed pre-imputation data, preserve pres
 
 ## Recommended DEP is the default
 
-ProtVis 1.0.1 changed the default differential-protein workflow to reduce dependence on imputed values and historical matrix shifts.
+ProtVis 0.9.16 changed the default differential-protein workflow to reduce dependence on imputed values and historical matrix shifts.
 
 Current Recommended DEP defaults are:
 
@@ -67,7 +67,7 @@ DEP Summary can export both:
 
 ## Main result views
 
-![Earlier DEP interface screenshot. The current 1.0.1 layout adds Recommended DEP/Built-in DEP workflow controls, detection filtering, FDR/multiple-testing choices and parallel evidence while retaining result tables, volcano/heatmap and summary views.](../../images/screenshots/PixPin_2026-09-13_18-38-39.png){#fig-dep-gui fig-alt="ProtVis DEP screenshot. Current interface now defaults to observed-data Recommended DEP with detection filtering, robust limma/BH FDR and separate presence-absence evidence." width="100%" fig-align="center"}
+![Earlier DEP interface screenshot. The current 0.9.16 layout adds Recommended DEP/Built-in DEP workflow controls, detection filtering, FDR/multiple-testing choices and parallel evidence while retaining result tables, volcano/heatmap and summary views.](../../images/screenshots/PixPin_2026-09-13_18-38-39.png){#fig-dep-gui fig-alt="ProtVis DEP screenshot. Current interface now defaults to observed-data Recommended DEP with detection filtering, robust limma/BH FDR and separate presence-absence evidence." width="100%" fig-align="center"}
 
 Review results in this order: **full result table → statistical thresholds/method metadata → volcano → heatmap → summary/evidence tables**. Visual thresholds should never be the only stored definition of significance.
 

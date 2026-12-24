@@ -5,7 +5,7 @@ description: "Run the same ProtVis import, search, preprocessing, checkpoint and
 
 ## Why use headless mode?
 
-ProtVis 1.0.1 exposes a command-line workflow through `ProtVis::run_protvis_cli()` and the installed `exec/protvis` script. It is useful for servers, batch jobs, reproducible pipelines and projects that should run without an interactive Shiny session.
+ProtVis 0.9.16 exposes a command-line workflow through `ProtVis::run_protvis_cli()` and the installed `exec/protvis` script. It is useful for servers, batch jobs, reproducible pipelines and projects that should run without an interactive Shiny session.
 
 The CLI uses the same core dataset, search, checkpoint, provenance and export functions as the GUI.
 
