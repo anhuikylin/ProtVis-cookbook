@@ -2,11 +2,11 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="How the current ProtVis 1.0.1 workflow is organized around search/import, schema-v4 provenance and reproducible downstream analysis.">
+<meta name="description" content="How the current ProtVis 0.9.16 workflow is organized around search/import, schema-v4 provenance and reproducible downstream analysis.">
 
 <title>Overview – ProtVis Cookbook</title>
 <style>
@@ -80,14 +80,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1929dfa9a19cf5c305b1855e2250b679.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-9ccc794105f26f6b6725b9fdead36d6a.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1929dfa9a19cf5c305b1855e2250b679.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-deeb944baae0fc36d035503fc111e4b4.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-abf9231b36905c37d3080b9f8f518cfc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-deeb944baae0fc36d035503fc111e4b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-78061b2d5f782b9bb5d90c953012b67e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-266a644cb75e1ad6d45e0979549a47db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -768,7 +768,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div>
   <div class="description">
-    How the current ProtVis 1.0.1 workflow is organized around search/import, schema-v4 provenance and reproducible downstream analysis.
+    How the current ProtVis 0.9.16 workflow is organized around search/import, schema-v4 provenance and reproducible downstream analysis.
   </div>
 </div>
 
@@ -878,7 +878,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="protvis_dataset-schema-v4" class="level2">
 <h2 class="anchored" data-anchor-id="protvis_dataset-schema-v4">ProtVis_dataset schema v4</h2>
 <p>Figure S1 provides a schematic, visual representation of <code>ProtVis_dataset</code>. The object brings sample information, variable information, the expression matrix, annotations, analysis results and provenance together as one project state. The processing pipeline and downstream analysis modules operate on this connected data, while extra files and provenance preserve the associated context.</p>
-<div id="fig-protvis-dataset-schematic" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="ProtVis_dataset is depicted as an integrated project object connecting sample information, variable information, the expression matrix, annotation, analysis results and provenance. Processing steps include creation, import and validation, data cleaning and transformation, and normalization; connected analysis outputs include dimensionality reduction, differential analysis, enrichment and network analysis. Extra files and provenance are tracked with the project." data-fig-cap="Schematic representation of ProtVis_dataset.">
+<div id="fig-protvis-dataset-schematic" class="quarto-float quarto-figure quarto-figure-center anchored" alt="ProtVis_dataset is depicted as an integrated project object connecting sample information, variable information, the expression matrix, annotation, analysis results and provenance. Processing steps include creation, import and validation, data cleaning and transformation, and normalization; connected analysis outputs include dimensionality reduction, differential analysis, enrichment and network analysis. Extra files and provenance are tracked with the project." data-fig-align="center" data-fig-cap="Schematic representation of ProtVis_dataset.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-protvis-dataset-schematic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="../images/screenshots/Figure S1.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: Schematic representation of ProtVis_dataset and its connected analysis context."><img src="../images/screenshots/Figure S1.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" data-fig-cap="Schematic representation of ProtVis_dataset." alt="ProtVis_dataset is depicted as an integrated project object connecting sample information, variable information, the expression matrix, annotation, analysis results and provenance. Processing steps include creation, import and validation, data cleaning and transformation, and normalization; connected analysis outputs include dimensionality reduction, differential analysis, enrichment and network analysis. Extra files and provenance are tracked with the project."></a>

@@ -2,11 +2,11 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Install ProtVis 1.0.1 from the active development repository and verify Sage, FragPipe and optional analysis components.">
+<meta name="description" content="Install ProtVis 0.9.16 from the active development repository and verify Sage, FragPipe and optional analysis components.">
 
 <title>Installation – ProtVis Cookbook</title>
 <style>
@@ -80,14 +80,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1929dfa9a19cf5c305b1855e2250b679.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-9ccc794105f26f6b6725b9fdead36d6a.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1929dfa9a19cf5c305b1855e2250b679.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-deeb944baae0fc36d035503fc111e4b4.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-abf9231b36905c37d3080b9f8f518cfc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-deeb944baae0fc36d035503fc111e4b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-78061b2d5f782b9bb5d90c953012b67e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-266a644cb75e1ad6d45e0979549a47db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -739,7 +739,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#recommended-environment" id="toc-recommended-environment" class="nav-link active" data-scroll-target="#recommended-environment">Recommended environment</a></li>
-  <li><a href="#clean-installation" id="toc-clean-installation" class="nav-link" data-scroll-target="#clean-installation">Clean installation</a></li>
+  <li><a href="#manuscript-versions" id="toc-manuscript-versions" class="nav-link" data-scroll-target="#manuscript-versions">Manuscript versions</a></li>
+  <li><a href="#clean-installation-of-the-development-versions" id="toc-clean-installation-of-the-development-versions" class="nav-link" data-scroll-target="#clean-installation-of-the-development-versions">Clean installation of the development versions</a></li>
   <li><a href="#updating-an-existing-installation" id="toc-updating-an-existing-installation" class="nav-link" data-scroll-target="#updating-an-existing-installation">Updating an existing installation</a></li>
   <li><a href="#sage-is-bundled-on-all-supported-desktopserver-platforms" id="toc-sage-is-bundled-on-all-supported-desktopserver-platforms" class="nav-link" data-scroll-target="#sage-is-bundled-on-all-supported-desktopserver-platforms">Sage is bundled on all supported desktop/server platforms</a></li>
   <li><a href="#fragpipe-availability" id="toc-fragpipe-availability" class="nav-link" data-scroll-target="#fragpipe-availability">FragPipe availability</a></li>
@@ -761,7 +762,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div>
   <div class="description">
-    Install ProtVis 1.0.1 from the active development repository and verify Sage, FragPipe and optional analysis components.
+    Install ProtVis 0.9.16 from the active development repository and verify Sage, FragPipe and optional analysis components.
   </div>
 </div>
 
@@ -791,27 +792,39 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This cookbook follows <strong>ProtVis 1.0.1</strong> from <strong><code>anhuikylin/ProtVis@dev</code></strong>. The <code>dev</code> branch changes continuously, so record the installed package version and preferably the commit used for a final analysis.</p>
+<p>This cookbook follows <strong>ProtVis 0.9.16</strong> from <strong><code>anhuikylin/ProtVis@dev</code></strong>. The <code>dev</code> branch changes continuously, so record the installed package version and preferably the commit used for a final analysis.</p>
 </div>
 </div>
 </section>
-<section id="clean-installation" class="level2">
-<h2 class="anchored" data-anchor-id="clean-installation">Clean installation</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">repos =</span> <span class="fu">c</span>(<span class="at">CRAN =</span> <span class="st">"https://mirrors.tuna.tsinghua.edu.cn/CRAN/"</span>))</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"pak"</span>)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="fu">c</span>(<span class="st">"anhuikylin/ProtVisDatabase"</span>, <span class="st">"anhuikylin/ProtVis@dev"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="manuscript-versions" class="level2">
+<h2 class="anchored" data-anchor-id="manuscript-versions">Manuscript versions</h2>
+<p>The study reports R 4.5.3, ProtVis 0.9.16 and ProtVisDatabase 0.1.4. To install the source revisions for this edition of the guide, start a fresh R 4.5.3 session with a separate library. These pins identify the documented code and data package versions. The original analysis commit was not specified in the manuscript.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"remotes"</span>, <span class="at">repos =</span> <span class="st">"https://cloud.r-project.org"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"anhuikylin/ProtVisDatabase@1b253c5df6061bee46842ebbc9ddc7fabaa77f1c"</span>, <span class="at">upgrade =</span> <span class="st">"never"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"anhuikylin/ProtVis@7bace0787f060f06133524113400314e504e653b"</span>, <span class="at">upgrade =</span> <span class="st">"never"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.character</span>(<span class="fu">packageVersion</span>(<span class="st">"ProtVis"</span>)) <span class="sc">==</span> <span class="st">"0.9.16"</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.character</span>(<span class="fu">packageVersion</span>(<span class="st">"ProtVisDatabase"</span>)) <span class="sc">==</span> <span class="st">"0.1.4"</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>ProtVisDatabase 0.1.4 includes the original protein tables. The additional mapped examples require ProtVisDatabase 0.1.5 or later.</p>
+</section>
+<section id="clean-installation-of-the-development-versions" class="level2">
+<h2 class="anchored" data-anchor-id="clean-installation-of-the-development-versions">Clean installation of the development versions</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">repos =</span> <span class="fu">c</span>(<span class="at">CRAN =</span> <span class="st">"https://mirrors.tuna.tsinghua.edu.cn/CRAN/"</span>))</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"pak"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="fu">c</span>(<span class="st">"anhuikylin/ProtVisDatabase"</span>, <span class="st">"anhuikylin/ProtVis@dev"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>ProtVisDatabase provides examples, backgrounds, templates and Sage executables. Install it alongside ProtVis before opening the app. Record both package versions and Git revisions for a reproducible run.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (pkg <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"ProtVis"</span>, <span class="st">"ProtVisDatabase"</span>)) {</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">packageDescription</span>(pkg, <span class="at">fields =</span> <span class="fu">c</span>(<span class="st">"Version"</span>, <span class="st">"RemoteSha"</span>)))</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (pkg <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"ProtVis"</span>, <span class="st">"ProtVisDatabase"</span>)) {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">packageDescription</span>(pkg, <span class="at">fields =</span> <span class="fu">c</span>(<span class="st">"Version"</span>, <span class="st">"RemoteSha"</span>)))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="updating-an-existing-installation" class="level2">
 <h2 class="anchored" data-anchor-id="updating-an-existing-installation">Updating an existing installation</h2>
 <p>When an installation is stale, interrupted, or its lazy-load database is corrupted, start a fresh R session and use the repository’s clean installer:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"https://raw.githubusercontent.com/anhuikylin/ProtVis/dev/install_ProtVis.R"</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"https://raw.githubusercontent.com/anhuikylin/ProtVis/dev/install_ProtVis.R"</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Close other R sessions that are currently using ProtVis before reinstalling.</p>
 </section>
 <section id="sage-is-bundled-on-all-supported-desktopserver-platforms" class="level2">
@@ -845,7 +858,7 @@ Note
 </table>
 <p>ProtVis selects the bundled executable for the current operating system/architecture, restores executable permission on Unix-like systems when necessary, and falls back to <code>sage</code> on <code>PATH</code> if needed.</p>
 <p>Check from R:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ProtVis<span class="sc">::</span><span class="fu">protvis_sage_executable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>ProtVis<span class="sc">::</span><span class="fu">protvis_sage_executable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A valid path means Sage is ready.</p>
 </section>
 <section id="fragpipe-availability" class="level2">
@@ -853,27 +866,27 @@ Note
 <p>FragPipe is integrated as a second <strong>Search</strong> backend, but the complete FragPipe runtime and separately licensed companion tools are <strong>not bundled</strong> in the ProtVis package.</p>
 <p>From the GUI, open <strong>Search → FragPipe</strong> and use runtime detection, <strong>Install FragPipe</strong>, or provide a manual installation path. The runtime table checks FragPipe, workflows, tools folder, MSFragger, IonQuant, diaTracer, DIA-NN, Java and Python.</p>
 <p>Programmatic checks:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>ProtVis<span class="sc">::</span><span class="fu">protvis_fragpipe_status</span>()</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>ProtVis<span class="sc">::</span><span class="fu">protvis_fragpipe_workflow_presets</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>ProtVis<span class="sc">::</span><span class="fu">protvis_fragpipe_status</span>()</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>ProtVis<span class="sc">::</span><span class="fu">protvis_fragpipe_workflow_presets</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>On macOS, the current integration treats official FragPipe support as Docker/headless.</p>
 </section>
 <section id="optional-wgcna-helper" class="level2">
 <h2 class="anchored" data-anchor-id="optional-wgcna-helper">Optional WGCNA helper</h2>
 <p>The core package imports <code>WGCNA</code>. Some helper workflows may additionally use <code>ShinyWGCNA</code>, which remains optional:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"remotes"</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"ShawnWx2019/WGCNAShinyFun"</span>, <span class="at">ref =</span> <span class="st">"master"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"remotes"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"ShawnWx2019/WGCNAShinyFun"</span>, <span class="at">ref =</span> <span class="st">"master"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="launch-the-gui" class="level2">
 <h2 class="anchored" data-anchor-id="launch-the-gui">Launch the GUI</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ProtVis)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">run_ProtVis</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ProtVis)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">run_ProtVis</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>or:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>ProtVis<span class="sc">::</span><span class="fu">run_ProtVis</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>ProtVis<span class="sc">::</span><span class="fu">run_ProtVis</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>After launch, open <strong>Project → Data input</strong> to <a href="../content/data_import/data_import.html#try">test a built-in example</a>. <strong>Project Dashboard</strong> is also in <strong>Project</strong>. Selecting Raw in <strong>Project init</strong> reveals <strong>Search</strong>.</p>
 </section>
 <section id="headless-check" class="level2">
 <h2 class="anchored" data-anchor-id="headless-check">Headless check</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>ProtVis<span class="sc">::</span><span class="fu">protvis_cli_help</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>ProtVis<span class="sc">::</span><span class="fu">protvis_cli_help</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>If this prints the CLI help, the headless entry point is available. See <a href="../content/reproducibility/cli.html">Headless / CLI</a>.</p>
 </section>
 <section id="troubleshooting" class="level2">
