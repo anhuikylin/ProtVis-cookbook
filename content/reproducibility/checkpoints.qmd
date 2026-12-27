@@ -14,7 +14,7 @@ The project saves sample information, feature information, the abundance matrix,
 
 ## Inspect, resume or revise {#explorer}
 
-Open **Project → Dataset explorer**. Click **Refresh**, select a **Saved stage** and click **Inspect**. The active dataset stays unchanged while you inspect a snapshot.
+Open **Data summary → Dataset explorer**. Click **Refresh**, select a **Saved stage** and click **Inspect**. The active dataset stays unchanged while you inspect a snapshot.
 
 | Goal in article Figure 3B | Action |
 |---|---|
@@ -22,7 +22,7 @@ Open **Project → Dataset explorer**. Click **Refresh**, select a **Saved stage
 | Review earlier measurements | Select **Abundance** or **Compare with active** under **Dataset section**. Use **Download table** to keep a copy and **View active** to return. |
 | Change a processing decision | Choose the node to rerun, edit **Node settings (JSON)** and check which dependent steps will run. Select **Revise completed steps**. |
 
-Execution starts in a new directory. **Activate inspected version** changes the active state. Use **Project with stage history (.rds)** to carry earlier stages to another session and open the export in **Project → Pipeline and export**.
+Execution starts in a new directory. **Activate inspected version** changes the active state. Use **Project with stage history (.rds)** to carry earlier stages to another session and open the export in **Project init → Save and restore**.
 
 ## Canonical checkpoint stages
 

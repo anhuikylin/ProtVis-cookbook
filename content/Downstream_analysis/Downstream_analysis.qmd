@@ -10,7 +10,7 @@ ProtVis 0.9.16 separates **visual/QC matrices** from the **default inferential m
 Recommended order:
 
 1. **Project Dashboard** — confirm current workflow/run validity and project-wide QC.
-2. **Overview & QC** — correlation, expression heatmap, built-in UMAP preset, normalized intensity density and protein CV.
+2. **Overview & QC** — correlation, expression heatmap, built-in UMAP preset, normalized intensity density, protein CV, and the manuscript-specific MS1 abundance curves. Open **Protein abundance** separately for identification counts and general intensity-based curves.
 3. **DEP analysis** — use Recommended DEP for new work; use Built-in DEP workflow only for historical comparability.
 4. **Enrichment analysis** — standard GO/KEGG ORA or the Enrichment Summary panel.
 5. **GSEA** — [count-based or built-in GSEA](GSEA.qmd), or the separate [publication profile](../reproducibility/publication.qmd).

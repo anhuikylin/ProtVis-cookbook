@@ -9,14 +9,14 @@ description: "A practical, reproducible user guide for ProtVis proteomics analys
 [Install ProtVis](content/installation.qmd) · [Try a built-in example](content/data_import/data_import.qmd#try) · [Reproduce the study](content/reproducibility/publication.qmd)
 :::
 
-This guide follows **ProtVis 0.9.16** ([dev · 7bace07](https://github.com/anhuikylin/ProtVis/tree/7bace0787f060f06133524113400314e504e653b)). The manuscript reports R 4.5.3 and ProtVisDatabase 0.1.4. [Install the documented versions](content/installation.qmd#manuscript-versions). Select a figure to enlarge it.
+This guide follows **ProtVis 0.9.16** ([dev · ea1a005](https://github.com/anhuikylin/ProtVis/tree/ea1a0054b5279f715bb3943d71aefbb3493d0ece)) with **ProtVisDatabase 0.1.7** ([ca09403](https://github.com/anhuikylin/ProtVisDatabase/tree/ca09403a738afe7915cb4553d4f16cdc8fb96c8a)). These are the current documentation pins, not the manuscript's historical environment (R 4.5.3, ProtVis 0.9.16, ProtVisDatabase 0.1.4). [Install the current versions](content/installation.qmd#clean-installation-of-the-development-versions). Select a figure to enlarge it.
 
 | What you have | Where to start |
 |---|---|
 | Instrument files or mzML and FASTA | [Project init](content/Project_init/Project_init.qmd), then [Sage](content/data_import/raw_sage_search.qmd) or [FragPipe](content/data_import/fragpipe_search.qmd) |
-| A software export or a quantitative matrix | [Project → Data input](content/data_import/data_import.qmd#upload) · [Figure 2](content/introduce.qmd#inputs) |
-| A saved analysis | [Project → Dataset explorer](content/reproducibility/checkpoints.qmd#explorer) · [Figure 3](content/introduce.qmd#recovery) |
-| The three B73/Y12 study files | [Project → Publication reproduction](content/reproducibility/publication.qmd) |
+| A software export or a quantitative matrix | [Project init → Data input](content/data_import/data_import.qmd#upload) · [Figure 2](content/introduce.qmd#inputs) |
+| A saved analysis | [Data summary → Dataset explorer](content/reproducibility/checkpoints.qmd#explorer) · [Figure 3](content/introduce.qmd#recovery) |
+| The three B73/Y12 study files | [Publication reproduction in R](content/reproducibility/publication.qmd) |
 
 ## ProtVis at a glance
 
@@ -27,9 +27,9 @@ The current workflow has two principal entry routes. **Raw LC-MS data + FASTA** 
 ## From import to interpretation
 
 1. Open [Project Dashboard](content/reproducibility/Project_Dashboard.qmd). Check sample IDs, group assignments and missing values before [preprocessing](content/Pre_processing/Pre_processing.qmd).
-2. Use [Data summary → Overview](content/Downstream_analysis/Overview.qmd) to examine sample agreement and variation. Check **Protein counts & cumulative abundance** for samples dominated by a few proteins.
+2. Use [Data summary → Overview](content/Downstream_analysis/Overview.qmd) to examine sample agreement and variation. Use [Protein abundance](content/Downstream_analysis/Overview.qmd#protein-counts-and-cumulative-abundance) for identification counts and matrix-based curves, or the Overview MS1 source for Figure 4D.
 3. Define a contrast in [DEP analysis](content/Downstream_analysis/DEP_analysis.qmd). For a selected protein list use [enrichment analysis](content/Downstream_analysis/Enrichment_analysis.qmd). For a ranked comparison see [GSEA](content/Downstream_analysis/GSEA.qmd).
-4. In **Project → Results & candidates**, select a run and source table. Save candidate IDs, open the first ID in Protein Workbench or send a numeric selection to [Multi-omics](content/Multi_omics_data/Multi_omics_data.qmd).
+4. In **Toolkits → Results & candidates**, select a run and source table. Save candidate IDs, open the first ID in Protein Workbench or send a numeric selection to [Multi-omics](content/Multi_omics_data/Multi_omics_data.qmd).
 
 ::: {.callout-important}
 ## Recommended DEP does not depend on imputed values

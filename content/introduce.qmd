@@ -85,7 +85,7 @@ The current DEP module no longer treats an imputed normalized matrix as the defa
 
 For a new experiment, start with [Recommended DEP](Downstream_analysis/DEP_analysis.qmd) and use your own tested background for [over-representation analysis](Downstream_analysis/Enrichment_analysis.qmd). The built-in UMAP, DEP, KEGG and [GSEA](Downstream_analysis/GSEA.qmd) settings demonstrate specific analyses.
 
-For the complete B73/Y12 proteomics profile, use [Project → Publication reproduction](reproducibility/publication.qmd). It starts from three study files and keeps the result separate from the active project.
+For the complete B73/Y12 proteomics profile, use the ordinary project workflow or [Publication reproduction in R](reproducibility/publication.qmd), which starts from the three study files and keeps its result separate from the active project.
 
 ## Project-wide QC and recovery {#recovery}
 

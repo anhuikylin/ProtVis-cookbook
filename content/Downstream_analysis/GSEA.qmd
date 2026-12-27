@@ -1,6 +1,6 @@
 ---
 title: "GSEA"
-description: "Choose between count-based GSEA, the built-in Root_VE workflow and the B73/Y12 publication profile."
+description: "Choose count-based GSEA, multiple KEGG pathways and comparisons, or the B73/Y12 reproduction profile."
 ---
 
 ## Choose the input first
@@ -11,7 +11,7 @@ Open **Downstream analysis → GSEA analysis** for the first two workflows.
 |---|---|---|
 | Count matrix and group labels | Standard GSEA | DESeq2 followed by clusterProfiler |
 | Bundled Root_VE example or a stored DEP comparison | Built-in GSEA workflow | Bundled or recalculated ranking with fgseaMultilevel |
-| Corrected reporters, KEGG workbook and study GMT | [Project → Publication reproduction](../reproducibility/publication.qmd) | Two shoot rankings by log₂ fold change with same-sign permutation P values |
+| Corrected reporters, KEGG workbook and study GMT | [Publication reproduction in R](../reproducibility/publication.qmd) | Two shoot rankings by log₂ fold change; historical all-draw, observed-tail nominal P values |
 
 ## Standard GSEA
 
@@ -27,11 +27,27 @@ Because the standard ranking step uses count-model logic, do not supply already 
 
 ## Built-in GSEA workflow
 
-Choose **Built-in GSEA workflow** under **Analysis mode**. This workflow focuses on **Phenylpropanoid biosynthesis**.
+Choose **Built-in GSEA workflow** under **Analysis mode** inside the additional analysis tools. **Pathway** is now searchable and supports multiple selections, including KEGG pathways and modules.
 
-- For the example, choose **Bundled workflow data (Root_VE)**. The interface describes 6,905 KEGG-annotated ranked proteins, 196 map00940 hits and a B73 − Y12 moderated t statistic.
+- For the Root_VE example, choose **Built-in study and Root_VE data**. The archive applies only to Root_VE map00940; other combinations require DEP results.
 - For your own comparisons, click **LOAD PREVIOUS DEP RESULTS**, select the comparisons and a **Focus comparison**, then choose **Recalculate from loaded DEP result**. This also makes Root_VE use your results.
 
 Use **All tested proteins (GSEA default)** to retain the ranking. Choose the moderated t statistic, log₂ fold change or signed −log₁₀(P-value) under **Ranking metric**. Record the metric, comparison direction, inclusion rule and pathway membership with the result.
 
 A positive enrichment score places hits toward the top of the descending ranking. Check the group order before naming the enriched genotype. For comparisons across runs, check the ranked universe and the test method as well as the pathway name.
+
+## Six manuscript combinations and custom pathways
+
+1. Run the five paired B73/Y12 DEP contrasts in the integrated **Dataset default** study workflow, and open **GSEA analysis → Show additional analysis tools**.
+2. Click **LOAD PREVIOUS DEP RESULTS**. Choose **Select 6 study results** to select the two shoot stages and three study pathways together:
+
+| KEGG entry | Shoot VE–V2 | Shoot V4–V8 |
+|---|---|---|
+| map00940 — Phenylpropanoid biosynthesis | ✓ | ✓ |
+| M00039 — Monolignol biosynthesis | ✓ | ✓ |
+| M00137 — Flavanone biosynthesis | ✓ | ✓ |
+
+3. Run GSEA. Use **View result** to select an individual comparison/pathway curve. Export **Download Results CSV** and **Download Curve PDF** (multi-page for multiple curves).
+4. For a custom analysis, select other comparisons and one or more pathway IDs. Use **Recalculate from loaded DEP result** and set ranking metric, protein inclusion and thresholds explicitly.
+
+The historical shoot route is used only for the matching archived DEP fits. It uses 50,000 permutations and the observed-tail P denominator of all draws; this can overstate significance when the direction was not prespecified. Other pair/pathway combinations use the loaded ranking. Record the source and method in the exported results; do not treat the shortcut as independent validation of new data.

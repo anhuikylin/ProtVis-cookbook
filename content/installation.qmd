@@ -13,7 +13,7 @@ This cookbook follows **ProtVis 0.9.16** from **`anhuikylin/ProtVis@dev`**. The 
 
 ## Manuscript versions
 
-The study reports R 4.5.3, ProtVis 0.9.16 and ProtVisDatabase 0.1.4. To install the source revisions for this edition of the guide, start a fresh R 4.5.3 session with a separate library. These pins identify the documented code and data package versions. The original analysis commit was not specified in the manuscript.
+The study reports R 4.5.3, ProtVis 0.9.16 and ProtVisDatabase 0.1.4. To inspect the earlier documented environment, start a fresh R 4.5.3 session with a separate library. The following older pins identify that historical documentation baseline, not the original analysis commit, which was not specified in the manuscript. They do not include the current interface or Figure 4D source.
 
 ```r
 install.packages("remotes", repos = "https://cloud.r-project.org")
@@ -25,7 +25,7 @@ stopifnot(
 )
 ```
 
-ProtVisDatabase 0.1.4 includes the original protein tables. The additional mapped examples require ProtVisDatabase 0.1.5 or later.
+ProtVisDatabase 0.1.4 includes the original protein tables. Mapped examples require 0.1.5 or later, the bundled manuscript data require 0.1.6 or later, and the current ProtVis package requires **0.1.7 or later** for the updated Figure 4D workflow.
 
 ## Clean installation of the development versions
 
@@ -33,7 +33,7 @@ ProtVisDatabase 0.1.4 includes the original protein tables. The additional mappe
 options(repos = c(CRAN = "https://mirrors.tuna.tsinghua.edu.cn/CRAN/"))
 install.packages("pak")
 
-pak::pak(c("anhuikylin/ProtVisDatabase", "anhuikylin/ProtVis@dev"))
+pak::pak(c("anhuikylin/ProtVisDatabase@main", "anhuikylin/ProtVis@dev"))
 ```
 
 ProtVisDatabase provides examples, backgrounds, templates and Sage executables. Install it alongside ProtVis before opening the app. Record both package versions and Git revisions for a reproducible run.
@@ -43,6 +43,27 @@ for (pkg in c("ProtVis", "ProtVisDatabase")) {
   print(packageDescription(pkg, fields = c("Version", "RemoteSha")))
 }
 ```
+
+For an alternative installation method, use devtools after installing/updating the companion package:
+
+```r
+install.packages("devtools")
+devtools::install_github("anhuikylin/ProtVisDatabase@main")
+devtools::install_github("anhuikylin/ProtVis@dev")
+```
+
+For the exact current Cookbook baseline, pin both packages instead of mixing historical and development revisions:
+
+```r
+remotes::install_github("anhuikylin/ProtVisDatabase@ca09403a738afe7915cb4553d4f16cdc8fb96c8a", upgrade = "never")
+remotes::install_github("anhuikylin/ProtVis@ea1a0054b5279f715bb3943d71aefbb3493d0ece", upgrade = "never")
+stopifnot(
+  as.character(packageVersion("ProtVis")) == "0.9.16",
+  packageVersion("ProtVisDatabase") >= "0.1.7"
+)
+```
+
+Restart R after updating both packages. The app's package version remains 0.9.16 across these development commits; record the RemoteSha to distinguish revisions.
 
 ## Updating an existing installation
 
@@ -114,7 +135,7 @@ or:
 ProtVis::run_ProtVis()
 ```
 
-After launch, open **Project → Data input** to [test a built-in example](data_import/data_import.qmd#try). **Project Dashboard** is also in **Project**. Selecting Raw in **Project init** reveals **Search**.
+After launch, open **Project init → Data input** to [test a built-in example](data_import/data_import.qmd#try). **Project Dashboard** is in **Data summary**. Selecting Raw in **Project init** reveals **Search**.
 
 ## Headless check
 

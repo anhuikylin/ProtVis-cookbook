@@ -5,12 +5,12 @@ description: "Choose the source-specific route that creates or restores the vali
 
 ## Try a built-in example {#try}
 
-1. Open **Project → Data input**. Choose a **Data source** and **Built-in examples**.
+1. Open **Project init → Data input**. Choose a **Data source** and **Built-in examples**.
 2. Select a **Data level**, then an **Example file** from the available combinations. Check the provenance and use **Download example** to inspect the source file.
 3. Click **Load demo data**. Compare the preview with the file and download the **Import report**.
 4. Save any work in the current project before clicking **Start new project with preview**. Check sample names and group assignments in **Project Dashboard**.
 
-ProtVisDatabase 0.1.4 provides eight protein tables. The ten additional mapped examples require 0.1.5 or later. If examples are missing, verify [ProtVisDatabase installation](../installation.qmd) and restart ProtVis.
+Use ProtVisDatabase 0.1.7 or later with the current development build. The earlier 0.1.4 package contains the original protein tables; additional mapped examples were introduced in 0.1.5. If examples are missing, verify [ProtVisDatabase installation](../installation.qmd) and restart ProtVis.
 
 ## Upload your own data {#upload}
 

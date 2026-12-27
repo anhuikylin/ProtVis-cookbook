@@ -6,9 +6,9 @@ This documentation is organized around the real ProtVis workflow rather than iso
 
 ## Documentation baseline
 
-The current cookbook targets **ProtVis 0.9.16 (`dev`)**. ProtVis is evolving quickly, so interface labels and defaults may change between releases. The current source code is the authoritative reference when a discrepancy is found.
+The current cookbook targets **ProtVis 0.9.16 (`dev`, [ea1a005](https://github.com/anhuikylin/ProtVis/tree/ea1a0054b5279f715bb3943d71aefbb3493d0ece))** with **ProtVisDatabase 0.1.7 ([ca09403](https://github.com/anhuikylin/ProtVisDatabase/tree/ca09403a738afe7915cb4553d4f16cdc8fb96c8a))**. ProtVis is evolving quickly, so interface labels and defaults may change between releases. The current source code is the authoritative reference when a discrepancy is found.
 
-Recent workflow changes covered by this edition include the conditional **Search** route for Raw/mzML projects, bundled Sage support on Windows, Sage staging/finalization in `ProtVis_dataset`, the data-source-independent `Step2_remove_unreliable_peptide.rda` handoff to **Correct Noise**, recovery of completed Sage outputs, and duplicate-run protection for long-running GUI actions.
+Recent workflow changes covered by this edition include the five matched DEP comparisons (including verified old reporter labels), multi-pathway GSEA, the Figure 4D MS1 intensity source, scrollable transformation previews, the working-directory path fallback, the conditional **Search** route for Raw/mzML projects, bundled Sage support on Windows, Sage staging/finalization in `ProtVis_dataset`, the data-source-independent `Step2_remove_unreliable_peptide.rda` handoff to **Correct Noise**, recovery of completed Sage outputs, and duplicate-run protection for long-running GUI actions.
 
 ## Preview locally
 

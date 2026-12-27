@@ -31,7 +31,7 @@ For MaxQuant, Auto reproduces the archived preprocessing transform `log2(intensi
 1. Click **Load data** and verify the protein/sample matrix.
 2. Select **Auto** or an explicit method.
 3. Click **Run transformation**.
-4. Compare original and transformed distributions.
+4. Compare original and transformed distributions. The **Original Data** and **Transformed Data** tables scroll within their own panels; use horizontal scrolling for additional samples and vertical scrolling to inspect additional rows. The layout does not change the transformation or matrix.
 5. Export the diagnostic PDFs when they are part of the analysis record.
 
 The screenshot predates the newer source-aware Auto/MaxQuant choices, so use the **current control labels in the running app** rather than copying the screenshot's selected method.

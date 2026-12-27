@@ -43,7 +43,23 @@ Control,Treatment
 Root,Shoot
 ```
 
-Multiple rows are allowed. Group labels must match `sample_info` values exactly. The built-in demo retains the archived B73/Y12 developmental comparisons.
+Multiple rows are allowed. Group labels must match `sample_info` values exactly.
+
+In **Downstream analysis → DEP analysis**, enable **Show additional analysis tools** for the detailed **DEP workflow**. Click **LOAD DATA**, then **USE DEMO DATA** under **Demo CompareGroup**. The study preset fills **Data Preview → Group Comparison** with the five ordered pairs below. Check that five rows are present before running DEP.
+
+| Group1 (numerator) | Group2 (reference) |
+|---|---|
+| B73_Root_VE | Y12_Root_VE |
+| B73_Root_V1-V2 | Y12_Root_V1-V2 |
+| B73_Root_V4 | Y12_Root_V4 |
+| B73_Shoot_VE-V2 | Y12_Shoot_VE-V2 |
+| B73_Shoot_V4-V8 | Y12_Shoot_V4-V8 |
+
+Older group names containing dots/underscores or Leaf are matched without renaming the loaded metadata. Legacy short labels (Root_V2, Leaf_VE, Leaf_V4) are only treated as the pooled study stages when all 30 original reporter identifiers and group assignments agree with the manuscript design. If the five pairs cannot be matched, inspect **Sample Info** rather than inventing group assignments. For a different experiment, upload or paste your own comparison table and use **APPLY PASTE** for pasted values.
+
+### Integrated differential analysis
+
+The top-level integrated controls offer **Dataset default**, **limma**, and **Welch**. Select **Dataset default** for the bundled study's five archived limma comparisons, or explicitly select limma for your own queued or CSV-defined comparisons. Welch uses one numerator/reference pair; clear the queue and remove any contrasts CSV before running it. An explicit Welch selection is no longer silently replaced by limma.
 
 ## Detection filter
 

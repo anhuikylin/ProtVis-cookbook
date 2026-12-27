@@ -34,7 +34,7 @@ Selecting **Raw** exposes the top-level **Search** page, which now contains **Sa
 
 ## Standard quantitative route
 
-1. Set a writable working directory.
+1. Click **Set working directory**. If the folder chooser is unavailable, enter a writable folder in **Working directory path (optional)** and click **Set path**.
 2. Upload sample information.
 3. Upload an expression matrix, or load a bundled source example.
 4. Select the matching data source.
@@ -42,6 +42,15 @@ Selecting **Raw** exposes the top-level **Search** page, which now contains **Sa
 6. Click **Project init**.
 
 Parser-backed imports are standardized into the common ProtVis matrix/sample schema and can continue into the shared workflow.
+
+## Load the manuscript example
+
+1. In **Project init → New project**, select a working directory.
+2. Choose **MaxQuant — Maxquant_Export.xlsx** under **Built-in example** and click **Load selected built-in example**.
+3. Inspect the **Sample Info** and **Expression Matrix** tabs immediately. The previews remain at the top of their panel and support horizontally scrolling wide tables.
+4. Click **Project init** to initialize the study. For general mapped exports and feature-level examples, use the separate **Data input** tab.
+
+The study contains five matched developmental groups in each accession, with three replicates per group (30 samples in total). Preserve the original group labels and reporter-channel mapping when reopening an older checkpoint.
 
 ## Raw / LC-MS route
 

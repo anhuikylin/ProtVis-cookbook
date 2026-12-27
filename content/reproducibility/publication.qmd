@@ -3,53 +3,55 @@ title: "Publication reproduction"
 description: "Run the B73/Y12 proteomics analysis from corrected MaxQuant reporters, inspect the five contrasts and verify the exported tables."
 ---
 
-Use **Project → Publication reproduction** for the B73/Y12 study. It runs in R and keeps its results separate from the active project. For a new study, use [Data input](../data_import/data_import.qmd) and [Recommended DEP](../Downstream_analysis/DEP_analysis.qmd).
+The current interface integrates the manuscript workflow into ordinary project pages rather than exposing a separate **Publication reproduction** menu. Use the bundled MaxQuant study in **Project init → New project**, or the exported R function for a separate, reproducible analysis. For a new study use [Data input](../data_import/data_import.qmd) and [Recommended DEP](../Downstream_analysis/DEP_analysis.qmd).
 
 ## Prepare three files
 
-Choose **Upload files** for local files. For a configured installation, set `PROTVIS_STUDY_DIR` to the directory containing these filenames before launching ProtVis and choose **Study files**. The general examples in ProtVisDatabase cannot substitute for these study inputs.
+The current ProtVisDatabase package bundles the following inputs in `extdata/studies/B73_Y12`:
 
-| Upload control | File and expected contents |
+| File | Expected contents |
 |---|---|
-| MaxQuant export | `Maxquant_Export.xlsx` with corrected reporters 1–5 for each of B73_TMT1–3 and Y12_TMT1–3 |
-| KEGG background | `Enrichmentdb2.xlsx` with sheets `t2g.kegg` (TERM, GENE) and `t2n.kegg` (TERM, NAME) |
-| Study gene sets (GMT) | `gsea_genesets_used.gmt` with map00940 and the matched M00039 and M00137 lists |
+| `Maxquant_Export.xlsx` | Corrected reporters 1–5 for each of B73_TMT1–3 and Y12_TMT1–3 |
+| `Enrichmentdb2.xlsx` | KEGG sheets `t2g.kegg` (TERM, GENE) and `t2n.kegg` (TERM, NAME) |
+| `gsea_genesets_used.gmt` | map00940 and the matched M00039 and M00137 lists |
 
 Each run contributes five samples in channel order. Check **Root VE**, **Root V1–V2**, **Root V4**, **Shoot VE–V2** and **Shoot V4–V8**. Three biological replicates per genotype give 30 samples. Shoot refers to the entire aboveground seedling tissue.
 
-## Run and check the analysis
+## Run the study from the GUI
 
-1. Leave **Compute NES and P (50,000 permutations)** selected and **Use archived all-draw P for historical comparison** cleared.
-2. Click **Run reproduction**. Review **Differential abundance** for the five B73 − Y12 comparisons, **PCA** for root and shoot, and **Enrichment curves** for the two shoot stages.
-3. Choose **Download results**. Save `ProtVis_B73_Y12.zip` before changing inputs or options, which clears the current result.
-
-| Check | Where to look |
-|---|---|
-| Input identity and settings | Compare the three MD5 values in `README.txt` with the supplied files. Check `p_method` for `same_sign`. |
-| Samples and effects | Use `samples.csv` to group the columns in `S6.csv`. Compare the B73 minus Y12 group means for a protein with its corresponding `S8_*.csv` logFC. Positive values indicate higher B73 scores. |
-| Counts | Compare upregulated and downregulated totals in each S8 file with the B73 and Y12 columns of `S9.csv`. |
-| Enrichment | Check the three sets in each shoot stage in `GSEA_summary.csv`, then inspect `GSEA_hits.csv` and the running ES tables. |
-| Saved objects | Use `Summary.pdf` for plots, `analysis.rds` for the complete result and `ProtVis_dataset.rds` for the dataset snapshot. |
+1. In **Project init → New project**, load `Maxquant_Export.xlsx`, review the 30-sample preview, then initialize the project.
+2. Run the ordinary preprocessing stages in order, keeping the bundled study defaults.
+3. See [Overview & QC](../Downstream_analysis/Overview.qmd#protein-counts-and-cumulative-abundance) for Figure 4C, the separate six-channel MS1 source for 4D, and direct UMAP/correlation plots.
+4. Use **Downstream analysis → DEP analysis**, with **Dataset default** for the integrated archived limma comparisons. Check five matched stages.
+5. Use **GSEA analysis** and the [six study combinations](../Downstream_analysis/GSEA.qmd#six-manuscript-combinations-and-custom-pathways) after the appropriate DEP fits. Export individual tables and plots, preserving the run settings.
 
 ## Run the same profile in R
 
-Set the directory to the location of the three study files.
+Use a separate results directory. The call does not modify the active Shiny project.
 
 ```r
-folder <- "path/to/study"
+study_file <- function(name) {
+  ProtVisDatabase::protvis_database_path(
+    "extdata", "studies", "B73_Y12", name
+  )
+}
 x <- ProtVis::protvis_reproduce(
-  maxquant = file.path(folder, "Maxquant_Export.xlsx"),
-  background = file.path(folder, "Enrichmentdb2.xlsx"),
-  membership = file.path(folder, "gsea_genesets_used.gmt")
+  maxquant = study_file("Maxquant_Export.xlsx"),
+  background = study_file("Enrichmentdb2.xlsx"),
+  membership = study_file("gsea_genesets_used.gmt")
 )
 scores <- do.call(rbind, lapply(x$GSEA, function(z) z$summary))
 stopifnot(nrow(x$samples) == 30, length(x$S8) == 5,
-          nrow(scores) == 6, x$provenance$p_method == "same_sign",
-          all(abs(scores$P - (scores$tail_count + 1) /
-              (scores$same_n + 1)) < 1e-12))
+          nrow(scores) == 6)
+print(x$provenance)
 print(x$S9)
 print(scores)
+saveRDS(x, "B73_Y12_reproduction.rds")
+write.csv(x$S9, "S9_counts.csv", row.names = FALSE)
+write.csv(scores, "GSEA_summary.csv", row.names = FALSE)
 ```
+
+Check input MD5 values in `x$provenance$inputs`, the sample design in `x$samples`, the five differential result tables in `x$S8`, and the six GSEA rows and hit/running ES tables in `x$GSEA`. The Figure 4D MS1 source is separate from the corrected reporter matrix used here.
 
 ## Interpret the outputs
 
@@ -57,6 +59,6 @@ print(scores)
 
 **Differential abundance.** S8 retains the native limma B statistic and reports the study-specific prior separately as `B_fixed_prior`. Classification uses adjusted P and logFC.
 
-**GSEA.** This profile ranks proteins by B73 − Y12 log₂ fold change. Each test resets the PCG64 stream to seed 42. NES uses the magnitude of the mean same-sign null score. The nominal P value is `(tail_count + 1) / (same_n + 1)`. It is unadjusted for multiple testing. The sign follows the observed enrichment score. No direction was prespecified. `P_legacy` uses all permutations in the denominator. Setting `permutations = 0L` skips null estimation.
+**GSEA.** This profile ranks proteins by B73 − Y12 log₂ fold change. Each test resets the PCG64 stream to seed 42. NES uses the magnitude of the mean same-sign null score. The historical nominal P value is `(tail_count + 1) / (permutations + 1)`, where the tail is chosen from the observed score. It is unadjusted for multiple testing. No direction was prespecified; this observed-tail calculation can overstate significance and is not a two-sided test. Use it for historical reproduction rather than new inferential claims. Setting `permutations = 0L` skips null estimation.
 
-The two module lists preserve study membership and cannot independently validate the original annotation. See [GSEA analysis](../Downstream_analysis/GSEA.qmd) for the separate Root_VE example and [the source and reference checks](https://github.com/anhuikylin/ProtVis/tree/7bace0787f060f06133524113400314e504e653b/dev/publication) for the test procedure.
+The two module lists preserve study membership and cannot independently validate the original annotation. See [GSEA analysis](../Downstream_analysis/GSEA.qmd) for the separate Root_VE example and [the source and reference checks](https://github.com/anhuikylin/ProtVis/tree/ea1a0054b5279f715bb3943d71aefbb3493d0ece/dev/publication) for the test procedure.
