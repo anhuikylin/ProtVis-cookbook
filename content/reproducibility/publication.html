@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-deeb944baae0fc36d035503fc111e4b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-266a644cb75e1ad6d45e0979549a47db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-78061b2d5f782b9bb5d90c953012b67e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -739,7 +739,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#prepare-three-files" id="toc-prepare-three-files" class="nav-link active" data-scroll-target="#prepare-three-files">Prepare three files</a></li>
-  <li><a href="#run-and-check-the-analysis" id="toc-run-and-check-the-analysis" class="nav-link" data-scroll-target="#run-and-check-the-analysis">Run and check the analysis</a></li>
+  <li><a href="#run-the-study-from-the-gui" id="toc-run-the-study-from-the-gui" class="nav-link" data-scroll-target="#run-the-study-from-the-gui">Run the study from the GUI</a></li>
   <li><a href="#run-the-same-profile-in-r" id="toc-run-the-same-profile-in-r" class="nav-link" data-scroll-target="#run-the-same-profile-in-r">Run the same profile in R</a></li>
   <li><a href="#interpret-the-outputs" id="toc-interpret-the-outputs" class="nav-link" data-scroll-target="#interpret-the-outputs">Interpret the outputs</a></li>
   </ul>
@@ -773,10 +773,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Use <strong>Project → Publication reproduction</strong> for the B73/Y12 study. It runs in R and keeps its results separate from the active project. For a new study, use <a href="../../content/data_import/data_import.html">Data input</a> and <a href="../../content/Downstream_analysis/DEP_analysis.html">Recommended DEP</a>.</p>
+<p>The current interface integrates the manuscript workflow into ordinary project pages rather than exposing a separate <strong>Publication reproduction</strong> menu. Use the bundled MaxQuant study in <strong>Project init → New project</strong>, or the exported R function for a separate, reproducible analysis. For a new study use <a href="../../content/data_import/data_import.html">Data input</a> and <a href="../../content/Downstream_analysis/DEP_analysis.html">Recommended DEP</a>.</p>
 <section id="prepare-three-files" class="level2">
 <h2 class="anchored" data-anchor-id="prepare-three-files">Prepare three files</h2>
-<p>Choose <strong>Upload files</strong> for local files. For a configured installation, set <code>PROTVIS_STUDY_DIR</code> to the directory containing these filenames before launching ProtVis and choose <strong>Study files</strong>. The general examples in ProtVisDatabase cannot substitute for these study inputs.</p>
+<p>The current ProtVisDatabase package bundles the following inputs in <code>extdata/studies/B73_Y12</code>:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -784,92 +784,67 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </colgroup>
 <thead>
 <tr class="header">
-<th>Upload control</th>
-<th>File and expected contents</th>
+<th>File</th>
+<th>Expected contents</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>MaxQuant export</td>
-<td><code>Maxquant_Export.xlsx</code> with corrected reporters 1–5 for each of B73_TMT1–3 and Y12_TMT1–3</td>
+<td><code>Maxquant_Export.xlsx</code></td>
+<td>Corrected reporters 1–5 for each of B73_TMT1–3 and Y12_TMT1–3</td>
 </tr>
 <tr class="even">
-<td>KEGG background</td>
-<td><code>Enrichmentdb2.xlsx</code> with sheets <code>t2g.kegg</code> (TERM, GENE) and <code>t2n.kegg</code> (TERM, NAME)</td>
+<td><code>Enrichmentdb2.xlsx</code></td>
+<td>KEGG sheets <code>t2g.kegg</code> (TERM, GENE) and <code>t2n.kegg</code> (TERM, NAME)</td>
 </tr>
 <tr class="odd">
-<td>Study gene sets (GMT)</td>
-<td><code>gsea_genesets_used.gmt</code> with map00940 and the matched M00039 and M00137 lists</td>
+<td><code>gsea_genesets_used.gmt</code></td>
+<td>map00940 and the matched M00039 and M00137 lists</td>
 </tr>
 </tbody>
 </table>
 <p>Each run contributes five samples in channel order. Check <strong>Root VE</strong>, <strong>Root V1–V2</strong>, <strong>Root V4</strong>, <strong>Shoot VE–V2</strong> and <strong>Shoot V4–V8</strong>. Three biological replicates per genotype give 30 samples. Shoot refers to the entire aboveground seedling tissue.</p>
 </section>
-<section id="run-and-check-the-analysis" class="level2">
-<h2 class="anchored" data-anchor-id="run-and-check-the-analysis">Run and check the analysis</h2>
+<section id="run-the-study-from-the-gui" class="level2">
+<h2 class="anchored" data-anchor-id="run-the-study-from-the-gui">Run the study from the GUI</h2>
 <ol type="1">
-<li>Leave <strong>Compute NES and P (50,000 permutations)</strong> selected and <strong>Use archived all-draw P for historical comparison</strong> cleared.</li>
-<li>Click <strong>Run reproduction</strong>. Review <strong>Differential abundance</strong> for the five B73 − Y12 comparisons, <strong>PCA</strong> for root and shoot, and <strong>Enrichment curves</strong> for the two shoot stages.</li>
-<li>Choose <strong>Download results</strong>. Save <code>ProtVis_B73_Y12.zip</code> before changing inputs or options, which clears the current result.</li>
+<li>In <strong>Project init → New project</strong>, load <code>Maxquant_Export.xlsx</code>, review the 30-sample preview, then initialize the project.</li>
+<li>Run the ordinary preprocessing stages in order, keeping the bundled study defaults.</li>
+<li>See <a href="../../content/Downstream_analysis/Overview.html#protein-counts-and-cumulative-abundance">Overview &amp; QC</a> for Figure 4C, the separate six-channel MS1 source for 4D, and direct UMAP/correlation plots.</li>
+<li>Use <strong>Downstream analysis → DEP analysis</strong>, with <strong>Dataset default</strong> for the integrated archived limma comparisons. Check five matched stages.</li>
+<li>Use <strong>GSEA analysis</strong> and the <a href="../../content/Downstream_analysis/GSEA.html#six-manuscript-combinations-and-custom-pathways">six study combinations</a> after the appropriate DEP fits. Export individual tables and plots, preserving the run settings.</li>
 </ol>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Check</th>
-<th>Where to look</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Input identity and settings</td>
-<td>Compare the three MD5 values in <code>README.txt</code> with the supplied files. Check <code>p_method</code> for <code>same_sign</code>.</td>
-</tr>
-<tr class="even">
-<td>Samples and effects</td>
-<td>Use <code>samples.csv</code> to group the columns in <code>S6.csv</code>. Compare the B73 minus Y12 group means for a protein with its corresponding <code>S8_*.csv</code> logFC. Positive values indicate higher B73 scores.</td>
-</tr>
-<tr class="odd">
-<td>Counts</td>
-<td>Compare upregulated and downregulated totals in each S8 file with the B73 and Y12 columns of <code>S9.csv</code>.</td>
-</tr>
-<tr class="even">
-<td>Enrichment</td>
-<td>Check the three sets in each shoot stage in <code>GSEA_summary.csv</code>, then inspect <code>GSEA_hits.csv</code> and the running ES tables.</td>
-</tr>
-<tr class="odd">
-<td>Saved objects</td>
-<td>Use <code>Summary.pdf</code> for plots, <code>analysis.rds</code> for the complete result and <code>ProtVis_dataset.rds</code> for the dataset snapshot.</td>
-</tr>
-</tbody>
-</table>
 </section>
 <section id="run-the-same-profile-in-r" class="level2">
 <h2 class="anchored" data-anchor-id="run-the-same-profile-in-r">Run the same profile in R</h2>
-<p>Set the directory to the location of the three study files.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>folder <span class="ot">&lt;-</span> <span class="st">"path/to/study"</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> ProtVis<span class="sc">::</span><span class="fu">protvis_reproduce</span>(</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">maxquant =</span> <span class="fu">file.path</span>(folder, <span class="st">"Maxquant_Export.xlsx"</span>),</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">background =</span> <span class="fu">file.path</span>(folder, <span class="st">"Enrichmentdb2.xlsx"</span>),</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">membership =</span> <span class="fu">file.path</span>(folder, <span class="st">"gsea_genesets_used.gmt"</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(x<span class="sc">$</span>GSEA, <span class="cf">function</span>(z) z<span class="sc">$</span>summary))</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(x<span class="sc">$</span>samples) <span class="sc">==</span> <span class="dv">30</span>, <span class="fu">length</span>(x<span class="sc">$</span>S8) <span class="sc">==</span> <span class="dv">5</span>,</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>          <span class="fu">nrow</span>(scores) <span class="sc">==</span> <span class="dv">6</span>, x<span class="sc">$</span>provenance<span class="sc">$</span>p_method <span class="sc">==</span> <span class="st">"same_sign"</span>,</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>          <span class="fu">all</span>(<span class="fu">abs</span>(scores<span class="sc">$</span>P <span class="sc">-</span> (scores<span class="sc">$</span>tail_count <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">/</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>              (scores<span class="sc">$</span>same_n <span class="sc">+</span> <span class="dv">1</span>)) <span class="sc">&lt;</span> <span class="fl">1e-12</span>))</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x<span class="sc">$</span>S9)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(scores)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Use a separate results directory. The call does not modify the active Shiny project.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>study_file <span class="ot">&lt;-</span> <span class="cf">function</span>(name) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  ProtVisDatabase<span class="sc">::</span><span class="fu">protvis_database_path</span>(</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"extdata"</span>, <span class="st">"studies"</span>, <span class="st">"B73_Y12"</span>, name</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> ProtVis<span class="sc">::</span><span class="fu">protvis_reproduce</span>(</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">maxquant =</span> <span class="fu">study_file</span>(<span class="st">"Maxquant_Export.xlsx"</span>),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">background =</span> <span class="fu">study_file</span>(<span class="st">"Enrichmentdb2.xlsx"</span>),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">membership =</span> <span class="fu">study_file</span>(<span class="st">"gsea_genesets_used.gmt"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>scores <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(x<span class="sc">$</span>GSEA, <span class="cf">function</span>(z) z<span class="sc">$</span>summary))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(x<span class="sc">$</span>samples) <span class="sc">==</span> <span class="dv">30</span>, <span class="fu">length</span>(x<span class="sc">$</span>S8) <span class="sc">==</span> <span class="dv">5</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>          <span class="fu">nrow</span>(scores) <span class="sc">==</span> <span class="dv">6</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x<span class="sc">$</span>provenance)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x<span class="sc">$</span>S9)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(scores)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(x, <span class="st">"B73_Y12_reproduction.rds"</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(x<span class="sc">$</span>S9, <span class="st">"S9_counts.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(scores, <span class="st">"GSEA_summary.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Check input MD5 values in <code>x$provenance$inputs</code>, the sample design in <code>x$samples</code>, the five differential result tables in <code>x$S8</code>, and the six GSEA rows and hit/running ES tables in <code>x$GSEA</code>. The Figure 4D MS1 source is separate from the corrected reporter matrix used here.</p>
 </section>
 <section id="interpret-the-outputs" class="level2">
 <h2 class="anchored" data-anchor-id="interpret-the-outputs">Interpret the outputs</h2>
 <p><strong>Missing observations.</strong> The study profile median-centers each sample in the rounded S5 matrix. It adds five plus the absolute minimum of each centered protein profile and assigns 1 to positions missing in S4. The common shift cancels when both groups have complete measurements. When one group is missing, the contrast depends on the assigned baseline and cannot establish a measured abundance ratio. Genotype and labeling chemistry are confounded.</p>
 <p><strong>Differential abundance.</strong> S8 retains the native limma B statistic and reports the study-specific prior separately as <code>B_fixed_prior</code>. Classification uses adjusted P and logFC.</p>
-<p><strong>GSEA.</strong> This profile ranks proteins by B73 − Y12 log₂ fold change. Each test resets the PCG64 stream to seed 42. NES uses the magnitude of the mean same-sign null score. The nominal P value is <code>(tail_count + 1) / (same_n + 1)</code>. It is unadjusted for multiple testing. The sign follows the observed enrichment score. No direction was prespecified. <code>P_legacy</code> uses all permutations in the denominator. Setting <code>permutations = 0L</code> skips null estimation.</p>
-<p>The two module lists preserve study membership and cannot independently validate the original annotation. See <a href="../../content/Downstream_analysis/GSEA.html">GSEA analysis</a> for the separate Root_VE example and <a href="https://github.com/anhuikylin/ProtVis/tree/7bace0787f060f06133524113400314e504e653b/dev/publication">the source and reference checks</a> for the test procedure.</p>
+<p><strong>GSEA.</strong> This profile ranks proteins by B73 − Y12 log₂ fold change. Each test resets the PCG64 stream to seed 42. NES uses the magnitude of the mean same-sign null score. The historical nominal P value is <code>(tail_count + 1) / (permutations + 1)</code>, where the tail is chosen from the observed score. It is unadjusted for multiple testing. No direction was prespecified; this observed-tail calculation can overstate significance and is not a two-sided test. Use it for historical reproduction rather than new inferential claims. Setting <code>permutations = 0L</code> skips null estimation.</p>
+<p>The two module lists preserve study membership and cannot independently validate the original annotation. See <a href="../../content/Downstream_analysis/GSEA.html">GSEA analysis</a> for the separate Root_VE example and <a href="https://github.com/anhuikylin/ProtVis/tree/ea1a0054b5279f715bb3943d71aefbb3493d0ece/dev/publication">the source and reference checks</a> for the test procedure.</p>
 
 
 </section>

@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-deeb944baae0fc36d035503fc111e4b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-266a644cb75e1ad6d45e0979549a47db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-78061b2d5f782b9bb5d90c953012b67e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -710,6 +710,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#sample-information" id="toc-sample-information" class="nav-link" data-scroll-target="#sample-information">Sample information</a></li>
   <li><a href="#supported-data-sources" id="toc-supported-data-sources" class="nav-link" data-scroll-target="#supported-data-sources">Supported data sources</a></li>
   <li><a href="#standard-quantitative-route" id="toc-standard-quantitative-route" class="nav-link" data-scroll-target="#standard-quantitative-route">Standard quantitative route</a></li>
+  <li><a href="#load-the-manuscript-example" id="toc-load-the-manuscript-example" class="nav-link" data-scroll-target="#load-the-manuscript-example">Load the manuscript example</a></li>
   <li><a href="#raw-lc-ms-route" id="toc-raw-lc-ms-route" class="nav-link" data-scroll-target="#raw-lc-ms-route">Raw / LC-MS route</a>
   <ul class="collapse">
   <li><a href="#recommended-order" id="toc-recommended-order" class="nav-link" data-scroll-target="#recommended-order">Recommended order</a></li>
@@ -804,7 +805,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="standard-quantitative-route" class="level2">
 <h2 class="anchored" data-anchor-id="standard-quantitative-route">Standard quantitative route</h2>
 <ol type="1">
-<li>Set a writable working directory.</li>
+<li>Click <strong>Set working directory</strong>. If the folder chooser is unavailable, enter a writable folder in <strong>Working directory path (optional)</strong> and click <strong>Set path</strong>.</li>
 <li>Upload sample information.</li>
 <li>Upload an expression matrix, or load a bundled source example.</li>
 <li>Select the matching data source.</li>
@@ -813,10 +814,20 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 <p>Parser-backed imports are standardized into the common ProtVis matrix/sample schema and can continue into the shared workflow.</p>
 </section>
+<section id="load-the-manuscript-example" class="level2">
+<h2 class="anchored" data-anchor-id="load-the-manuscript-example">Load the manuscript example</h2>
+<ol type="1">
+<li>In <strong>Project init → New project</strong>, select a working directory.</li>
+<li>Choose <strong>MaxQuant — Maxquant_Export.xlsx</strong> under <strong>Built-in example</strong> and click <strong>Load selected built-in example</strong>.</li>
+<li>Inspect the <strong>Sample Info</strong> and <strong>Expression Matrix</strong> tabs immediately. The previews remain at the top of their panel and support horizontally scrolling wide tables.</li>
+<li>Click <strong>Project init</strong> to initialize the study. For general mapped exports and feature-level examples, use the separate <strong>Data input</strong> tab.</li>
+</ol>
+<p>The study contains five matched developmental groups in each accession, with three replicates per group (30 samples in total). Preserve the original group labels and reporter-channel mapping when reopening an older checkpoint.</p>
+</section>
 <section id="raw-lc-ms-route" class="level2">
 <h2 class="anchored" data-anchor-id="raw-lc-ms-route">Raw / LC-MS route</h2>
 <p>The Raw panel is now labeled <strong>Raw / LC-MS input</strong> because the two Search engines have different input capabilities. Sage uses mzML, while FragPipe can use compatible mzML/mzXML, vendor RAW, MGF or <code>.d</code> inputs when supported by the official runtime.</p>
-<div id="fig-project-init-raw" class="quarto-float quarto-figure quarto-figure-center anchored" alt="ProtVis Project init screenshot for the PXD065315 Raw example. The workflow sets a working directory, sample information, FASTA and mzML directory, checks files, selects Raw, and runs Project init." data-fig-align="center">
+<div id="fig-project-init-raw" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="ProtVis Project init screenshot for the PXD065315 Raw example. The workflow sets a working directory, sample information, FASTA and mzML directory, checks files, selects Raw, and runs Project init.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-project-init-raw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="../../images/screenshots/PixPin_2026-09-13_17-47-41.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Raw/mzML Project init example in ProtVis. The numbered workflow registers a project directory, sample information, FASTA, LC-MS directory, validates files, selects Raw and initializes the project."><img src="../../images/screenshots/PixPin_2026-09-13_17-47-41.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="ProtVis Project init screenshot for the PXD065315 Raw example. The workflow sets a working directory, sample information, FASTA and mzML directory, checks files, selects Raw, and runs Project init."></a>

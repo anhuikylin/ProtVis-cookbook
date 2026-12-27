@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Choose between count-based GSEA, the built-in Root_VE workflow and the B73/Y12 publication profile.">
+<meta name="description" content="Choose count-based GSEA, multiple KEGG pathways and comparisons, or the B73/Y12 reproduction profile.">
 
 <title>GSEA – ProtVis Cookbook</title>
 <style>
@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-deeb944baae0fc36d035503fc111e4b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-266a644cb75e1ad6d45e0979549a47db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-78061b2d5f782b9bb5d90c953012b67e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -706,6 +706,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#choose-the-input-first" id="toc-choose-the-input-first" class="nav-link active" data-scroll-target="#choose-the-input-first">Choose the input first</a></li>
   <li><a href="#standard-gsea" id="toc-standard-gsea" class="nav-link" data-scroll-target="#standard-gsea">Standard GSEA</a></li>
   <li><a href="#built-in-gsea-workflow" id="toc-built-in-gsea-workflow" class="nav-link" data-scroll-target="#built-in-gsea-workflow">Built-in GSEA workflow</a></li>
+  <li><a href="#six-manuscript-combinations-and-custom-pathways" id="toc-six-manuscript-combinations-and-custom-pathways" class="nav-link" data-scroll-target="#six-manuscript-combinations-and-custom-pathways">Six manuscript combinations and custom pathways</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/edit/main/content/Downstream_analysis/GSEA.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/blob/main/content/Downstream_analysis/GSEA.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -720,7 +721,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Choose between count-based GSEA, the built-in Root_VE workflow and the B73/Y12 publication profile.
+    Choose count-based GSEA, multiple KEGG pathways and comparisons, or the B73/Y12 reproduction profile.
   </div>
 </div>
 
@@ -761,8 +762,8 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>Corrected reporters, KEGG workbook and study GMT</td>
-<td><a href="../../content/reproducibility/publication.html">Project → Publication reproduction</a></td>
-<td>Two shoot rankings by log₂ fold change with same-sign permutation P values</td>
+<td><a href="../../content/reproducibility/publication.html">Publication reproduction in R</a></td>
+<td>Two shoot rankings by log₂ fold change; historical all-draw, observed-tail nominal P values</td>
 </tr>
 </tbody>
 </table>
@@ -780,13 +781,51 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="built-in-gsea-workflow" class="level2">
 <h2 class="anchored" data-anchor-id="built-in-gsea-workflow">Built-in GSEA workflow</h2>
-<p>Choose <strong>Built-in GSEA workflow</strong> under <strong>Analysis mode</strong>. This workflow focuses on <strong>Phenylpropanoid biosynthesis</strong>.</p>
+<p>Choose <strong>Built-in GSEA workflow</strong> under <strong>Analysis mode</strong> inside the additional analysis tools. <strong>Pathway</strong> is now searchable and supports multiple selections, including KEGG pathways and modules.</p>
 <ul>
-<li>For the example, choose <strong>Bundled workflow data (Root_VE)</strong>. The interface describes 6,905 KEGG-annotated ranked proteins, 196 map00940 hits and a B73 − Y12 moderated t statistic.</li>
+<li>For the Root_VE example, choose <strong>Built-in study and Root_VE data</strong>. The archive applies only to Root_VE map00940; other combinations require DEP results.</li>
 <li>For your own comparisons, click <strong>LOAD PREVIOUS DEP RESULTS</strong>, select the comparisons and a <strong>Focus comparison</strong>, then choose <strong>Recalculate from loaded DEP result</strong>. This also makes Root_VE use your results.</li>
 </ul>
 <p>Use <strong>All tested proteins (GSEA default)</strong> to retain the ranking. Choose the moderated t statistic, log₂ fold change or signed −log₁₀(P-value) under <strong>Ranking metric</strong>. Record the metric, comparison direction, inclusion rule and pathway membership with the result.</p>
 <p>A positive enrichment score places hits toward the top of the descending ranking. Check the group order before naming the enriched genotype. For comparisons across runs, check the ranked universe and the test method as well as the pathway name.</p>
+</section>
+<section id="six-manuscript-combinations-and-custom-pathways" class="level2">
+<h2 class="anchored" data-anchor-id="six-manuscript-combinations-and-custom-pathways">Six manuscript combinations and custom pathways</h2>
+<ol type="1">
+<li>Run the five paired B73/Y12 DEP contrasts in the integrated <strong>Dataset default</strong> study workflow, and open <strong>GSEA analysis → Show additional analysis tools</strong>.</li>
+<li>Click <strong>LOAD PREVIOUS DEP RESULTS</strong>. Choose <strong>Select 6 study results</strong> to select the two shoot stages and three study pathways together:</li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>KEGG entry</th>
+<th>Shoot VE–V2</th>
+<th>Shoot V4–V8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>map00940 — Phenylpropanoid biosynthesis</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr class="even">
+<td>M00039 — Monolignol biosynthesis</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr class="odd">
+<td>M00137 — Flavanone biosynthesis</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<ol start="3" type="1">
+<li>Run GSEA. Use <strong>View result</strong> to select an individual comparison/pathway curve. Export <strong>Download Results CSV</strong> and <strong>Download Curve PDF</strong> (multi-page for multiple curves).</li>
+<li>For a custom analysis, select other comparisons and one or more pathway IDs. Use <strong>Recalculate from loaded DEP result</strong> and set ranking metric, protein inclusion and thresholds explicitly.</li>
+</ol>
+<p>The historical shoot route is used only for the matching archived DEP fits. It uses 50,000 permutations and the observed-tail P denominator of all draws; this can overstate significance when the direction was not prespecified. Other pair/pathway combinations use the loaded ranking. Record the source and method in the exported results; do not treat the shortcut as independent validation of new data.</p>
 
 
 </section>

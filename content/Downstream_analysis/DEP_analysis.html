@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-deeb944baae0fc36d035503fc111e4b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-266a644cb75e1ad6d45e0979549a47db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-78061b2d5f782b9bb5d90c953012b67e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -708,7 +708,10 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#recommended-dep-is-the-default" id="toc-recommended-dep-is-the-default" class="nav-link active" data-scroll-target="#recommended-dep-is-the-default">Recommended DEP is the default</a></li>
   <li><a href="#current-versus-archived-mode" id="toc-current-versus-archived-mode" class="nav-link" data-scroll-target="#current-versus-archived-mode">Current versus archived mode</a></li>
-  <li><a href="#comparison-table" id="toc-comparison-table" class="nav-link" data-scroll-target="#comparison-table">Comparison table</a></li>
+  <li><a href="#comparison-table" id="toc-comparison-table" class="nav-link" data-scroll-target="#comparison-table">Comparison table</a>
+  <ul class="collapse">
+  <li><a href="#integrated-differential-analysis" id="toc-integrated-differential-analysis" class="nav-link" data-scroll-target="#integrated-differential-analysis">Integrated differential analysis</a></li>
+  </ul></li>
   <li><a href="#detection-filter" id="toc-detection-filter" class="nav-link" data-scroll-target="#detection-filter">Detection filter</a></li>
   <li><a href="#parallel-presenceabsence-evidence" id="toc-parallel-presenceabsence-evidence" class="nav-link" data-scroll-target="#parallel-presenceabsence-evidence">Parallel presence/absence evidence</a></li>
   <li><a href="#main-result-views" id="toc-main-result-views" class="nav-link" data-scroll-target="#main-result-views">Main result views</a></li>
@@ -820,7 +823,43 @@ ul.task-list li input[type="checkbox"] {
 <pre class="text"><code>Group1,Group2
 Control,Treatment
 Root,Shoot</code></pre>
-<p>Multiple rows are allowed. Group labels must match <code>sample_info</code> values exactly. The built-in demo retains the archived B73/Y12 developmental comparisons.</p>
+<p>Multiple rows are allowed. Group labels must match <code>sample_info</code> values exactly.</p>
+<p>In <strong>Downstream analysis → DEP analysis</strong>, enable <strong>Show additional analysis tools</strong> for the detailed <strong>DEP workflow</strong>. Click <strong>LOAD DATA</strong>, then <strong>USE DEMO DATA</strong> under <strong>Demo CompareGroup</strong>. The study preset fills <strong>Data Preview → Group Comparison</strong> with the five ordered pairs below. Check that five rows are present before running DEP.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Group1 (numerator)</th>
+<th>Group2 (reference)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B73_Root_VE</td>
+<td>Y12_Root_VE</td>
+</tr>
+<tr class="even">
+<td>B73_Root_V1-V2</td>
+<td>Y12_Root_V1-V2</td>
+</tr>
+<tr class="odd">
+<td>B73_Root_V4</td>
+<td>Y12_Root_V4</td>
+</tr>
+<tr class="even">
+<td>B73_Shoot_VE-V2</td>
+<td>Y12_Shoot_VE-V2</td>
+</tr>
+<tr class="odd">
+<td>B73_Shoot_V4-V8</td>
+<td>Y12_Shoot_V4-V8</td>
+</tr>
+</tbody>
+</table>
+<p>Older group names containing dots/underscores or Leaf are matched without renaming the loaded metadata. Legacy short labels (Root_V2, Leaf_VE, Leaf_V4) are only treated as the pooled study stages when all 30 original reporter identifiers and group assignments agree with the manuscript design. If the five pairs cannot be matched, inspect <strong>Sample Info</strong> rather than inventing group assignments. For a different experiment, upload or paste your own comparison table and use <strong>APPLY PASTE</strong> for pasted values.</p>
+<section id="integrated-differential-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="integrated-differential-analysis">Integrated differential analysis</h3>
+<p>The top-level integrated controls offer <strong>Dataset default</strong>, <strong>limma</strong>, and <strong>Welch</strong>. Select <strong>Dataset default</strong> for the bundled study’s five archived limma comparisons, or explicitly select limma for your own queued or CSV-defined comparisons. Welch uses one numerator/reference pair; clear the queue and remove any contrasts CSV before running it. An explicit Welch selection is no longer silently replaced by limma.</p>
+</section>
 </section>
 <section id="detection-filter" class="level2">
 <h2 class="anchored" data-anchor-id="detection-filter">Detection filter</h2>
@@ -844,7 +883,7 @@ Root,Shoot</code></pre>
 </section>
 <section id="main-result-views" class="level2">
 <h2 class="anchored" data-anchor-id="main-result-views">Main result views</h2>
-<div id="fig-dep-gui" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="ProtVis DEP screenshot. Current interface now defaults to observed-data Recommended DEP with detection filtering, robust limma/BH FDR and separate presence-absence evidence.">
+<div id="fig-dep-gui" class="quarto-float quarto-figure quarto-figure-center anchored" alt="ProtVis DEP screenshot. Current interface now defaults to observed-data Recommended DEP with detection filtering, robust limma/BH FDR and separate presence-absence evidence." data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-dep-gui-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="../../images/screenshots/PixPin_2026-09-13_18-38-39.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Earlier DEP interface screenshot. The current 0.9.16 layout adds Recommended DEP/Built-in DEP workflow controls, detection filtering, FDR/multiple-testing choices and parallel evidence while retaining result tables, volcano/heatmap and summary views."><img src="../../images/screenshots/PixPin_2026-09-13_18-38-39.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="ProtVis DEP screenshot. Current interface now defaults to observed-data Recommended DEP with detection filtering, robust limma/BH FDR and separate presence-absence evidence."></a>

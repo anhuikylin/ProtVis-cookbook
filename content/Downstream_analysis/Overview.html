@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-deeb944baae0fc36d035503fc111e4b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-266a644cb75e1ad6d45e0979549a47db.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-311bb7684b3a9c9537bc10f9c1bc9b99.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-78061b2d5f782b9bb5d90c953012b67e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-e279fd8516e6117aa370fe6514123dc5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -713,6 +713,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#dimensionality-reduction-built-in-umap-preset" id="toc-dimensionality-reduction-built-in-umap-preset" class="nav-link" data-scroll-target="#dimensionality-reduction-built-in-umap-preset">Dimensionality reduction: built-in UMAP preset</a></li>
   <li><a href="#normalized-intensity-density" id="toc-normalized-intensity-density" class="nav-link" data-scroll-target="#normalized-intensity-density">Normalized intensity density</a></li>
   <li><a href="#protein-coefficient-of-variation" id="toc-protein-coefficient-of-variation" class="nav-link" data-scroll-target="#protein-coefficient-of-variation">Protein coefficient of variation</a></li>
+  <li><a href="#protein-counts-and-cumulative-abundance" id="toc-protein-counts-and-cumulative-abundance" class="nav-link" data-scroll-target="#protein-counts-and-cumulative-abundance">Protein counts and cumulative abundance</a></li>
   <li><a href="#relationship-to-project-dashboard" id="toc-relationship-to-project-dashboard" class="nav-link" data-scroll-target="#relationship-to-project-dashboard">Relationship to Project Dashboard</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/edit/main/content/Downstream_analysis/Overview.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/blob/main/content/Downstream_analysis/Overview.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -752,7 +753,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="current-interface" class="level2">
 <h2 class="anchored" data-anchor-id="current-interface">Current interface</h2>
-<div id="fig-overview-qc-gui" class="quarto-float quarto-figure quarto-figure-center anchored" alt="ProtVis Overview screenshot. Current interface provides correlation, expression pattern, built-in UMAP preset, normalized intensity density and protein coefficient-of-variation analysis." data-fig-align="center">
+<div id="fig-overview-qc-gui" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" alt="ProtVis Overview screenshot. Current interface provides correlation, expression pattern, built-in UMAP preset, normalized intensity density and protein coefficient-of-variation analysis.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-overview-qc-gui-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <a href="../../images/screenshots/PixPin_2026-09-13_18-34-05.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Earlier Overview/QC screenshot. Current 0.9.16 keeps correlation and expression-pattern analysis but the dimensionality-reduction panel is now an explicit built-in UMAP preset workflow, with normalized intensity density and protein-CV panels added."><img src="../../images/screenshots/PixPin_2026-09-13_18-34-05.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%" alt="ProtVis Overview screenshot. Current interface provides correlation, expression pattern, built-in UMAP preset, normalized intensity density and protein coefficient-of-variation analysis."></a>
@@ -792,6 +793,13 @@ Figure&nbsp;1: Earlier Overview/QC screenshot. Current 0.9.16 keeps correlation 
 <section id="protein-coefficient-of-variation" class="level2">
 <h2 class="anchored" data-anchor-id="protein-coefficient-of-variation">Protein coefficient of variation</h2>
 <p>The CV panel summarizes protein-level variation across the current normalized data. Histogram binning/fill/border settings affect presentation only. Unexpectedly large CV should be interpreted together with missingness, sample design and abundance level.</p>
+</section>
+<section id="protein-counts-and-cumulative-abundance" class="level2">
+<h2 class="anchored" data-anchor-id="protein-counts-and-cumulative-abundance">Protein counts and cumulative abundance</h2>
+<p><strong>Data summary → Protein abundance</strong> has separate <strong>Protein counts</strong> (Figure 4C) and <strong>Cumulative abundance</strong> tabs. For counts, choose <strong>Before imputation</strong> after within-group processing, set <strong>Count by</strong> to group and confirm the detection threshold and identification evidence. In the study preset, the corrected matrix preserves detected proteins; for other data use the detection rule appropriate to the experiment. Export <strong>Count table</strong>, <strong>Per-sample counts</strong> and the PDF. For general abundance curves, rank a genuinely linear intensity matrix or unshifted log2 data with an explicitly known scale. Centered/row-shifted normalized values cannot recover original abundance shares.</p>
+<p><strong>For Figure 4D specifically</strong>, open <strong>Data summary → Overview → Show additional analysis tools → Cumulative protein abundance</strong>. In <strong>Data source</strong>, choose <strong>B73/Y12 precursor MS1 intensity (Figure 4D)</strong>; <strong>Automatic</strong> also selects this source for the bundled manuscript reporter project. This uses ProtVisDatabase 0.1.7’s checksum-verified six-channel MS1 data, not Step6 or the general Protein abundance matrix. B73 curves are orange solid, Y12 curves blue dashed. Each channel is ranked independently after excluding non-positive intensities. The six channels have 9,498 / 9,859 / 9,872 / 6,644 / 9,613 / 9,321 ranked protein groups, respectively. These six distinct curves are not 30 independent reporter-sample measurements.</p>
+<p>Use <strong>Active expression matrix</strong> for general datasets (accession mean or sample modes). If the paper intensity file is missing or changed, update ProtVisDatabase; the paper route does not silently substitute a normalized matrix. The separate <strong>Figure 4D reference · PDF coordinates</strong> option in Protein abundance is a legacy audit tool, not the current source-data reproduction.</p>
+<p>For Figure 4I, select the built-in UMAP and its direct <strong>Download PDF</strong> rather than relying on the bulk Analysis.pdf, whose renderer may differ. Use the correlation module’s direct export for Fig. 4J and record the correlation matrix and sample order.</p>
 </section>
 <section id="relationship-to-project-dashboard" class="level2">
 <h2 class="anchored" data-anchor-id="relationship-to-project-dashboard">Relationship to Project Dashboard</h2>
