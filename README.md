@@ -6,7 +6,7 @@ The [ProtVis Cookbook](https://anhuikylin.github.io/ProtVis-cookbook/) follows t
 
 ## Documentation baseline
 
-The current cookbook targets **ProtVis 0.9.16 (`dev`, [f8c8155](https://github.com/anhuikylin/ProtVis/tree/f8c815550e371d20d8208f46daf7b15b9955b7d1))** with **ProtVisDatabase 0.1.7 ([ca09403](https://github.com/anhuikylin/ProtVisDatabase/tree/ca09403a738afe7915cb4553d4f16cdc8fb96c8a))**. ProtVis is evolving quickly, so interface labels and defaults may change between releases. The current source code is the authoritative reference when a discrepancy is found.
+This guide covers **ProtVis v0.9.16** and **ProtVisDatabase 0.1.7**.
 
 Start from **Homepage** to open a new project, import data or resume a saved analysis. The study guide covers five matched comparisons, the six MS1 channels behind Figure 4D and six GSEA results. The PTM chapter pairs the built-in examples with instructions for inspecting your own spectra.
 

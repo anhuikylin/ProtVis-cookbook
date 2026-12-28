@@ -8,22 +8,12 @@ description: "Install ProtVis 0.9.16 from the active development repository and 
 ProtVis requires R 4.1.0 or later. Use a recent R release and a writable package library. On Windows, install the matching Rtools if a dependency must be compiled from source.
 
 ::: {.callout-note}
-This cookbook follows **ProtVis 0.9.16** from **`anhuikylin/ProtVis@dev`**. The `dev` branch changes continuously, so record the installed package version and preferably the commit used for a final analysis.
+This guide covers **ProtVis v0.9.16** and **ProtVisDatabase 0.1.7**. The development branch may include newer changes.
 :::
 
 ## Manuscript versions
 
-The study reports R 4.5.3, ProtVis 0.9.16 and ProtVisDatabase 0.1.4. To inspect the earlier documented environment, start a fresh R 4.5.3 session with a separate library. The following older pins identify that historical documentation baseline, not the original analysis commit, which was not specified in the manuscript. They do not include the current interface or Figure 4D source.
-
-```r
-install.packages("remotes", repos = "https://cloud.r-project.org")
-remotes::install_github("anhuikylin/ProtVisDatabase@1b253c5df6061bee46842ebbc9ddc7fabaa77f1c", upgrade = "never")
-remotes::install_github("anhuikylin/ProtVis@7bace0787f060f06133524113400314e504e653b", upgrade = "never")
-stopifnot(
-  as.character(packageVersion("ProtVis")) == "0.9.16",
-  as.character(packageVersion("ProtVisDatabase")) == "0.1.4"
-)
-```
+The study reports R 4.5.3, ProtVis 0.9.16 and ProtVisDatabase 0.1.4. To inspect the earlier documented setup, run the [historical installation script](https://github.com/anhuikylin/ProtVis-cookbook/blob/main/scripts/install-historical.R) in a separate R 4.5.3 library. It recreates the earlier documentation environment. The manuscript did not specify the exact software revision used for analysis.
 
 ProtVisDatabase 0.1.4 includes the original protein tables. Mapped examples require 0.1.5 or later, the bundled manuscript data require 0.1.6 or later, and the current ProtVis package requires **0.1.7 or later** for the updated Figure 4D workflow.
 
@@ -36,11 +26,11 @@ install.packages("pak")
 pak::pak(c("anhuikylin/ProtVisDatabase@main", "anhuikylin/ProtVis@dev"))
 ```
 
-ProtVisDatabase provides examples, backgrounds, templates and Sage executables. Install it alongside ProtVis before opening the app. Record both package versions and Git revisions for a reproducible run.
+ProtVisDatabase provides examples, backgrounds, templates and Sage executables. Install it alongside ProtVis and verify both versions before opening the app.
 
 ```r
 for (pkg in c("ProtVis", "ProtVisDatabase")) {
-  print(packageDescription(pkg, fields = c("Version", "RemoteSha")))
+  print(packageVersion(pkg))
 }
 ```
 
@@ -52,18 +42,9 @@ devtools::install_github("anhuikylin/ProtVisDatabase@main")
 devtools::install_github("anhuikylin/ProtVis@dev")
 ```
 
-For the exact current Cookbook baseline, pin both packages instead of mixing historical and development revisions:
+To install the exact package versions used for this guide, download the [Cookbook installation script](https://github.com/anhuikylin/ProtVis-cookbook/blob/main/scripts/install-cookbook.R) and run it in a fresh R session.
 
-```r
-remotes::install_github("anhuikylin/ProtVisDatabase@ca09403a738afe7915cb4553d4f16cdc8fb96c8a", upgrade = "never")
-remotes::install_github("anhuikylin/ProtVis@f8c815550e371d20d8208f46daf7b15b9955b7d1", upgrade = "never")
-stopifnot(
-  as.character(packageVersion("ProtVis")) == "0.9.16",
-  packageVersion("ProtVisDatabase") >= "0.1.7"
-)
-```
-
-Restart R after updating. The label beside **ProtVis** shows the installed package version. Different development commits can share v0.9.16, so use `RemoteSha` above to identify the revision.
+Restart R after updating. The label beside **ProtVis** shows the installed package version.
 
 ## Updating an existing installation
 
