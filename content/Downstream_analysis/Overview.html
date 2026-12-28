@@ -441,7 +441,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/Pre_processing/correct_noise.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Within-group Processing</span></a>
+ <span class="menu-text">Noise correction</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -567,13 +567,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/PTM/PTM.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PTM analysis</span></a>
+ <span class="menu-text">Example</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/PTM/PSM_Explorer.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PSM Explorer</span></a>
+ <span class="menu-text">Upload files</span></a>
   </div>
 </li>
       </ul>
@@ -713,7 +713,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#dimensionality-reduction-built-in-umap-preset" id="toc-dimensionality-reduction-built-in-umap-preset" class="nav-link" data-scroll-target="#dimensionality-reduction-built-in-umap-preset">Dimensionality reduction: built-in UMAP preset</a></li>
   <li><a href="#normalized-intensity-density" id="toc-normalized-intensity-density" class="nav-link" data-scroll-target="#normalized-intensity-density">Normalized intensity density</a></li>
   <li><a href="#protein-coefficient-of-variation" id="toc-protein-coefficient-of-variation" class="nav-link" data-scroll-target="#protein-coefficient-of-variation">Protein coefficient of variation</a></li>
-  <li><a href="#protein-counts-and-cumulative-abundance" id="toc-protein-counts-and-cumulative-abundance" class="nav-link" data-scroll-target="#protein-counts-and-cumulative-abundance">Protein counts and cumulative abundance</a></li>
+  <li><a href="#protein-counts-and-cumulative-abundance" id="toc-protein-counts-and-cumulative-abundance" class="nav-link" data-scroll-target="#protein-counts-and-cumulative-abundance">Protein counts and cumulative abundance</a>
+  <ul class="collapse">
+  <li><a href="#figure-4d-from-precursor-ms1-intensities" id="toc-figure-4d-from-precursor-ms1-intensities" class="nav-link" data-scroll-target="#figure-4d-from-precursor-ms1-intensities">Figure 4D from precursor MS1 intensities</a></li>
+  </ul></li>
   <li><a href="#relationship-to-project-dashboard" id="toc-relationship-to-project-dashboard" class="nav-link" data-scroll-target="#relationship-to-project-dashboard">Relationship to Project Dashboard</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/edit/main/content/Downstream_analysis/Overview.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/blob/main/content/Downstream_analysis/Overview.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -796,10 +799,19 @@ Figure&nbsp;1: Earlier Overview/QC screenshot. Current 0.9.16 keeps correlation 
 </section>
 <section id="protein-counts-and-cumulative-abundance" class="level2">
 <h2 class="anchored" data-anchor-id="protein-counts-and-cumulative-abundance">Protein counts and cumulative abundance</h2>
-<p><strong>Data summary → Protein abundance</strong> has separate <strong>Protein counts</strong> (Figure 4C) and <strong>Cumulative abundance</strong> tabs. For counts, choose <strong>Before imputation</strong> after within-group processing, set <strong>Count by</strong> to group and confirm the detection threshold and identification evidence. In the study preset, the corrected matrix preserves detected proteins; for other data use the detection rule appropriate to the experiment. Export <strong>Count table</strong>, <strong>Per-sample counts</strong> and the PDF. For general abundance curves, rank a genuinely linear intensity matrix or unshifted log2 data with an explicitly known scale. Centered/row-shifted normalized values cannot recover original abundance shares.</p>
-<p><strong>For Figure 4D specifically</strong>, open <strong>Data summary → Overview → Show additional analysis tools → Cumulative protein abundance</strong>. In <strong>Data source</strong>, choose <strong>B73/Y12 precursor MS1 intensity (Figure 4D)</strong>; <strong>Automatic</strong> also selects this source for the bundled manuscript reporter project. This uses ProtVisDatabase 0.1.7’s checksum-verified six-channel MS1 data, not Step6 or the general Protein abundance matrix. B73 curves are orange solid, Y12 curves blue dashed. Each channel is ranked independently after excluding non-positive intensities. The six channels have 9,498 / 9,859 / 9,872 / 6,644 / 9,613 / 9,321 ranked protein groups, respectively. These six distinct curves are not 30 independent reporter-sample measurements.</p>
+<p><strong>Data summary → Protein abundance</strong> has separate <strong>Protein counts</strong> (Figure 4C) and <strong>Cumulative abundance</strong> tabs. For counts, choose <strong>Before imputation</strong> after Noise correction, set <strong>Count by</strong> to group and confirm the detection threshold and identification evidence. In the study preset, the corrected matrix preserves detected proteins; for other data use the detection rule appropriate to the experiment. Export <strong>Count table</strong>, <strong>Per-sample counts</strong> and the PDF. For general abundance curves, rank a genuinely linear intensity matrix or unshifted log2 data with an explicitly known scale. Centered/row-shifted normalized values cannot recover original abundance shares.</p>
+<section id="figure-4d-from-precursor-ms1-intensities" class="level3">
+<h3 class="anchored" data-anchor-id="figure-4d-from-precursor-ms1-intensities">Figure 4D from precursor MS1 intensities</h3>
+<ol type="1">
+<li>Load the <a href="../../content/Project_init/Project_init.html#load-the-manuscript-example">bundled reporter study</a>. Open <strong>Data summary → Overview</strong> and enable <strong>Show additional analysis tools</strong>. Click <strong>LOAD DATA</strong> if needed.</li>
+<li>Expand <strong>Cumulative protein abundance</strong>. Keep <strong>Data source → Automatic</strong>. For this study, Automatic reads the six precursor MS1 channels from ProtVisDatabase 0.1.7. There is no separate Figure 4D option in this selector.</li>
+<li>Click <strong>Run Cumulative Abundance</strong>. The panel starts without a plot. Run it again after changing the dataset, source or curve mode.</li>
+<li>Check for three orange solid B73 curves and three blue dashed Y12 curves. Ranking positive intensities independently yields 9,498, 9,859 and 9,872 protein groups for B73 and 6,644, 9,613 and 9,321 for Y12.</li>
+</ol>
+<p>The six MS1 channels represent six runs. The 30 reporter samples and the Step6 normalized matrix measure different quantities.</p>
 <p>Use <strong>Active expression matrix</strong> for general datasets (accession mean or sample modes). If the paper intensity file is missing or changed, update ProtVisDatabase; the paper route does not silently substitute a normalized matrix. The separate <strong>Figure 4D reference · PDF coordinates</strong> option in Protein abundance is a legacy audit tool, not the current source-data reproduction.</p>
 <p>For Figure 4I, select the built-in UMAP and its direct <strong>Download PDF</strong> rather than relying on the bulk Analysis.pdf, whose renderer may differ. Use the correlation module’s direct export for Fig. 4J and record the correlation matrix and sample order.</p>
+</section>
 </section>
 <section id="relationship-to-project-dashboard" class="level2">
 <h2 class="anchored" data-anchor-id="relationship-to-project-dashboard">Relationship to Project Dashboard</h2>

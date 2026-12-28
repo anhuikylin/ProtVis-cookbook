@@ -441,7 +441,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/Pre_processing/correct_noise.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Within-group Processing</span></a>
+ <span class="menu-text">Noise correction</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -567,13 +567,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/PTM/PTM.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PTM analysis</span></a>
+ <span class="menu-text">Example</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/PTM/PSM_Explorer.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PSM Explorer</span></a>
+ <span class="menu-text">Upload files</span></a>
   </div>
 </li>
       </ul>
@@ -807,11 +807,11 @@ Figure&nbsp;1: Earlier Data Imputation interface in ProtVis. The current 0.9.16 
 </figure>
 </div>
 <ol type="1">
-<li><strong>Load data</strong> from the active Step4/project state.</li>
+<li>Under <strong>Show additional analysis tools</strong>, click <strong>Load data</strong> after Data Transformation.</li>
 <li><strong>Visualize missing values</strong> before filling anything.</li>
 <li>Select the method and confirm the random seed.</li>
 <li>Click <strong>Run imputation</strong>.</li>
-<li>Compare original versus imputed tables/visualizations.</li>
+<li>In <strong>Visualize missing values</strong>, compare <strong>Original Data</strong> and <strong>Imputed Data</strong> with their adjacent plots. Scroll wide matrices inside the panels. Use <strong>Download</strong> for the original and imputed plots.</li>
 </ol>
 <p>ProtVis warns when rows contain more than 50% missing values because similarity-based kNN estimates can become unstable.</p>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -895,7 +895,7 @@ Figure&nbsp;1: Earlier Data Imputation interface in ProtVis. The current 0.9.16 
 <li>Select a method. The GUI starts with kNN; this is an interface default, not a universal recommendation.</li>
 <li>Set <strong>Random seed</strong> (default 12345), then <strong>Run imputation</strong>.</li>
 <li>Compare original and imputed matrices/distributions; inspect whether observed values stayed unchanged.</li>
-<li>Use the module’s export/save action to commit the result to <code>ProtVis_dataset</code> and create Step5. <strong>Processing report</strong> is generated for that saved run.</li>
+<li>Confirm that Step5 was saved and check <strong>Processing report</strong>. Downloading a plot is optional.</li>
 <li>Inspect missing values remaining, filled counts per sample and shifts in sample medians before continuing.</li>
 </ol>
 <p>The engine input removes entirely missing rows/columns, so a filled matrix need not have the same dimensions as the original input. This removal should not be mistaken for successful recovery of entirely absent proteins. High missingness can trigger a kNN warning.</p>

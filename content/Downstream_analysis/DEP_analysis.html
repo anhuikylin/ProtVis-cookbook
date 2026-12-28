@@ -441,7 +441,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/Pre_processing/correct_noise.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Within-group Processing</span></a>
+ <span class="menu-text">Noise correction</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -567,13 +567,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/PTM/PTM.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PTM analysis</span></a>
+ <span class="menu-text">Example</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/PTM/PSM_Explorer.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PSM Explorer</span></a>
+ <span class="menu-text">Upload files</span></a>
   </div>
 </li>
       </ul>
@@ -706,7 +706,7 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#recommended-dep-is-the-default" id="toc-recommended-dep-is-the-default" class="nav-link active" data-scroll-target="#recommended-dep-is-the-default">Recommended DEP is the default</a></li>
+  <li><a href="#choose-the-dep-workflow" id="toc-choose-the-dep-workflow" class="nav-link active" data-scroll-target="#choose-the-dep-workflow">Choose the DEP workflow</a></li>
   <li><a href="#current-versus-archived-mode" id="toc-current-versus-archived-mode" class="nav-link" data-scroll-target="#current-versus-archived-mode">Current versus archived mode</a></li>
   <li><a href="#comparison-table" id="toc-comparison-table" class="nav-link" data-scroll-target="#comparison-table">Comparison table</a>
   <ul class="collapse">
@@ -748,9 +748,9 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="recommended-dep-is-the-default" class="level2">
-<h2 class="anchored" data-anchor-id="recommended-dep-is-the-default">Recommended DEP is the default</h2>
-<p>ProtVis 0.9.16 changed the default differential-protein workflow to reduce dependence on imputed values and historical matrix shifts.</p>
+<section id="choose-the-dep-workflow" class="level2">
+<h2 class="anchored" data-anchor-id="choose-the-dep-workflow">Choose the DEP workflow</h2>
+<p>The main <strong>Dataset default</strong> control runs the archived five limma contrasts for the bundled study. For other datasets it defaults to Welch unless a contrast table selects limma. To follow the observed-data analysis below, open <strong>Show additional analysis tools → DEP workflow</strong> and select <strong>Recommended DEP</strong>.</p>
 <p>Current Recommended DEP defaults are:</p>
 <table class="caption-top table">
 <colgroup>
@@ -855,7 +855,7 @@ Root,Shoot</code></pre>
 </tr>
 </tbody>
 </table>
-<p>Older group names containing dots/underscores or Leaf are matched without renaming the loaded metadata. Legacy short labels (Root_V2, Leaf_VE, Leaf_V4) are only treated as the pooled study stages when all 30 original reporter identifiers and group assignments agree with the manuscript design. If the five pairs cannot be matched, inspect <strong>Sample Info</strong> rather than inventing group assignments. For a different experiment, upload or paste your own comparison table and use <strong>APPLY PASTE</strong> for pasted values.</p>
+<p>If an older project has lost its group labels, ProtVis checks the 30 sample IDs, MaxQuant identifiers and reporter channels against the study design. A complete, unambiguous mapping can restore the study groups for DEP. Look for <strong>Five B73 vs Y12 comparisons loaded</strong> and verify the five rows in <strong>Group Comparison</strong>. If verification fails, ProtVis keeps the existing comparisons. Check <strong>Sample Info</strong> before continuing. For a different experiment, upload or paste your own comparison table and use <strong>APPLY PASTE</strong> for pasted values.</p>
 <section id="integrated-differential-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="integrated-differential-analysis">Integrated differential analysis</h3>
 <p>The top-level integrated controls offer <strong>Dataset default</strong>, <strong>limma</strong>, and <strong>Welch</strong>. Select <strong>Dataset default</strong> for the bundled study’s five archived limma comparisons, or explicitly select limma for your own queued or CSV-defined comparisons. Welch uses one numerator/reference pair; clear the queue and remove any contrasts CSV before running it. An explicit Welch selection is no longer silently replaced by limma.</p>

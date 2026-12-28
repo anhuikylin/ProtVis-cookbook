@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Explore modification-oriented summaries and validate a published phosphopeptide spectrum benchmark inside the PTM workspace.">
+<meta name="description" content="Inspect a peptide–spectrum match in four built-in PTM examples and export the supporting fragment evidence.">
 
-<title>PTM analysis – ProtVis Cookbook</title>
+<title>PTM examples – ProtVis Cookbook</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -266,7 +266,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../content/PTM/PTM.html">PTM</a></li><li class="breadcrumb-item"><a href="../../content/PTM/PTM.html">PTM analysis</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../content/PTM/PTM.html">PTM</a></li><li class="breadcrumb-item"><a href="../../content/PTM/PTM.html">Example</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -438,7 +438,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/Pre_processing/correct_noise.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Within-group Processing</span></a>
+ <span class="menu-text">Noise correction</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -564,13 +564,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/PTM/PTM.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">PTM analysis</span></a>
+ <span class="menu-text">Example</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/PTM/PSM_Explorer.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PSM Explorer</span></a>
+ <span class="menu-text">Upload files</span></a>
   </div>
 </li>
       </ul>
@@ -703,10 +703,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#current-ptm-workspace" id="toc-current-ptm-workspace" class="nav-link active" data-scroll-target="#current-ptm-workspace">Current PTM workspace</a></li>
-  <li><a href="#ptm-data-overview" id="toc-ptm-data-overview" class="nav-link" data-scroll-target="#ptm-data-overview">PTM data overview</a></li>
-  <li><a href="#ptm-spectrum-vac14-benchmark" id="toc-ptm-spectrum-vac14-benchmark" class="nav-link" data-scroll-target="#ptm-spectrum-vac14-benchmark">PTM spectrum: Vac14 benchmark</a></li>
-  <li><a href="#biological-interpretation" id="toc-biological-interpretation" class="nav-link" data-scroll-target="#biological-interpretation">Biological interpretation</a></li>
+  <li><a href="#choose-the-source" id="toc-choose-the-source" class="nav-link active" data-scroll-target="#choose-the-source">Choose the source</a></li>
+  <li><a href="#run-an-example" id="toc-run-an-example" class="nav-link" data-scroll-target="#run-an-example">Run an example</a></li>
+  <li><a href="#ptm-spectrum-vac14-benchmark" id="toc-ptm-spectrum-vac14-benchmark" class="nav-link" data-scroll-target="#ptm-spectrum-vac14-benchmark">Check the Vac14 match</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Read and export the evidence</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/edit/main/content/PTM/PTM.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/blob/main/content/PTM/PTM.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -714,14 +714,14 @@ ul.task-list li input[type="checkbox"] {
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../content/PTM/PTM.html">PTM</a></li><li class="breadcrumb-item"><a href="../../content/PTM/PTM.html">PTM analysis</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../content/PTM/PTM.html">PTM</a></li><li class="breadcrumb-item"><a href="../../content/PTM/PTM.html">Example</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">PTM analysis</h1>
+<h1 class="title">PTM examples</h1>
 </div>
 
 <div>
   <div class="description">
-    Explore modification-oriented summaries and validate a published phosphopeptide spectrum benchmark inside the PTM workspace.
+    Inspect a peptide–spectrum match in four built-in PTM examples and export the supporting fragment evidence.
   </div>
 </div>
 
@@ -738,55 +738,116 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="current-ptm-workspace" class="level2">
-<h2 class="anchored" data-anchor-id="current-ptm-workspace">Current PTM workspace</h2>
-<p>The PTM page now contains two tabs:</p>
-<ul>
-<li><strong>PTM data overview</strong> — upload a CSV/XLSX PTM table, choose peptide/modification settings and generate a summary plot;</li>
-<li><strong>PTM spectrum</strong> — use the validated Vac14/PXD001057 phosphopeptide spectrum workflow.</li>
-</ul>
+<section id="choose-the-source" class="level2">
+<h2 class="anchored" data-anchor-id="choose-the-source">Choose the source</h2>
+<p>Open <strong>PTM</strong> in the top navigation. <strong>Example</strong> opens the built-in spectra. <a href="../../content/PTM/PSM_Explorer.html">Upload files</a> accepts your own identifications and spectra. Each tab keeps its own selection, results and display settings while you switch between them.</p>
 </section>
-<section id="ptm-data-overview" class="level2">
-<h2 class="anchored" data-anchor-id="ptm-data-overview">PTM data overview</h2>
-<p>Upload a PTM table (<code>.csv</code> or <code>.xlsx</code>), then configure:</p>
-<ul>
-<li>optional ion additions/removals;</li>
-<li>peptide selection;</li>
-<li>modification type: <strong>Phosphorylation, Ubiquitination, Acetylation, Methylation, Glycosylation</strong>;</li>
-<li>b/y ion presentation colors.</li>
-</ul>
-<p>Click <strong>VISUALIZE PTM</strong>. The current overview plot summarizes observed numeric/non-empty values by uploaded column and records the uploaded table plus plot configuration as a project run when an active <code>ProtVis_dataset</code> exists.</p>
-<p>Treat this view as a data overview rather than a site-localization statistical model.</p>
+<section id="run-an-example" class="level2">
+<h2 class="anchored" data-anchor-id="run-an-example">Run an example</h2>
+<ol type="1">
+<li>Under <strong>Example → PTM type</strong>, choose a row from the table below. Read the source note before loading the data.</li>
+<li>Click <strong>LOAD PSMs</strong>. For the first phosphorylation run, allow time for the public PRIDE files to download. A PSM is a peptide–spectrum match.</li>
+<li>Check the selected <strong>Peptide / PSM</strong>. You can search by peptide or spectrum identifier. Selecting a new match updates the plot.</li>
+<li>Review <strong>Fragment tolerance (Da)</strong>. To change the tolerance, enter a value and click <strong>VISUALIZE</strong>. The defaults below apply to these examples.</li>
+<li>Inspect the fragment assignments and <a href="#results">export the evidence</a>.</li>
+</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>PTM type</th>
+<th>Example</th>
+<th style="text-align: right;">Default tolerance (Da)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Phosphorylation</td>
+<td>Arabidopsis Vac14, Ser3, PXD001057</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr class="even">
+<td>Lysine acetylation (Kac)</td>
+<td>Maize PeptideAtlas consensus spectrum</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr class="odd">
+<td>Plant N-glycosylation (HexNAc / ETD)</td>
+<td>Arabidopsis Asn117, ETD spectrum</td>
+<td style="text-align: right;">0.6</td>
+</tr>
+<tr class="even">
+<td>Plant arginine dimethylation</td>
+<td>Arabidopsis AGO1, Arg62</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="ptm-spectrum-vac14-benchmark" class="level2">
-<h2 class="anchored" data-anchor-id="ptm-spectrum-vac14-benchmark">PTM spectrum: Vac14 benchmark</h2>
-<p>The built-in spectrum workflow validates a published Arabidopsis phosphopeptide from <strong>PXD001057</strong>:</p>
-<ul>
-<li>protein <code>AT2G01690.1 (Vac14)</code>;</li>
-<li>modified peptide <code>AT[pS]GVPFSQYK</code>;</li>
-<li>phosphosite Ser3;</li>
-<li>precursor charge 2+;</li>
-<li>run <code>E1R2_SCX5_soluble</code>.</li>
-</ul>
-<p>ProtVis can obtain/cache the matching public mzIdentML + MGF evidence, calculate PTM-aware theoretical b/y fragments including relevant neutral losses, match observed peaks and render the evidence table/spectrum.</p>
-<p>For general uploaded PSM inspection, use the dedicated <a href="../../content/PTM/PSM_Explorer.html">PSM Explorer</a>.</p>
+<h2 class="anchored" data-anchor-id="ptm-spectrum-vac14-benchmark">Check the Vac14 match</h2>
+<p>For <strong>Phosphorylation</strong>, look for <code>AT[pS]GVPFSQYK</code> from Vac14 (<code>AT2G01690.1</code>), charge 2+, in run <code>E1R2_SCX5_soluble</code> from <a href="https://www.ebi.ac.uk/pride/archive/projects/PXD001057">PXD001057</a>. Confirm the modified residue and inspect the observed fragments flanking Ser3. The theoretical spectrum includes neutral-loss candidates.</p>
 </section>
-<section id="biological-interpretation" class="level2">
-<h2 class="anchored" data-anchor-id="biological-interpretation">Biological interpretation</h2>
-<p>A PTM abundance change can reflect modification occupancy, total-protein abundance, or both. Compare site/peptide evidence with protein-level abundance when possible.</p>
-<div class="callout callout-style-default callout-warning callout-titled">
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Read and export the evidence</h2>
+<p>Both tabs display the same six views.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>View</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Annotated spectrum</td>
+<td>Observed peaks, fragment labels and ion colors</td>
+</tr>
+<tr class="even">
+<td>Validation summary</td>
+<td>Protein and peptide, spectrum mapping, precursor mass, charge and tolerance</td>
+</tr>
+<tr class="odd">
+<td>Matched ions</td>
+<td>Which theoretical fragments match observed peaks</td>
+</tr>
+<tr class="even">
+<td>Ion coverage</td>
+<td>Which backbone cleavages have supporting evidence</td>
+</tr>
+<tr class="odd">
+<td>Theoretical table</td>
+<td>Predicted fragments for the modified sequence</td>
+</tr>
+<tr class="even">
+<td>Selected PSM</td>
+<td>Original identification fields available for this match</td>
+</tr>
+</tbody>
+</table>
+<p>Save <strong>PDF</strong> or <strong>PNG</strong> for the figure. Use <strong>MATCHED IONS CSV</strong> and <strong>THEORETICAL TABLE CSV</strong> for the numerical evidence. Record the run, spectrum identifier, fragmentation mode and mass tolerance with the files.</p>
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Warning
+<span class="screen-reader-only">Note</span>What the spectrum supports
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Do not claim a unique modification site when the underlying search result does not localize the site confidently. Preserve the modified sequence, spectrum ID, precursor information and fragment evidence with the figure.</p>
+<p>A peptide match alone does not establish a unique modification site or a change across biological replicates. The HexNAc example shows a remnant, which cannot identify the intact glycan. A dimethyl mass shift alone cannot distinguish symmetric from asymmetric dimethylation.</p>
 </div>
 </div>
+<p><a href="../../content/PTM/PSM_Explorer.html">Inspect your own files</a></p>
 
 
 </section>
@@ -1347,8 +1408,8 @@ Warning
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../content/PTM/PSM_Explorer.html" class="pagination-link" aria-label="PSM Explorer">
-        <span class="nav-page-text">PSM Explorer</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../content/PTM/PSM_Explorer.html" class="pagination-link" aria-label="Upload files">
+        <span class="nav-page-text">Upload files</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

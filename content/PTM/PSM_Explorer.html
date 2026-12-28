@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Inspect Protein → Peptide → PSM → MS/MS evidence with mzIdentML and MGF files, PTM-aware fragment matching and annotated spectra.">
+<meta name="description" content="Use paired mzIdentML and MGF files to inspect your own spectra, or upload a CSV or Excel table for an overview.">
 
-<title>PSM Explorer – ProtVis Cookbook</title>
+<title>PTM uploads – ProtVis Cookbook</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -266,7 +301,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../content/PTM/PTM.html">PTM</a></li><li class="breadcrumb-item"><a href="../../content/PTM/PSM_Explorer.html">PSM Explorer</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../content/PTM/PTM.html">PTM</a></li><li class="breadcrumb-item"><a href="../../content/PTM/PSM_Explorer.html">Upload files</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -438,7 +473,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/Pre_processing/correct_noise.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Within-group Processing</span></a>
+ <span class="menu-text">Noise correction</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -564,13 +599,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/PTM/PTM.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PTM analysis</span></a>
+ <span class="menu-text">Example</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/PTM/PSM_Explorer.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">PSM Explorer</span></a>
+ <span class="menu-text">Upload files</span></a>
   </div>
 </li>
       </ul>
@@ -703,13 +738,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#purpose" id="toc-purpose" class="nav-link active" data-scroll-target="#purpose">Purpose</a></li>
-  <li><a href="#required-files" id="toc-required-files" class="nav-link" data-scroll-target="#required-files">Required files</a></li>
-  <li><a href="#built-in-vac14-benchmark" id="toc-built-in-vac14-benchmark" class="nav-link" data-scroll-target="#built-in-vac14-benchmark">Built-in Vac14 benchmark</a></li>
-  <li><a href="#workflow" id="toc-workflow" class="nav-link" data-scroll-target="#workflow">Workflow</a></li>
-  <li><a href="#ptm-aware-annotation" id="toc-ptm-aware-annotation" class="nav-link" data-scroll-target="#ptm-aware-annotation">PTM-aware annotation</a></li>
-  <li><a href="#what-to-verify" id="toc-what-to-verify" class="nav-link" data-scroll-target="#what-to-verify">What to verify</a></li>
-  <li><a href="#relationship-to-ptm-analysis" id="toc-relationship-to-ptm-analysis" class="nav-link" data-scroll-target="#relationship-to-ptm-analysis">Relationship to PTM analysis</a></li>
+  <li><a href="#required-files" id="toc-required-files" class="nav-link active" data-scroll-target="#required-files">Required files</a></li>
+  <li><a href="#workflow" id="toc-workflow" class="nav-link" data-scroll-target="#workflow">Inspect an uploaded spectrum</a></li>
+  <li><a href="#ptm-data-overview" id="toc-ptm-data-overview" class="nav-link" data-scroll-target="#ptm-data-overview">PTM data overview</a></li>
+  <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">Troubleshooting</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/edit/main/content/PTM/PSM_Explorer.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/blob/main/content/PTM/PSM_Explorer.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -717,14 +749,14 @@ ul.task-list li input[type="checkbox"] {
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../content/PTM/PTM.html">PTM</a></li><li class="breadcrumb-item"><a href="../../content/PTM/PSM_Explorer.html">PSM Explorer</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../content/PTM/PTM.html">PTM</a></li><li class="breadcrumb-item"><a href="../../content/PTM/PSM_Explorer.html">Upload files</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">PSM Explorer</h1>
+<h1 class="title">PTM uploads</h1>
 </div>
 
 <div>
   <div class="description">
-    Inspect Protein → Peptide → PSM → MS/MS evidence with mzIdentML and MGF files, PTM-aware fragment matching and annotated spectra.
+    Use paired mzIdentML and MGF files to inspect your own spectra, or upload a CSV or Excel table for an overview.
   </div>
 </div>
 
@@ -741,70 +773,62 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="purpose" class="level2">
-<h2 class="anchored" data-anchor-id="purpose">Purpose</h2>
-<p><strong>PSM Explorer</strong> is the current spectrum-level evidence browser in ProtVis. It follows the chain:</p>
-<p><strong>Protein → Peptide → PSM → MS/MS spectrum</strong></p>
-<p>Use it when a protein-level abundance result is not enough and you need to inspect the spectrum evidence supporting a peptide or post-translational modification.</p>
-</section>
 <section id="required-files" class="level2">
 <h2 class="anchored" data-anchor-id="required-files">Required files</h2>
-<p>The standalone explorer accepts a matching pair of:</p>
-<ul>
-<li><strong>mzIdentML</strong> (<code>.mzid</code> or <code>.mzid.gz</code>);</li>
-<li><strong>MGF</strong> containing the corresponding spectra.</li>
-</ul>
-<p>The spectrum identifiers between the two files must be compatible. Files from different runs or exports will not map correctly even when both are individually valid.</p>
-</section>
-<section id="built-in-vac14-benchmark" class="level2">
-<h2 class="anchored" data-anchor-id="built-in-vac14-benchmark">Built-in Vac14 benchmark</h2>
-<p>ProtVis includes a published phosphopeptide benchmark based on <strong>PXD001057</strong>:</p>
-<ul>
-<li>protein: <code>AT2G01690.1 (Vac14)</code>;</li>
-<li>peptide: <code>AT[pS]GVPFSQYK</code>;</li>
-<li>phosphosite: Ser3;</li>
-<li>precursor charge: 2+.</li>
-</ul>
-<p>The example can download/cache its public PRIDE mzIdentML and MGF files and is useful for verifying the local spectrum stack.</p>
+<p>Open <strong>PTM → Upload files</strong>. This tab provides the spectrum browser previously labeled <strong>PSM Explorer</strong>. Use a matching pair from the same run.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>mzIdentML</td>
+<td><code>.mzid</code> or <code>.mzid.gz</code></td>
+<td>Peptide identifications, protein assignments, modification positions and masses</td>
+</tr>
+<tr class="even">
+<td>MGF</td>
+<td><code>.mgf</code></td>
+<td>Experimental MS/MS peaks and spectrum identifiers</td>
+</tr>
+</tbody>
+</table>
+<p>A protein abundance matrix alone cannot provide fragment peaks. For a table summary, use <a href="#ptm-data-overview">PTM data overview</a>.</p>
 </section>
 <section id="workflow" class="level2">
-<h2 class="anchored" data-anchor-id="workflow">Workflow</h2>
+<h2 class="anchored" data-anchor-id="workflow">Inspect an uploaded spectrum</h2>
 <ol type="1">
-<li>Load the built-in benchmark or upload matching mzIdentML + MGF files.</li>
-<li>Parse the PSM table.</li>
-<li>Search/filter to a peptide, protein or PSM of interest.</li>
-<li>Select the PSM row.</li>
-<li>Rebuild the spectrum view for the current selection.</li>
-<li>Inspect the annotated spectrum, theoretical fragment coverage and PSM metadata.</li>
-<li>Export the spectrum/table used for interpretation.</li>
+<li>Choose <strong>PTM type</strong>. This sets a starting mass tolerance. Select <strong>Other</strong> when appropriate. ProtVis reads the actual peptide modifications from mzIdentML.</li>
+<li>Upload both files. Under <strong>Fragmentation</strong>, choose <strong>CID / HCD (b, y)</strong> or <strong>ETD (c, z)</strong> according to the acquisition method. Check the run metadata rather than inferring fragmentation from the modification type.</li>
+<li>Click <strong>LOAD PSMs</strong> and check how many matches were loaded. Search <strong>Peptide / PSM</strong> by peptide or spectrum and select a match.</li>
+<li>Set <strong>Fragment tolerance (Da)</strong> for your instrument and review the ion colors. Click <strong>VISUALIZE</strong> to apply a changed tolerance.</li>
+<li>Inspect the <a href="../../content/PTM/PTM.html#results">six result views and downloads</a>. Compare the precursor charge, modified sequence and spectrum identifier with the original search output.</li>
 </ol>
-<p>ProtVis uses <code>PSMatch</code>, <code>Spectra</code> and <code>MsBackendMgf</code> for this evidence workflow.</p>
+<p>Changing the input files, fragmentation mode or PTM type clears the previous upload result. Click <strong>LOAD PSMs</strong> again. You can switch to <a href="../../content/PTM/PTM.html">Example</a> to compare the display without replacing your uploaded selection.</p>
 </section>
-<section id="ptm-aware-annotation" class="level2">
-<h2 class="anchored" data-anchor-id="ptm-aware-annotation">PTM-aware annotation</h2>
-<p>For modified peptides, the explorer calculates theoretical b/y fragments with modification masses included and matches observed peaks within the configured tolerance. The Vac14 benchmark also includes neutral-loss candidates relevant to phosphopeptide fragmentation.</p>
-<p>A convincing annotated spectrum supports identification confidence, but it does not establish quantitative significance across biological replicates.</p>
+<section id="ptm-data-overview" class="level2">
+<h2 class="anchored" data-anchor-id="ptm-data-overview">PTM data overview</h2>
+<p>Expand <strong>PTM data overview (CSV or Excel)</strong> below the spectrum workspace. Upload a <code>.csv</code> or <code>.xlsx</code> table, choose the modification label and click <strong>VISUALIZE PTM</strong>. Use <strong>DOWNLOAD</strong> to save the plot.</p>
+<p>The overview counts observed values in numeric columns. If no columns are numeric, it counts non-empty values by column. Use it to check completeness. It cannot localize a modification or substitute for spectrum matching.</p>
 </section>
-<section id="what-to-verify" class="level2">
-<h2 class="anchored" data-anchor-id="what-to-verify">What to verify</h2>
-<p>Before using a spectrum in a manuscript, check the modified sequence/site position, precursor charge and m/z, spectrum/run identifier, matched b/y series, mass tolerance, and whether the modification is truly localized.</p>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Warning
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Do not interpret a PTM site as uniquely localized when the underlying search result does not provide site-localization evidence. Keep original PSM metadata with the exported spectrum.</p>
-</div>
-</div>
-</section>
-<section id="relationship-to-ptm-analysis" class="level2">
-<h2 class="anchored" data-anchor-id="relationship-to-ptm-analysis">Relationship to PTM analysis</h2>
-<p><strong>PTM analysis</strong> summarizes modification-centric results at the analysis level. <strong>PSM Explorer</strong> is the evidence-inspection layer for individual peptide-spectrum matches. Use the two together when a key PTM conclusion needs spectrum-level support.</p>
+<section id="troubleshooting" class="level2">
+<h2 class="anchored" data-anchor-id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>No spectrum match.</strong> Check that the mzIdentML and MGF files use compatible spectrum identifiers and came from the same run.</li>
+<li><strong>Few matched ions.</strong> Verify the sequence, charge, modification assignments, fragmentation mode and mass tolerance against the acquisition and search settings.</li>
+<li><strong>Missing packages.</strong> Install the spectrum dependencies in the R library used by ProtVis, then restart R.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"BiocManager"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) <span class="fu">install.packages</span>(<span class="st">"BiocManager"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>BiocManager<span class="sc">::</span><span class="fu">install</span>(<span class="fu">c</span>(<span class="st">"PSMatch"</span>, <span class="st">"Spectra"</span>, <span class="st">"MsBackendMgf"</span>, <span class="st">"BiocParallel"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 </section>
@@ -1360,8 +1384,8 @@ Warning
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../../content/PTM/PTM.html" class="pagination-link" aria-label="PTM analysis">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">PTM analysis</span>
+      <a href="../../content/PTM/PTM.html" class="pagination-link" aria-label="Example">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Example</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

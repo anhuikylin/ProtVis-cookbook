@@ -473,7 +473,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/Pre_processing/correct_noise.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Within-group Processing</span></a>
+ <span class="menu-text">Noise correction</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -599,13 +599,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/PTM/PTM.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PTM analysis</span></a>
+ <span class="menu-text">Example</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/PTM/PSM_Explorer.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PSM Explorer</span></a>
+ <span class="menu-text">Upload files</span></a>
   </div>
 </li>
       </ul>
@@ -778,6 +778,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="try" class="level2">
 <h2 class="anchored" data-anchor-id="try">Try a built-in example</h2>
+<p>For the manuscript workflow, use <a href="../../content/Project_init/Project_init.html#load-the-manuscript-example">New project → Built-in example</a>. The steps below cover the separate <strong>Data input</strong> examples.</p>
 <ol type="1">
 <li>Open <strong>Project init → Data input</strong>. Choose a <strong>Data source</strong> and <strong>Built-in examples</strong>.</li>
 <li>Select a <strong>Data level</strong>, then an <strong>Example file</strong> from the available combinations. Check the provenance and use <strong>Download example</strong> to inspect the source file.</li>
@@ -837,7 +838,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="maxquant" class="level2">
 <h2 class="anchored" data-anchor-id="maxquant">MaxQuant</h2>
-<p>Selecting MaxQuant exposes <strong>Pre-processing → MaxQuant Output Preparation</strong>. MaxQuant-specific unreliable-evidence handling belongs in this step rather than being applied to every source.</p>
+<p>For a MaxQuant export with its original flags, open <strong>Pre-processing → MaxQuant Output Preparation → Load data</strong>. Review <strong>Only identified by site</strong>, <strong>Potential contaminant</strong> and <strong>Reverse</strong>. Choose the flags to remove, click <strong>Remove</strong> and review <strong>Report</strong> before <a href="../../content/Pre_processing/correct_noise.html">Noise correction</a>.</p>
+<p>If the original flags are unavailable, a numeric matrix alone cannot recover them. Import the original MaxQuant table if you need flag filtering. The bundled <code>Maxquant_Export.xlsx</code> study already applies its filter settings when loaded.</p>
 <p>At import, MaxQuant missing sentinels such as <code>0</code> and <code>-8</code> are converted to missing values so they are not treated as biological abundance.</p>
 </section>
 <section id="parser-backed-sources" class="level2">

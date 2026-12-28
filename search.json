@@ -359,7 +359,7 @@
     "href": "content/data_import/data_import.html",
     "title": "Data input",
     "section": "",
-    "text": "Open Project init → Data input. Choose a Data source and Built-in examples.\nSelect a Data level, then an Example file from the available combinations. Check the provenance and use Download example to inspect the source file.\nClick Load demo data. Compare the preview with the file and download the Import report.\nSave any work in the current project before clicking Start new project with preview. Check sample names and group assignments in Project Dashboard.\n\nUse ProtVisDatabase 0.1.7 or later with the current development build. The earlier 0.1.4 package contains the original protein tables; additional mapped examples were introduced in 0.1.5. If examples are missing, verify ProtVisDatabase installation and restart ProtVis.",
+    "text": "For the manuscript workflow, use New project → Built-in example. The steps below cover the separate Data input examples.\n\nOpen Project init → Data input. Choose a Data source and Built-in examples.\nSelect a Data level, then an Example file from the available combinations. Check the provenance and use Download example to inspect the source file.\nClick Load demo data. Compare the preview with the file and download the Import report.\nSave any work in the current project before clicking Start new project with preview. Check sample names and group assignments in Project Dashboard.\n\nUse ProtVisDatabase 0.1.7 or later with the current development build. The earlier 0.1.4 package contains the original protein tables; additional mapped examples were introduced in 0.1.5. If examples are missing, verify ProtVisDatabase installation and restart ProtVis.",
     "crumbs": [
       "Getting started",
       "Data input"
@@ -370,7 +370,7 @@
     "href": "content/data_import/data_import.html#try",
     "title": "Data input",
     "section": "",
-    "text": "Open Project init → Data input. Choose a Data source and Built-in examples.\nSelect a Data level, then an Example file from the available combinations. Check the provenance and use Download example to inspect the source file.\nClick Load demo data. Compare the preview with the file and download the Import report.\nSave any work in the current project before clicking Start new project with preview. Check sample names and group assignments in Project Dashboard.\n\nUse ProtVisDatabase 0.1.7 or later with the current development build. The earlier 0.1.4 package contains the original protein tables; additional mapped examples were introduced in 0.1.5. If examples are missing, verify ProtVisDatabase installation and restart ProtVis.",
+    "text": "For the manuscript workflow, use New project → Built-in example. The steps below cover the separate Data input examples.\n\nOpen Project init → Data input. Choose a Data source and Built-in examples.\nSelect a Data level, then an Example file from the available combinations. Check the provenance and use Download example to inspect the source file.\nClick Load demo data. Compare the preview with the file and download the Import report.\nSave any work in the current project before clicking Start new project with preview. Check sample names and group assignments in Project Dashboard.\n\nUse ProtVisDatabase 0.1.7 or later with the current development build. The earlier 0.1.4 package contains the original protein tables; additional mapped examples were introduced in 0.1.5. If examples are missing, verify ProtVisDatabase installation and restart ProtVis.",
     "crumbs": [
       "Getting started",
       "Data input"
@@ -403,7 +403,7 @@
     "href": "content/data_import/data_import.html#maxquant",
     "title": "Data input",
     "section": "MaxQuant",
-    "text": "MaxQuant\nSelecting MaxQuant exposes Pre-processing → MaxQuant Output Preparation. MaxQuant-specific unreliable-evidence handling belongs in this step rather than being applied to every source.\nAt import, MaxQuant missing sentinels such as 0 and -8 are converted to missing values so they are not treated as biological abundance.",
+    "text": "MaxQuant\nFor a MaxQuant export with its original flags, open Pre-processing → MaxQuant Output Preparation → Load data. Review Only identified by site, Potential contaminant and Reverse. Choose the flags to remove, click Remove and review Report before Noise correction.\nIf the original flags are unavailable, a numeric matrix alone cannot recover them. Import the original MaxQuant table if you need flag filtering. The bundled Maxquant_Export.xlsx study already applies its filter settings when loaded.\nAt import, MaxQuant missing sentinels such as 0 and -8 are converted to missing values so they are not treated as biological abundance.",
     "crumbs": [
       "Getting started",
       "Data input"
@@ -649,78 +649,89 @@
   {
     "objectID": "content/Pre_processing/correct_noise.html",
     "href": "content/Pre_processing/correct_noise.html",
-    "title": "Within-group Processing",
+    "title": "Noise correction",
     "section": "",
-    "text": "Within-group Processing replaces the former Correct Noise interface name. It processes a protein-by-sample intensity matrix after import, MaxQuant preparation, Sage or FragPipe search. It does not subtract spectral background or estimate instrument noise. Load a completed quantitative matrix; an unfinished search-staging project is insufficient.\nThis chapter describes the ProtVis dev implementation checked on 11 October 2026. Method names in older screenshots may differ.\n\nOpen Within-group Processing and click Load data.\nInspect Sample info and Expression Matrix. Confirm that each column is the intended sample.\nUse Rename Columns to map source names to sample IDs when required.\nSelect Processing method, then click Run Processing.\nInspect the processed matrix and Processing report before proceeding.",
+    "text": "Open Pre-processing → Noise correction after importing a protein matrix or completing a database search. This stage filters missing or insufficiently supported measurements. It does not subtract instrument background.\nFor the bundled B73/Y12 project, click Run Noise correction and open Results · Noise correction to inspect or download the corrected intensities. Continue to Data Transformation. Older notices and the detailed preview may still call this step Within-group Processing.\nFor other datasets, Maximum missing fraction controls the missingness filter when that method is active. At 0.5 a row with exactly half of its values missing passes. The study preset uses replicate correction instead.",
     "crumbs": [
       "Pre-processing",
-      "Within-group Processing"
+      "Noise correction"
     ]
   },
   {
     "objectID": "content/Pre_processing/correct_noise.html#purpose-and-prerequisites",
     "href": "content/Pre_processing/correct_noise.html#purpose-and-prerequisites",
-    "title": "Within-group Processing",
+    "title": "Noise correction",
     "section": "",
-    "text": "Within-group Processing replaces the former Correct Noise interface name. It processes a protein-by-sample intensity matrix after import, MaxQuant preparation, Sage or FragPipe search. It does not subtract spectral background or estimate instrument noise. Load a completed quantitative matrix; an unfinished search-staging project is insufficient.\nThis chapter describes the ProtVis dev implementation checked on 11 October 2026. Method names in older screenshots may differ.\n\nOpen Within-group Processing and click Load data.\nInspect Sample info and Expression Matrix. Confirm that each column is the intended sample.\nUse Rename Columns to map source names to sample IDs when required.\nSelect Processing method, then click Run Processing.\nInspect the processed matrix and Processing report before proceeding.",
+    "text": "Open Pre-processing → Noise correction after importing a protein matrix or completing a database search. This stage filters missing or insufficiently supported measurements. It does not subtract instrument background.\nFor the bundled B73/Y12 project, click Run Noise correction and open Results · Noise correction to inspect or download the corrected intensities. Continue to Data Transformation. Older notices and the detailed preview may still call this step Within-group Processing.\nFor other datasets, Maximum missing fraction controls the missingness filter when that method is active. At 0.5 a row with exactly half of its values missing passes. The study preset uses replicate correction instead.",
     "crumbs": [
       "Pre-processing",
-      "Within-group Processing"
+      "Noise correction"
+    ]
+  },
+  {
+    "objectID": "content/Pre_processing/correct_noise.html#additional-analysis-tools",
+    "href": "content/Pre_processing/correct_noise.html#additional-analysis-tools",
+    "title": "Noise correction",
+    "section": "Additional analysis tools",
+    "text": "Additional analysis tools\n\nEnable Show additional analysis tools and click Load data.\nInspect Sample info and Expression Matrix. Confirm that each column is the intended sample.\nUse Rename Columns to map source names to sample IDs when required.\nSelect Processing method, then click Run Processing.\nInspect the processed matrix and Processing report before proceeding.",
+    "crumbs": [
+      "Pre-processing",
+      "Noise correction"
     ]
   },
   {
     "objectID": "content/Pre_processing/correct_noise.html#existing-method-the-default-compatibility-workflow",
     "href": "content/Pre_processing/correct_noise.html#existing-method-the-default-compatibility-workflow",
-    "title": "Within-group Processing",
+    "title": "Noise correction",
     "section": "Existing method: the default compatibility workflow",
     "text": "Existing method: the default compatibility workflow\nThe default preserves the original analysis behavior. It recognizes the historical replicate naming convention for repeats 1–3, handles duplicate IDs by taking the largest finite intensity per sample, and removes rows with no positive intensity anywhere. If no replicate names are recognized, no replicate-level correction is performed.\nFor each recognized group and protein:\n\nAt least two positive measurements: retain observed positive values; replace zero/missing values with the sum of positive measurements divided by two.\nFewer than two positive measurements: set the whole group to missing, including an isolated positive measurement.\nRemaining zeros become NA.\n\n\n\n\nThree-replicate input\nOutput\nInterpretation\n\n\n\n\n100, 120, 0\n100, 120, 110\nTwo detections; replace the zero\n\n\n100, 0, 0\nNA, NA, NA\nInsufficient replicate support\n\n\n100, 120, 140\n100, 120, 140\nAll observed values retained\n\n\n\nUse this preset when reproducing an analysis that explicitly used the archived rule. The replacement equals an arithmetic mean only when there are exactly two positive measurements. Do not generalize this fixed denominator to arbitrary replicate counts.",
     "crumbs": [
       "Pre-processing",
-      "Within-group Processing"
+      "Noise correction"
     ]
   },
   {
     "objectID": "content/Pre_processing/correct_noise.html#replicate-filtering-optional-without-imputation-by-default",
     "href": "content/Pre_processing/correct_noise.html#replicate-filtering-optional-without-imputation-by-default",
-    "title": "Within-group Processing",
+    "title": "Noise correction",
     "section": "Replicate filtering: optional, without imputation by default",
     "text": "Replicate filtering: optional, without imputation by default\nSelect Replicate filtering (at least two detected). The checkbox Impute missing values using the group mean starts unchecked.\nThe optional method requires unique protein IDs and sample names ending in _1, _2, …; the common prefix defines the group. For example, CK_1, CK_2, CK_3 form one group and Salt_1, Salt_2, Salt_3 another. Every group needs at least two sample columns. Replicate numbers can extend beyond three. Unsupported names and duplicate IDs produce an error instead of silently guessing groups.\nDetection means a finite positive raw intensity. Zero, negative and non-finite values become missing. Groups with fewer than two detections are masked entirely. A protein is removed only when every group has no retained measurement after filtering. This is not a requirement for detection in every experimental group.\n\n\n\nInput\nFiltering only\nFiltering + mean\n\n\n\n\n100, 120, 0\n100, 120, NA\n100, 120, 110\n\n\n100, 0, 0\nNA, NA, NA\nNA, NA, NA\n\n\n100, 120, 0, 140\n100, 120, NA, 140\n100, 120, 120, 140\n\n\n\nWith the checkbox selected, only eligible groups are filled, using the actual number of observed positive repeats. Failed groups stay missing. Use this on raw positive intensities, before logarithmic transformation; negative log values are not evidence of an undetected protein.",
     "crumbs": [
       "Pre-processing",
-      "Within-group Processing"
+      "Noise correction"
     ]
   },
   {
     "objectID": "content/Pre_processing/correct_noise.html#choosing-a-workflow",
     "href": "content/Pre_processing/correct_noise.html#choosing-a-workflow",
-    "title": "Within-group Processing",
+    "title": "Noise correction",
     "section": "Choosing a workflow",
-    "text": "Choosing a workflow\n\n\n\n\n\n\n\n\nGoal\nChoice\nReason\n\n\n\n\nReproduce the archived study\nExisting method\nPreserve its exact rules\n\n\nFilter insufficiently supported groups while preserving missingness\nReplicate filtering, checkbox off\nSeparate filtering from filling\n\n\nExplore a complete group with one sporadic missing repeat\nReplicate filtering, checkbox on\nExplicit local mean replacement\n\n\nInvestigate group-specific presence/absence\nPreserve the original matrix and detection evidence\nMasking and filling change detection patterns\n\n\n\nGroup-mean filling assumes the missing value resembles observed repeats. It can reduce apparent within-group variability and is not a model of low-abundance censoring. Two detections is a configurable workflow choice here, not proof of reliability for every experiment or replicate design. For differential inference, check which saved matrix the DEP module uses; a Step4 matrix may already contain values filled by this earlier step.",
+    "text": "Choosing a workflow\n\n\n\n\n\n\n\n\nGoal\nChoice\nReason\n\n\n\n\nReproduce the bundled study\nMain Run Noise correction button\nKeep the study settings and sample order\n\n\nFilter insufficiently supported groups while preserving missingness\nReplicate filtering, checkbox off\nSeparate filtering from filling\n\n\nExplore a complete group with one sporadic missing repeat\nReplicate filtering, checkbox on\nExplicit local mean replacement\n\n\nInvestigate group-specific presence/absence\nPreserve the original matrix and detection evidence\nMasking and filling change detection patterns\n\n\n\nGroup-mean filling assumes the missing value resembles observed repeats. It can reduce apparent within-group variability and is not a model of low-abundance censoring. Two detections is a configurable workflow choice here, not proof of reliability for every experiment or replicate design. For differential inference, check which saved matrix the DEP module uses; a Step4 matrix may already contain values filled by this earlier step.",
     "crumbs": [
       "Pre-processing",
-      "Within-group Processing"
+      "Noise correction"
     ]
   },
   {
     "objectID": "content/Pre_processing/correct_noise.html#processing-report-and-saved-output",
     "href": "content/Pre_processing/correct_noise.html#processing-report-and-saved-output",
-    "title": "Within-group Processing",
+    "title": "Noise correction",
     "section": "Processing report and saved output",
     "text": "Processing report and saved output\nThe report lists protein rows, unique IDs, samples, positive detected values, missing/non-positive values and their percentage before/after processing. Per-sample counts distinguish Filled, Masked, Changed observed, and values Removed with rows. Cell transitions are calculated for retained unique IDs; duplicate input IDs prevent unambiguous transition counts.\nA lower missing percentage can arise from imputation or removal of incomplete proteins. It alone does not establish improved data quality. The report records the method and appends a report history to the dataset.\nCompatibility filenames remain Step2_remove_unreliable_peptide.rda and Step3_correct_noise.rda; the interface rename does not invalidate older projects. Continue with Data transformation.",
     "crumbs": [
       "Pre-processing",
-      "Within-group Processing"
+      "Noise correction"
     ]
   },
   {
     "objectID": "content/Pre_processing/correct_noise.html#implementation-reference",
     "href": "content/Pre_processing/correct_noise.html#implementation-reference",
-    "title": "Within-group Processing",
+    "title": "Noise correction",
     "section": "Implementation reference",
-    "text": "Implementation reference\nProtVis within-group module.",
+    "text": "Implementation reference\nMain stage and study settings · Detailed replicate rules",
     "crumbs": [
       "Pre-processing",
-      "Within-group Processing"
+      "Noise correction"
     ]
   },
   {
@@ -728,7 +739,7 @@
     "href": "content/Pre_processing/data_transformed.html",
     "title": "Data transformation",
     "section": "",
-    "text": "The current transformation selector is grouped into:\nRecommended\n\nAuto (source recommended)\nMaxQuant: log2(x × 1e7)\nlog2\nNone\nlog10\n\nAdvanced\n\nZ-Score\nScale only\nCenter only\nScale + center\n\nFor MaxQuant, Auto reproduces the archived preprocessing transform log2(intensity × 1e7) and requires positive observed intensities. For other sources, Auto resolves to the source-specific preset.",
+    "text": "For the bundled study choose Run Transformation on the main panel. For detailed settings, enable Show additional analysis tools. The method selector has two groups.\nTransformation\n\nlog2 transformation (source default)\nScaled log2 transformation (×10^7)\nlog2 transformation (direct)\nNo transformation\nlog10 transformation\n\nScaling\n\nZ-score standardization\nScale only\nCenter only\nScale and center",
     "crumbs": [
       "Pre-processing",
       "Data transformation"
@@ -739,7 +750,7 @@
     "href": "content/Pre_processing/data_transformed.html#current-methods",
     "title": "Data transformation",
     "section": "",
-    "text": "The current transformation selector is grouped into:\nRecommended\n\nAuto (source recommended)\nMaxQuant: log2(x × 1e7)\nlog2\nNone\nlog10\n\nAdvanced\n\nZ-Score\nScale only\nCenter only\nScale + center\n\nFor MaxQuant, Auto reproduces the archived preprocessing transform log2(intensity × 1e7) and requires positive observed intensities. For other sources, Auto resolves to the source-specific preset.",
+    "text": "For the bundled study choose Run Transformation on the main panel. For detailed settings, enable Show additional analysis tools. The method selector has two groups.\nTransformation\n\nlog2 transformation (source default)\nScaled log2 transformation (×10^7)\nlog2 transformation (direct)\nNo transformation\nlog10 transformation\n\nScaling\n\nZ-score standardization\nScale only\nCenter only\nScale and center",
     "crumbs": [
       "Pre-processing",
       "Data transformation"
@@ -750,7 +761,7 @@
     "href": "content/Pre_processing/data_transformed.html#gui-workflow",
     "title": "Data transformation",
     "section": "GUI workflow",
-    "text": "GUI workflow\n\n\n\n\n\n\nFigure 1: Data Transformation in ProtVis. The page compares the input matrix/distribution with the transformed matrix/distribution.\n\n\n\n\nClick Load data and verify the protein/sample matrix.\nSelect Auto or an explicit method.\nClick Run transformation.\nCompare original and transformed distributions. The Original Data and Transformed Data tables scroll within their own panels; use horizontal scrolling for additional samples and vertical scrolling to inspect additional rows. The layout does not change the transformation or matrix.\nExport the diagnostic PDFs when they are part of the analysis record.\n\nThe screenshot predates the newer source-aware Auto/MaxQuant choices, so use the current control labels in the running app rather than copying the screenshot’s selected method.",
+    "text": "GUI workflow\n\n\n\n\n\n\nFigure 1: Data Transformation in ProtVis. The page compares the input matrix/distribution with the transformed matrix/distribution.\n\n\n\n\nClick Load data and verify the protein/sample matrix.\nChoose log2 transformation for the source default or select an explicit method.\nClick Run transformation.\nCompare original and transformed distributions. The Original Data and Transformed Data tables scroll within their own panels; use horizontal scrolling for additional samples and vertical scrolling to inspect additional rows. The layout does not change the transformation or matrix.\nExport the diagnostic PDFs when they are part of the analysis record.\n\nThe screenshot shows an earlier interface. Use the labels above for this version.",
     "crumbs": [
       "Pre-processing",
       "Data transformation"
@@ -1338,7 +1349,7 @@
     "href": "content/Toolkits/Protein_Workbench.html#ptm-and-annotation-evidence",
     "title": "Protein Workbench",
     "section": "PTM and annotation evidence",
-    "text": "PTM and annotation evidence\nThe Annotations tab exposes UniProt sequence features such as regions, active/binding sites, variants and processing features. PTM & sites filters PTM-related/site-level annotations, including phospho-, acetyl-, methyl-, ubiquitin-, glyco-, lipid- and related records when those features are present in UniProt.\nAbsence of a PTM annotation in UniProt does not demonstrate absence of the modification experimentally. Use PTM analysis and PSM Explorer when spectrum-level evidence is required.",
+    "text": "PTM and annotation evidence\nThe Annotations tab exposes UniProt sequence features such as regions, active/binding sites, variants and processing features. PTM & sites filters PTM-related/site-level annotations, including phospho-, acetyl-, methyl-, ubiquitin-, glyco-, lipid- and related records when those features are present in UniProt.\nAbsence of a PTM annotation in UniProt does not demonstrate absence of the modification experimentally. Use PTM → Example or PTM → Upload files when spectrum-level evidence is required.",
     "crumbs": [
       "Toolkits",
       "Protein Workbench",
@@ -1476,7 +1487,7 @@
     "href": "content/introduce.html",
     "title": "Overview",
     "section": "",
-    "text": "ProtVis is an interactive R/Shiny platform for proteomics and metaproteomics processing, statistical analysis, biological interpretation and scientific visualization. The current application uses ProtVis_dataset schema v4 as its canonical project state, so quantitative data, sample/protein metadata, annotations, search evidence, analysis runs, artifacts and provenance remain connected.\nProtVis supports both GUI-driven exploration and scripted/headless execution. The Shiny app and CLI share the same import, search, processing, checkpoint, provenance and export backends.",
+    "text": "ProtVis is an R/Shiny app for analyzing and visualizing proteomics data. Its end-to-end workflow helps researchers answer biological questions by linking raw mass spectra to changes in protein abundance and enriched pathways.\nThe same ProtVis_dataset keeps protein assignments, sample metadata, intermediate matrices and processing settings together. Inspect a result, return to a checkpoint or extend an analysis without rebuilding the project.\nProtVis supports both GUI-driven exploration and scripted/headless execution. The Shiny app and CLI share the same import, search, processing, checkpoint, provenance and export backends.",
     "crumbs": [
       "Getting started",
       "Overview"
@@ -1487,7 +1498,7 @@
     "href": "content/introduce.html#what-is-protvis",
     "title": "Overview",
     "section": "",
-    "text": "ProtVis is an interactive R/Shiny platform for proteomics and metaproteomics processing, statistical analysis, biological interpretation and scientific visualization. The current application uses ProtVis_dataset schema v4 as its canonical project state, so quantitative data, sample/protein metadata, annotations, search evidence, analysis runs, artifacts and provenance remain connected.\nProtVis supports both GUI-driven exploration and scripted/headless execution. The Shiny app and CLI share the same import, search, processing, checkpoint, provenance and export backends.",
+    "text": "ProtVis is an R/Shiny app for analyzing and visualizing proteomics data. Its end-to-end workflow helps researchers answer biological questions by linking raw mass spectra to changes in protein abundance and enriched pathways.\nThe same ProtVis_dataset keeps protein assignments, sample metadata, intermediate matrices and processing settings together. Inspect a result, return to a checkpoint or extend an analysis without rebuilding the project.\nProtVis supports both GUI-driven exploration and scripted/headless execution. The Shiny app and CLI share the same import, search, processing, checkpoint, provenance and export backends.",
     "crumbs": [
       "Getting started",
       "Overview"
@@ -1498,7 +1509,7 @@
     "href": "content/introduce.html#current-navigation",
     "title": "Overview",
     "section": "Current navigation",
-    "text": "Current navigation\nThe top-level application now contains:\n\n\n\n\n\n\n\nArea\nPurpose\n\n\n\n\nProject init\nregister working directory, metadata, quantitative input or Raw/LC-MS + FASTA context\n\n\nSearch\nRaw-project database search with Sage or FragPipe\n\n\nProject\nData input, Publication reproduction, Pipeline and export, Dataset explorer, Results & candidates, Project Dashboard\n\n\nData summary\nOverview, Protein counts & cumulative abundance\n\n\nPre-processing\nMaxQuant preparation when applicable, noise correction, transformation, imputation and normalization\n\n\nDownstream analysis\nDEP, enrichment, GSEA and Pathview\n\n\nMulti-omics\nexpression profile, WGCNA, metaproteomics, nine quadrant, co-enrichment and Venn\n\n\nPTM\nmodification-centric analysis\n\n\nPSM Explorer\nProtein → Peptide → PSM → MS/MS evidence inspection\n\n\nToolkits → Release data\nconvert working-stage .rda content to shareable tables\n\n\nToolkits\nprotein extraction, subcellular localization, background construction, structure/network/plot utilities and DEG analysis\n\n\n\nSearch remains source-aware: it is shown for the Raw route. MaxQuant Output Preparation remains MaxQuant-specific.",
+    "text": "Current navigation\nChoose New project, Data input or Resume project on the homepage to open the corresponding tab under Project init.\n\n\n\nArea\nPurpose\n\n\n\n\nProject init\nregister working directory, metadata, quantitative input or Raw/LC-MS + FASTA context\n\n\nSearch\nRaw-project database search with Sage or FragPipe\n\n\nPre-processing\nMaxQuant Output Preparation when applicable, Noise correction, Data Transformation, Data Imputation and Data Normalization\n\n\nData summary\nProject Dashboard, Dataset explorer, Overview and Protein abundance\n\n\nDownstream analysis\nDEP analysis, Enrichment analysis, GSEA analysis, Correlation network and Pathview\n\n\nMulti-omics\nexpression profile, WGCNA, metaproteomics, nine quadrant, co-enrichment and Venn\n\n\nPTM\nInspect peptide–spectrum matches in Example or Upload files\n\n\nToolkits\nResults & candidates, Protein Workbench, protein and transcriptome utilities, and Release data\n\n\nHelp\nWorkflow guidance and troubleshooting\n\n\n\nSearch remains source-aware: it is shown for the Raw route. MaxQuant Output Preparation remains MaxQuant-specific.",
     "crumbs": [
       "Getting started",
       "Overview"
@@ -1538,11 +1549,11 @@
     ]
   },
   {
-    "objectID": "content/introduce.html#recommended-dep-is-now-the-default",
-    "href": "content/introduce.html#recommended-dep-is-now-the-default",
+    "objectID": "content/introduce.html#which-matrix-does-dep-use",
+    "href": "content/introduce.html#which-matrix-does-dep-use",
     "title": "Overview",
-    "section": "Recommended DEP is now the default",
-    "text": "Recommended DEP is now the default\nThe current DEP module no longer treats an imputed normalized matrix as the default inferential input. Recommended DEP uses the observed Step4 log2 matrix, optional sample median centering, a detection filter, robust trend limma statistics and BH FDR control. It also preserves proteins detected only in one group as a separate presence/absence candidate stream.",
+    "section": "Which matrix does DEP use?",
+    "text": "Which matrix does DEP use?\nFor the bundled reporter project, Dataset default runs the five historical limma comparisons. For new experiments, Show additional analysis tools → DEP workflow → Recommended DEP uses transformed Step4 data before the dedicated imputation stage, with optional sample median centering, detection filtering, limma and BH correction. Check for earlier replicate filling when interpreting presence or absence.",
     "crumbs": [
       "Getting started",
       "Overview"
@@ -1949,7 +1960,7 @@
     "href": "content/reproducibility/Project_Dashboard.html#workflow-state",
     "title": "Project Dashboard",
     "section": "Workflow state",
-    "text": "Workflow state\nThe workflow card and tables use the schema-v4 dependency graph. Nodes can be complete, failed or invalidated. When an upstream step is re-run, downstream results that depend on the previous upstream state can be marked invalid instead of being presented as current.\nA result can therefore remain in immutable history while no longer being valid for the currently activated data state.",
+    "text": "Workflow state\nThe workflow list and Missing values by sample plot appear side by side on wide screens and stack on narrow screens. Check the active stage before interpreting the bars. A complete matrix after imputation can hide the original missingness. The workflow label Within-group Processing / QC filter corresponds to Pre-processing → Noise correction.\nThe workflow card and tables use the schema-v4 dependency graph. Nodes can be complete, failed or invalidated. When an upstream step is re-run, downstream results that depend on the previous upstream state can be marked invalid instead of being presented as current.\nA result can therefore remain in immutable history while no longer being valid for the currently activated data state.",
     "crumbs": [
       "Getting started",
       "Project Dashboard"
@@ -2026,7 +2037,7 @@
     "href": "content/reproducibility/publication.html#run-the-study-from-the-gui",
     "title": "Publication reproduction",
     "section": "Run the study from the GUI",
-    "text": "Run the study from the GUI\n\nIn Project init → New project, load Maxquant_Export.xlsx, review the 30-sample preview, then initialize the project.\nRun the ordinary preprocessing stages in order, keeping the bundled study defaults.\nSee Overview & QC for Figure 4C, the separate six-channel MS1 source for 4D, and direct UMAP/correlation plots.\nUse Downstream analysis → DEP analysis, with Dataset default for the integrated archived limma comparisons. Check five matched stages.\nUse GSEA analysis and the six study combinations after the appropriate DEP fits. Export individual tables and plots, preserving the run settings.",
+    "text": "Run the study from the GUI\n\nIn Project init → New project, choose MaxQuant — Maxquant_Export.xlsx and click Load selected built-in example. Confirm 30 samples and 12,300 input rows. The loader activates the study.\nIn Pre-processing, use the main Run button on each page in order. Noise correction → Data Transformation → Data Imputation → Data Normalization. Inspect Results after each run. Keep the study defaults and run each stage once.\nOpen Data summary → Overview. Run PCA, UMAP and correlation for the tissue subsets and sample plots. For Figure 4C open Protein abundance. For Figure 4D, return to Overview → Cumulative protein abundance, leave Automatic selected and click Run Cumulative Abundance.\nIn DEP analysis, keep Dataset default and click Run Differential analysis. Check the five B73 minus Y12 comparisons before continuing. The separate Recommended DEP mode uses a different matrix.\nIn Enrichment analysis, click Run KEGG enrichment for the study background. In GSEA analysis, keep the bundled sets and 50,000 permutations, then click Run GSEA. Inspect the two shoot stages and three gene sets. See six combinations and custom pathways for the additional plotting controls.\nDownload tables and figures from each result panel or use Toolkits → Release data for a combined export. Record the package commits and parameters with the outputs.",
     "crumbs": [
       "Reproducible workflow",
       "Publication reproduction"
@@ -2103,18 +2114,18 @@
     "href": "content/Downstream_analysis/DEP_analysis.html",
     "title": "DEP analysis",
     "section": "",
-    "text": "ProtVis 0.9.16 changed the default differential-protein workflow to reduce dependence on imputed values and historical matrix shifts.\nCurrent Recommended DEP defaults are:\n\n\n\n\n\n\n\nSetting\nDefault\n\n\n\n\nInput matrix\nobserved Step4_data_transformed\n\n\nSample adjustment\nmedian-center samples\n\n\nMissing-value treatment\nno KNN imputation in the inferential matrix\n\n\nDetection filter\ndetected in ≥2 replicates in both groups\n\n\nStatistical test\nlimma robust eBayes, trend=TRUE, robust=TRUE\n\n\nEffect-size label threshold\n|log2FC| ≥ 1\n\n\nSignificance criterion\nadj.P.Val\n\n\nFDR cutoff\n0.05\n\n\nMultiple testing\nBH\n\n\nVolcano y axis\nraw P.Value by default for display\n\n\n\nlimma::treat() is also available when the minimum effect size should be incorporated into the hypothesis test rather than applied only after testing.",
+    "text": "The main Dataset default control runs the archived five limma contrasts for the bundled study. For other datasets it defaults to Welch unless a contrast table selects limma. To follow the observed-data analysis below, open Show additional analysis tools → DEP workflow and select Recommended DEP.\nCurrent Recommended DEP defaults are:\n\n\n\n\n\n\n\nSetting\nDefault\n\n\n\n\nInput matrix\nobserved Step4_data_transformed\n\n\nSample adjustment\nmedian-center samples\n\n\nMissing-value treatment\nno KNN imputation in the inferential matrix\n\n\nDetection filter\ndetected in ≥2 replicates in both groups\n\n\nStatistical test\nlimma robust eBayes, trend=TRUE, robust=TRUE\n\n\nEffect-size label threshold\n|log2FC| ≥ 1\n\n\nSignificance criterion\nadj.P.Val\n\n\nFDR cutoff\n0.05\n\n\nMultiple testing\nBH\n\n\nVolcano y axis\nraw P.Value by default for display\n\n\n\nlimma::treat() is also available when the minimum effect size should be incorporated into the hypothesis test rather than applied only after testing.",
     "crumbs": [
       "Downstream analysis",
       "DEP analysis"
     ]
   },
   {
-    "objectID": "content/Downstream_analysis/DEP_analysis.html#recommended-dep-is-the-default",
-    "href": "content/Downstream_analysis/DEP_analysis.html#recommended-dep-is-the-default",
+    "objectID": "content/Downstream_analysis/DEP_analysis.html#choose-the-dep-workflow",
+    "href": "content/Downstream_analysis/DEP_analysis.html#choose-the-dep-workflow",
     "title": "DEP analysis",
     "section": "",
-    "text": "ProtVis 0.9.16 changed the default differential-protein workflow to reduce dependence on imputed values and historical matrix shifts.\nCurrent Recommended DEP defaults are:\n\n\n\n\n\n\n\nSetting\nDefault\n\n\n\n\nInput matrix\nobserved Step4_data_transformed\n\n\nSample adjustment\nmedian-center samples\n\n\nMissing-value treatment\nno KNN imputation in the inferential matrix\n\n\nDetection filter\ndetected in ≥2 replicates in both groups\n\n\nStatistical test\nlimma robust eBayes, trend=TRUE, robust=TRUE\n\n\nEffect-size label threshold\n|log2FC| ≥ 1\n\n\nSignificance criterion\nadj.P.Val\n\n\nFDR cutoff\n0.05\n\n\nMultiple testing\nBH\n\n\nVolcano y axis\nraw P.Value by default for display\n\n\n\nlimma::treat() is also available when the minimum effect size should be incorporated into the hypothesis test rather than applied only after testing.",
+    "text": "The main Dataset default control runs the archived five limma contrasts for the bundled study. For other datasets it defaults to Welch unless a contrast table selects limma. To follow the observed-data analysis below, open Show additional analysis tools → DEP workflow and select Recommended DEP.\nCurrent Recommended DEP defaults are:\n\n\n\n\n\n\n\nSetting\nDefault\n\n\n\n\nInput matrix\nobserved Step4_data_transformed\n\n\nSample adjustment\nmedian-center samples\n\n\nMissing-value treatment\nno KNN imputation in the inferential matrix\n\n\nDetection filter\ndetected in ≥2 replicates in both groups\n\n\nStatistical test\nlimma robust eBayes, trend=TRUE, robust=TRUE\n\n\nEffect-size label threshold\n|log2FC| ≥ 1\n\n\nSignificance criterion\nadj.P.Val\n\n\nFDR cutoff\n0.05\n\n\nMultiple testing\nBH\n\n\nVolcano y axis\nraw P.Value by default for display\n\n\n\nlimma::treat() is also available when the minimum effect size should be incorporated into the hypothesis test rather than applied only after testing.",
     "crumbs": [
       "Downstream analysis",
       "DEP analysis"
@@ -2136,7 +2147,7 @@
     "href": "content/Downstream_analysis/DEP_analysis.html#comparison-table",
     "title": "DEP analysis",
     "section": "Comparison table",
-    "text": "Comparison table\nComparisons are still defined by two columns:\nGroup1,Group2\nControl,Treatment\nRoot,Shoot\nMultiple rows are allowed. Group labels must match sample_info values exactly.\nIn Downstream analysis → DEP analysis, enable Show additional analysis tools for the detailed DEP workflow. Click LOAD DATA, then USE DEMO DATA under Demo CompareGroup. The study preset fills Data Preview → Group Comparison with the five ordered pairs below. Check that five rows are present before running DEP.\n\n\n\nGroup1 (numerator)\nGroup2 (reference)\n\n\n\n\nB73_Root_VE\nY12_Root_VE\n\n\nB73_Root_V1-V2\nY12_Root_V1-V2\n\n\nB73_Root_V4\nY12_Root_V4\n\n\nB73_Shoot_VE-V2\nY12_Shoot_VE-V2\n\n\nB73_Shoot_V4-V8\nY12_Shoot_V4-V8\n\n\n\nOlder group names containing dots/underscores or Leaf are matched without renaming the loaded metadata. Legacy short labels (Root_V2, Leaf_VE, Leaf_V4) are only treated as the pooled study stages when all 30 original reporter identifiers and group assignments agree with the manuscript design. If the five pairs cannot be matched, inspect Sample Info rather than inventing group assignments. For a different experiment, upload or paste your own comparison table and use APPLY PASTE for pasted values.\n\nIntegrated differential analysis\nThe top-level integrated controls offer Dataset default, limma, and Welch. Select Dataset default for the bundled study’s five archived limma comparisons, or explicitly select limma for your own queued or CSV-defined comparisons. Welch uses one numerator/reference pair; clear the queue and remove any contrasts CSV before running it. An explicit Welch selection is no longer silently replaced by limma.",
+    "text": "Comparison table\nComparisons are still defined by two columns:\nGroup1,Group2\nControl,Treatment\nRoot,Shoot\nMultiple rows are allowed. Group labels must match sample_info values exactly.\nIn Downstream analysis → DEP analysis, enable Show additional analysis tools for the detailed DEP workflow. Click LOAD DATA, then USE DEMO DATA under Demo CompareGroup. The study preset fills Data Preview → Group Comparison with the five ordered pairs below. Check that five rows are present before running DEP.\n\n\n\nGroup1 (numerator)\nGroup2 (reference)\n\n\n\n\nB73_Root_VE\nY12_Root_VE\n\n\nB73_Root_V1-V2\nY12_Root_V1-V2\n\n\nB73_Root_V4\nY12_Root_V4\n\n\nB73_Shoot_VE-V2\nY12_Shoot_VE-V2\n\n\nB73_Shoot_V4-V8\nY12_Shoot_V4-V8\n\n\n\nIf an older project has lost its group labels, ProtVis checks the 30 sample IDs, MaxQuant identifiers and reporter channels against the study design. A complete, unambiguous mapping can restore the study groups for DEP. Look for Five B73 vs Y12 comparisons loaded and verify the five rows in Group Comparison. If verification fails, ProtVis keeps the existing comparisons. Check Sample Info before continuing. For a different experiment, upload or paste your own comparison table and use APPLY PASTE for pasted values.\n\nIntegrated differential analysis\nThe top-level integrated controls offer Dataset default, limma, and Welch. Select Dataset default for the bundled study’s five archived limma comparisons, or explicitly select limma for your own queued or CSV-defined comparisons. Welch uses one numerator/reference pair; clear the queue and remove any contrasts CSV before running it. An explicit Welch selection is no longer silently replaced by limma.",
     "crumbs": [
       "Downstream analysis",
       "DEP analysis"
@@ -2244,56 +2255,56 @@
   {
     "objectID": "content/PTM/PTM.html",
     "href": "content/PTM/PTM.html",
-    "title": "PTM analysis",
+    "title": "PTM examples",
     "section": "",
-    "text": "The PTM page now contains two tabs:\n\nPTM data overview — upload a CSV/XLSX PTM table, choose peptide/modification settings and generate a summary plot;\nPTM spectrum — use the validated Vac14/PXD001057 phosphopeptide spectrum workflow.",
+    "text": "Open PTM in the top navigation. Example opens the built-in spectra. Upload files accepts your own identifications and spectra. Each tab keeps its own selection, results and display settings while you switch between them.",
     "crumbs": [
       "PTM",
-      "PTM analysis"
+      "Example"
     ]
   },
   {
-    "objectID": "content/PTM/PTM.html#current-ptm-workspace",
-    "href": "content/PTM/PTM.html#current-ptm-workspace",
-    "title": "PTM analysis",
+    "objectID": "content/PTM/PTM.html#choose-the-source",
+    "href": "content/PTM/PTM.html#choose-the-source",
+    "title": "PTM examples",
     "section": "",
-    "text": "The PTM page now contains two tabs:\n\nPTM data overview — upload a CSV/XLSX PTM table, choose peptide/modification settings and generate a summary plot;\nPTM spectrum — use the validated Vac14/PXD001057 phosphopeptide spectrum workflow.",
+    "text": "Open PTM in the top navigation. Example opens the built-in spectra. Upload files accepts your own identifications and spectra. Each tab keeps its own selection, results and display settings while you switch between them.",
     "crumbs": [
       "PTM",
-      "PTM analysis"
+      "Example"
     ]
   },
   {
-    "objectID": "content/PTM/PTM.html#ptm-data-overview",
-    "href": "content/PTM/PTM.html#ptm-data-overview",
-    "title": "PTM analysis",
-    "section": "PTM data overview",
-    "text": "PTM data overview\nUpload a PTM table (.csv or .xlsx), then configure:\n\noptional ion additions/removals;\npeptide selection;\nmodification type: Phosphorylation, Ubiquitination, Acetylation, Methylation, Glycosylation;\nb/y ion presentation colors.\n\nClick VISUALIZE PTM. The current overview plot summarizes observed numeric/non-empty values by uploaded column and records the uploaded table plus plot configuration as a project run when an active ProtVis_dataset exists.\nTreat this view as a data overview rather than a site-localization statistical model.",
+    "objectID": "content/PTM/PTM.html#run-an-example",
+    "href": "content/PTM/PTM.html#run-an-example",
+    "title": "PTM examples",
+    "section": "Run an example",
+    "text": "Run an example\n\nUnder Example → PTM type, choose a row from the table below. Read the source note before loading the data.\nClick LOAD PSMs. For the first phosphorylation run, allow time for the public PRIDE files to download. A PSM is a peptide–spectrum match.\nCheck the selected Peptide / PSM. You can search by peptide or spectrum identifier. Selecting a new match updates the plot.\nReview Fragment tolerance (Da). To change the tolerance, enter a value and click VISUALIZE. The defaults below apply to these examples.\nInspect the fragment assignments and export the evidence.\n\n\n\n\n\n\n\n\n\nPTM type\nExample\nDefault tolerance (Da)\n\n\n\n\nPhosphorylation\nArabidopsis Vac14, Ser3, PXD001057\n0.5\n\n\nLysine acetylation (Kac)\nMaize PeptideAtlas consensus spectrum\n0.05\n\n\nPlant N-glycosylation (HexNAc / ETD)\nArabidopsis Asn117, ETD spectrum\n0.6\n\n\nPlant arginine dimethylation\nArabidopsis AGO1, Arg62\n0.02",
     "crumbs": [
       "PTM",
-      "PTM analysis"
+      "Example"
     ]
   },
   {
     "objectID": "content/PTM/PTM.html#ptm-spectrum-vac14-benchmark",
     "href": "content/PTM/PTM.html#ptm-spectrum-vac14-benchmark",
-    "title": "PTM analysis",
-    "section": "PTM spectrum: Vac14 benchmark",
-    "text": "PTM spectrum: Vac14 benchmark\nThe built-in spectrum workflow validates a published Arabidopsis phosphopeptide from PXD001057:\n\nprotein AT2G01690.1 (Vac14);\nmodified peptide AT[pS]GVPFSQYK;\nphosphosite Ser3;\nprecursor charge 2+;\nrun E1R2_SCX5_soluble.\n\nProtVis can obtain/cache the matching public mzIdentML + MGF evidence, calculate PTM-aware theoretical b/y fragments including relevant neutral losses, match observed peaks and render the evidence table/spectrum.\nFor general uploaded PSM inspection, use the dedicated PSM Explorer.",
+    "title": "PTM examples",
+    "section": "Check the Vac14 match",
+    "text": "Check the Vac14 match\nFor Phosphorylation, look for AT[pS]GVPFSQYK from Vac14 (AT2G01690.1), charge 2+, in run E1R2_SCX5_soluble from PXD001057. Confirm the modified residue and inspect the observed fragments flanking Ser3. The theoretical spectrum includes neutral-loss candidates.",
     "crumbs": [
       "PTM",
-      "PTM analysis"
+      "Example"
     ]
   },
   {
-    "objectID": "content/PTM/PTM.html#biological-interpretation",
-    "href": "content/PTM/PTM.html#biological-interpretation",
-    "title": "PTM analysis",
-    "section": "Biological interpretation",
-    "text": "Biological interpretation\nA PTM abundance change can reflect modification occupancy, total-protein abundance, or both. Compare site/peptide evidence with protein-level abundance when possible.\n\n\n\n\n\n\nWarning\n\n\n\nDo not claim a unique modification site when the underlying search result does not localize the site confidently. Preserve the modified sequence, spectrum ID, precursor information and fragment evidence with the figure.",
+    "objectID": "content/PTM/PTM.html#results",
+    "href": "content/PTM/PTM.html#results",
+    "title": "PTM examples",
+    "section": "Read and export the evidence",
+    "text": "Read and export the evidence\nBoth tabs display the same six views.\n\n\n\n\n\n\n\nView\nWhat to check\n\n\n\n\nAnnotated spectrum\nObserved peaks, fragment labels and ion colors\n\n\nValidation summary\nProtein and peptide, spectrum mapping, precursor mass, charge and tolerance\n\n\nMatched ions\nWhich theoretical fragments match observed peaks\n\n\nIon coverage\nWhich backbone cleavages have supporting evidence\n\n\nTheoretical table\nPredicted fragments for the modified sequence\n\n\nSelected PSM\nOriginal identification fields available for this match\n\n\n\nSave PDF or PNG for the figure. Use MATCHED IONS CSV and THEORETICAL TABLE CSV for the numerical evidence. Record the run, spectrum identifier, fragmentation mode and mass tolerance with the files.\n\n\n\n\n\n\nNoteWhat the spectrum supports\n\n\n\nA peptide match alone does not establish a unique modification site or a change across biological replicates. The HexNAc example shows a remnant, which cannot identify the intact glycan. A dimethyl mass shift alone cannot distinguish symmetric from asymmetric dimethylation.\n\n\nInspect your own files",
     "crumbs": [
       "PTM",
-      "PTM analysis"
+      "Example"
     ]
   },
   {
@@ -2301,7 +2312,7 @@
     "href": "content/installation.html",
     "title": "Installation",
     "section": "",
-    "text": "ProtVis is an R package with a Shiny interface and headless backend. Use a recent R installation and a writable package library. On Windows, Rtools may be required when a dependency must be compiled from source.\n\n\n\n\n\n\nNote\n\n\n\nThis cookbook follows ProtVis 0.9.16 from anhuikylin/ProtVis@dev. The dev branch changes continuously, so record the installed package version and preferably the commit used for a final analysis.",
+    "text": "ProtVis requires R 4.1.0 or later. Use a recent R release and a writable package library. On Windows, install the matching Rtools if a dependency must be compiled from source.\n\n\n\n\n\n\nNote\n\n\n\nThis cookbook follows ProtVis 0.9.16 from anhuikylin/ProtVis@dev. The dev branch changes continuously, so record the installed package version and preferably the commit used for a final analysis.",
     "crumbs": [
       "Getting started",
       "Installation"
@@ -2312,7 +2323,7 @@
     "href": "content/installation.html#recommended-environment",
     "title": "Installation",
     "section": "",
-    "text": "ProtVis is an R package with a Shiny interface and headless backend. Use a recent R installation and a writable package library. On Windows, Rtools may be required when a dependency must be compiled from source.\n\n\n\n\n\n\nNote\n\n\n\nThis cookbook follows ProtVis 0.9.16 from anhuikylin/ProtVis@dev. The dev branch changes continuously, so record the installed package version and preferably the commit used for a final analysis.",
+    "text": "ProtVis requires R 4.1.0 or later. Use a recent R release and a writable package library. On Windows, install the matching Rtools if a dependency must be compiled from source.\n\n\n\n\n\n\nNote\n\n\n\nThis cookbook follows ProtVis 0.9.16 from anhuikylin/ProtVis@dev. The dev branch changes continuously, so record the installed package version and preferably the commit used for a final analysis.",
     "crumbs": [
       "Getting started",
       "Installation"
@@ -2334,7 +2345,7 @@
     "href": "content/installation.html#clean-installation-of-the-development-versions",
     "title": "Installation",
     "section": "Clean installation of the development versions",
-    "text": "Clean installation of the development versions\noptions(repos = c(CRAN = \"https://mirrors.tuna.tsinghua.edu.cn/CRAN/\"))\ninstall.packages(\"pak\")\n\npak::pak(c(\"anhuikylin/ProtVisDatabase@main\", \"anhuikylin/ProtVis@dev\"))\nProtVisDatabase provides examples, backgrounds, templates and Sage executables. Install it alongside ProtVis before opening the app. Record both package versions and Git revisions for a reproducible run.\nfor (pkg in c(\"ProtVis\", \"ProtVisDatabase\")) {\n  print(packageDescription(pkg, fields = c(\"Version\", \"RemoteSha\")))\n}\nFor an alternative installation method, use devtools after installing/updating the companion package:\ninstall.packages(\"devtools\")\ndevtools::install_github(\"anhuikylin/ProtVisDatabase@main\")\ndevtools::install_github(\"anhuikylin/ProtVis@dev\")\nFor the exact current Cookbook baseline, pin both packages instead of mixing historical and development revisions:\nremotes::install_github(\"anhuikylin/ProtVisDatabase@ca09403a738afe7915cb4553d4f16cdc8fb96c8a\", upgrade = \"never\")\nremotes::install_github(\"anhuikylin/ProtVis@ea1a0054b5279f715bb3943d71aefbb3493d0ece\", upgrade = \"never\")\nstopifnot(\n  as.character(packageVersion(\"ProtVis\")) == \"0.9.16\",\n  packageVersion(\"ProtVisDatabase\") &gt;= \"0.1.7\"\n)\nRestart R after updating both packages. The app’s package version remains 0.9.16 across these development commits; record the RemoteSha to distinguish revisions.",
+    "text": "Clean installation of the development versions\noptions(repos = c(CRAN = \"https://mirrors.tuna.tsinghua.edu.cn/CRAN/\"))\ninstall.packages(\"pak\")\n\npak::pak(c(\"anhuikylin/ProtVisDatabase@main\", \"anhuikylin/ProtVis@dev\"))\nProtVisDatabase provides examples, backgrounds, templates and Sage executables. Install it alongside ProtVis before opening the app. Record both package versions and Git revisions for a reproducible run.\nfor (pkg in c(\"ProtVis\", \"ProtVisDatabase\")) {\n  print(packageDescription(pkg, fields = c(\"Version\", \"RemoteSha\")))\n}\nFor an alternative installation method, use devtools after installing/updating the companion package:\ninstall.packages(\"devtools\")\ndevtools::install_github(\"anhuikylin/ProtVisDatabase@main\")\ndevtools::install_github(\"anhuikylin/ProtVis@dev\")\nFor the exact current Cookbook baseline, pin both packages instead of mixing historical and development revisions:\nremotes::install_github(\"anhuikylin/ProtVisDatabase@ca09403a738afe7915cb4553d4f16cdc8fb96c8a\", upgrade = \"never\")\nremotes::install_github(\"anhuikylin/ProtVis@f8c815550e371d20d8208f46daf7b15b9955b7d1\", upgrade = \"never\")\nstopifnot(\n  as.character(packageVersion(\"ProtVis\")) == \"0.9.16\",\n  packageVersion(\"ProtVisDatabase\") &gt;= \"0.1.7\"\n)\nRestart R after updating. The label beside ProtVis shows the installed package version. Different development commits can share v0.9.16, so use RemoteSha above to identify the revision.",
     "crumbs": [
       "Getting started",
       "Installation"
@@ -2389,7 +2400,7 @@
     "href": "content/installation.html#launch-the-gui",
     "title": "Installation",
     "section": "Launch the GUI",
-    "text": "Launch the GUI\nlibrary(ProtVis)\nrun_ProtVis()\nor:\nProtVis::run_ProtVis()\nAfter launch, open Project init → Data input to test a built-in example. Project Dashboard is in Data summary. Selecting Raw in Project init reveals Search.",
+    "text": "Launch the GUI\nlibrary(ProtVis)\nrun_ProtVis()\nor:\nProtVis::run_ProtVis()\nOn the homepage, choose New project for the B73/Y12 example, Data input for mapped examples, or Resume project to reopen a checkpoint. Selecting Raw in Project init reveals Search. Find Project Dashboard under Data summary.",
     "crumbs": [
       "Getting started",
       "Installation"
@@ -2455,7 +2466,7 @@
     "href": "content/Project_init/Project_init.html",
     "title": "Project init",
     "section": "",
-    "text": "Project init defines the working directory, sample metadata, data source and input files that every later module uses. It creates the first validated ProtVis_dataset, writes the initial checkpoint and records the input/provenance context.\nThe current application supports two starting patterns:\n\nQuantitative table route: sample metadata plus a protein-by-sample matrix or a built-in parser example.\nRaw / LC-MS route: sample metadata plus LC-MS files and protein FASTA. The project can enter a staging state before a quantitative protein matrix exists.",
+    "text": "Project init defines the working directory, sample metadata, data source and input files that every later module uses. It creates the first validated ProtVis_dataset, writes the initial checkpoint and records the input/provenance context.\nThe homepage shortcuts open Project init → New project, Data input or Save and restore. Choose Resume project for the last of these. For a new analysis, choose one of two routes.\n\nQuantitative table route: sample metadata plus a protein-by-sample matrix or a built-in parser example.\nRaw / LC-MS route: sample metadata plus LC-MS files and protein FASTA. The project can enter a staging state before a quantitative protein matrix exists.",
     "crumbs": [
       "Getting started",
       "Project init"
@@ -2466,7 +2477,7 @@
     "href": "content/Project_init/Project_init.html#purpose",
     "title": "Project init",
     "section": "",
-    "text": "Project init defines the working directory, sample metadata, data source and input files that every later module uses. It creates the first validated ProtVis_dataset, writes the initial checkpoint and records the input/provenance context.\nThe current application supports two starting patterns:\n\nQuantitative table route: sample metadata plus a protein-by-sample matrix or a built-in parser example.\nRaw / LC-MS route: sample metadata plus LC-MS files and protein FASTA. The project can enter a staging state before a quantitative protein matrix exists.",
+    "text": "Project init defines the working directory, sample metadata, data source and input files that every later module uses. It creates the first validated ProtVis_dataset, writes the initial checkpoint and records the input/provenance context.\nThe homepage shortcuts open Project init → New project, Data input or Save and restore. Choose Resume project for the last of these. For a new analysis, choose one of two routes.\n\nQuantitative table route: sample metadata plus a protein-by-sample matrix or a built-in parser example.\nRaw / LC-MS route: sample metadata plus LC-MS files and protein FASTA. The project can enter a staging state before a quantitative protein matrix exists.",
     "crumbs": [
       "Getting started",
       "Project init"
@@ -2499,7 +2510,7 @@
     "href": "content/Project_init/Project_init.html#standard-quantitative-route",
     "title": "Project init",
     "section": "Standard quantitative route",
-    "text": "Standard quantitative route\n\nClick Set working directory. If the folder chooser is unavailable, enter a writable folder in Working directory path (optional) and click Set path.\nUpload sample information.\nUpload an expression matrix, or load a bundled source example.\nSelect the matching data source.\nCheck the Sample Info and Expression Matrix previews.\nClick Project init.\n\nParser-backed imports are standardized into the common ProtVis matrix/sample schema and can continue into the shared workflow.",
+    "text": "Standard quantitative route\n\nClick Set working directory, choose a writable folder and confirm once. Check Working directory. If browsing is unavailable, enter the path under Working directory path (optional) and click Set path.\nUpload sample information.\nUpload an expression matrix, or load a bundled source example.\nSelect the matching data source.\nCheck the Sample Info and Expression Matrix previews.\nClick Project init.\n\nParser-backed imports are standardized into the common ProtVis matrix/sample schema and can continue into the shared workflow.",
     "crumbs": [
       "Getting started",
       "Project init"
@@ -2510,7 +2521,7 @@
     "href": "content/Project_init/Project_init.html#load-the-manuscript-example",
     "title": "Project init",
     "section": "Load the manuscript example",
-    "text": "Load the manuscript example\n\nIn Project init → New project, select a working directory.\nChoose MaxQuant — Maxquant_Export.xlsx under Built-in example and click Load selected built-in example.\nInspect the Sample Info and Expression Matrix tabs immediately. The previews remain at the top of their panel and support horizontally scrolling wide tables.\nClick Project init to initialize the study. For general mapped exports and feature-level examples, use the separate Data input tab.\n\nThe study contains five matched developmental groups in each accession, with three replicates per group (30 samples in total). Preserve the original group labels and reporter-channel mapping when reopening an older checkpoint.",
+    "text": "Load the manuscript example\n\nIn Project init → New project, select a working directory.\nChoose MaxQuant — Maxquant_Export.xlsx under Built-in example. View data source opens the study directory in a separate browser tab. Click Load selected built-in example.\nConfirm the success message and inspect Sample Info and Expression Matrix. Expect 30 samples and 12,300 input rows. Scroll within the matrix to see all samples.\nThe study loader creates the active project and its own working subdirectory. Go directly to Pre-processing → Noise correction. Skip the separate Project init button and MaxQuant Output Preparation for this example. Other examples may prompt you to click Project init.\n\nThe study contains five matched developmental groups in each accession, with three replicates per group (30 samples in total). Preserve the original group labels and reporter-channel mapping when reopening an older checkpoint.",
     "crumbs": [
       "Getting started",
       "Project init"
@@ -2521,7 +2532,7 @@
     "href": "content/Project_init/Project_init.html#raw-lc-ms-route",
     "title": "Project init",
     "section": "Raw / LC-MS route",
-    "text": "Raw / LC-MS route\nThe Raw panel is now labeled Raw / LC-MS input because the two Search engines have different input capabilities. Sage uses mzML, while FragPipe can use compatible mzML/mzXML, vendor RAW, MGF or .d inputs when supported by the official runtime.\n\n\n\n\n\n\nFigure 1: Raw/mzML Project init example in ProtVis. The numbered workflow registers a project directory, sample information, FASTA, LC-MS directory, validates files, selects Raw and initializes the project.\n\n\n\n\nRecommended order\n1. Set working directory. Use a stable, writable project folder. Search outputs, checkpoints and portable exports will be written relative to this project.\n2. Load sample information. Upload a table or use the built-in PXD065315 sample template. For Raw/Search projects, include sample_id and the LC-MS filename field.\n3. Upload protein FASTA. Accepted FASTA extensions include .fa, .fasta, .faa and supported compressed forms.\n4. Select the LC-MS directory. The files listed in the sample table must exist in this directory.\n5. Click Check LC-MS files. ProtVis accepts file extensions needed by the Search backends: .mzML, .mzXML, vendor .raw, .mgf, and .d directories/files where applicable. The built-in PXD065315 Sage example uses .mzML.\n6. Select Raw. This enables the top-level Search page.\n7. Click Project init. A Raw project can be initialized without fabricating protein abundances. The next step is Search.\n\n\n\n\n\n\nImportantDo not fabricate an expression matrix for a Raw project\n\n\n\nA Raw project is allowed to exist before the protein matrix is created. For the Sage route, this is the Sage_staging state. Database search must succeed before quantitative preprocessing begins.",
+    "text": "Raw / LC-MS route\nThe Raw panel is now labeled Raw / LC-MS input because the two Search engines have different input capabilities. Sage uses mzML, while FragPipe can use compatible mzML/mzXML, vendor RAW, MGF or .d inputs when supported by the official runtime.\n\n\n\n\n\n\nFigure 1: Earlier Raw/mzML Project init layout. Use the current button names below. The numbered workflow registers a project directory, sample information, FASTA, LC-MS directory, validates files, selects Raw and initializes the project.\n\n\n\n\nRecommended order\n1. Set working directory. Use a stable, writable project folder. Search outputs, checkpoints and portable exports will be written relative to this project.\n2. Load sample information. Upload a table or use the built-in PXD065315 sample template. For Raw/Search projects, include sample_id and the LC-MS filename field.\n3. Upload protein FASTA. Accepted FASTA extensions include .fa, .fasta, .faa and supported compressed forms.\n4. Select the LC-MS directory. The files listed in the sample table must exist in this directory.\n5. Click Check LC-MS files. ProtVis accepts file extensions needed by the Search backends: .mzML, .mzXML, vendor .raw, .mgf, and .d directories/files where applicable. The built-in PXD065315 Sage example uses .mzML.\n6. Select Raw. This enables the top-level Search page.\n7. Click Project init. A Raw project can be initialized without fabricating protein abundances. The next step is Search.\n\n\n\n\n\n\nImportantDo not fabricate an expression matrix for a Raw project\n\n\n\nA Raw project is allowed to exist before the protein matrix is created. For the Sage route, this is the Sage_staging state. Database search must succeed before quantitative preprocessing begins.",
     "crumbs": [
       "Getting started",
       "Project init"
@@ -2584,89 +2595,56 @@
   {
     "objectID": "content/PTM/PSM_Explorer.html",
     "href": "content/PTM/PSM_Explorer.html",
-    "title": "PSM Explorer",
+    "title": "PTM uploads",
     "section": "",
-    "text": "PSM Explorer is the current spectrum-level evidence browser in ProtVis. It follows the chain:\nProtein → Peptide → PSM → MS/MS spectrum\nUse it when a protein-level abundance result is not enough and you need to inspect the spectrum evidence supporting a peptide or post-translational modification.",
+    "text": "Open PTM → Upload files. This tab provides the spectrum browser previously labeled PSM Explorer. Use a matching pair from the same run.\n\n\n\n\n\n\n\n\nInput\nFile\nPurpose\n\n\n\n\nmzIdentML\n.mzid or .mzid.gz\nPeptide identifications, protein assignments, modification positions and masses\n\n\nMGF\n.mgf\nExperimental MS/MS peaks and spectrum identifiers\n\n\n\nA protein abundance matrix alone cannot provide fragment peaks. For a table summary, use PTM data overview.",
     "crumbs": [
       "PTM",
-      "PSM Explorer"
-    ]
-  },
-  {
-    "objectID": "content/PTM/PSM_Explorer.html#purpose",
-    "href": "content/PTM/PSM_Explorer.html#purpose",
-    "title": "PSM Explorer",
-    "section": "",
-    "text": "PSM Explorer is the current spectrum-level evidence browser in ProtVis. It follows the chain:\nProtein → Peptide → PSM → MS/MS spectrum\nUse it when a protein-level abundance result is not enough and you need to inspect the spectrum evidence supporting a peptide or post-translational modification.",
-    "crumbs": [
-      "PTM",
-      "PSM Explorer"
+      "Upload files"
     ]
   },
   {
     "objectID": "content/PTM/PSM_Explorer.html#required-files",
     "href": "content/PTM/PSM_Explorer.html#required-files",
-    "title": "PSM Explorer",
-    "section": "Required files",
-    "text": "Required files\nThe standalone explorer accepts a matching pair of:\n\nmzIdentML (.mzid or .mzid.gz);\nMGF containing the corresponding spectra.\n\nThe spectrum identifiers between the two files must be compatible. Files from different runs or exports will not map correctly even when both are individually valid.",
+    "title": "PTM uploads",
+    "section": "",
+    "text": "Open PTM → Upload files. This tab provides the spectrum browser previously labeled PSM Explorer. Use a matching pair from the same run.\n\n\n\n\n\n\n\n\nInput\nFile\nPurpose\n\n\n\n\nmzIdentML\n.mzid or .mzid.gz\nPeptide identifications, protein assignments, modification positions and masses\n\n\nMGF\n.mgf\nExperimental MS/MS peaks and spectrum identifiers\n\n\n\nA protein abundance matrix alone cannot provide fragment peaks. For a table summary, use PTM data overview.",
     "crumbs": [
       "PTM",
-      "PSM Explorer"
-    ]
-  },
-  {
-    "objectID": "content/PTM/PSM_Explorer.html#built-in-vac14-benchmark",
-    "href": "content/PTM/PSM_Explorer.html#built-in-vac14-benchmark",
-    "title": "PSM Explorer",
-    "section": "Built-in Vac14 benchmark",
-    "text": "Built-in Vac14 benchmark\nProtVis includes a published phosphopeptide benchmark based on PXD001057:\n\nprotein: AT2G01690.1 (Vac14);\npeptide: AT[pS]GVPFSQYK;\nphosphosite: Ser3;\nprecursor charge: 2+.\n\nThe example can download/cache its public PRIDE mzIdentML and MGF files and is useful for verifying the local spectrum stack.",
-    "crumbs": [
-      "PTM",
-      "PSM Explorer"
+      "Upload files"
     ]
   },
   {
     "objectID": "content/PTM/PSM_Explorer.html#workflow",
     "href": "content/PTM/PSM_Explorer.html#workflow",
-    "title": "PSM Explorer",
-    "section": "Workflow",
-    "text": "Workflow\n\nLoad the built-in benchmark or upload matching mzIdentML + MGF files.\nParse the PSM table.\nSearch/filter to a peptide, protein or PSM of interest.\nSelect the PSM row.\nRebuild the spectrum view for the current selection.\nInspect the annotated spectrum, theoretical fragment coverage and PSM metadata.\nExport the spectrum/table used for interpretation.\n\nProtVis uses PSMatch, Spectra and MsBackendMgf for this evidence workflow.",
+    "title": "PTM uploads",
+    "section": "Inspect an uploaded spectrum",
+    "text": "Inspect an uploaded spectrum\n\nChoose PTM type. This sets a starting mass tolerance. Select Other when appropriate. ProtVis reads the actual peptide modifications from mzIdentML.\nUpload both files. Under Fragmentation, choose CID / HCD (b, y) or ETD (c, z) according to the acquisition method. Check the run metadata rather than inferring fragmentation from the modification type.\nClick LOAD PSMs and check how many matches were loaded. Search Peptide / PSM by peptide or spectrum and select a match.\nSet Fragment tolerance (Da) for your instrument and review the ion colors. Click VISUALIZE to apply a changed tolerance.\nInspect the six result views and downloads. Compare the precursor charge, modified sequence and spectrum identifier with the original search output.\n\nChanging the input files, fragmentation mode or PTM type clears the previous upload result. Click LOAD PSMs again. You can switch to Example to compare the display without replacing your uploaded selection.",
     "crumbs": [
       "PTM",
-      "PSM Explorer"
+      "Upload files"
     ]
   },
   {
-    "objectID": "content/PTM/PSM_Explorer.html#ptm-aware-annotation",
-    "href": "content/PTM/PSM_Explorer.html#ptm-aware-annotation",
-    "title": "PSM Explorer",
-    "section": "PTM-aware annotation",
-    "text": "PTM-aware annotation\nFor modified peptides, the explorer calculates theoretical b/y fragments with modification masses included and matches observed peaks within the configured tolerance. The Vac14 benchmark also includes neutral-loss candidates relevant to phosphopeptide fragmentation.\nA convincing annotated spectrum supports identification confidence, but it does not establish quantitative significance across biological replicates.",
+    "objectID": "content/PTM/PSM_Explorer.html#ptm-data-overview",
+    "href": "content/PTM/PSM_Explorer.html#ptm-data-overview",
+    "title": "PTM uploads",
+    "section": "PTM data overview",
+    "text": "PTM data overview\nExpand PTM data overview (CSV or Excel) below the spectrum workspace. Upload a .csv or .xlsx table, choose the modification label and click VISUALIZE PTM. Use DOWNLOAD to save the plot.\nThe overview counts observed values in numeric columns. If no columns are numeric, it counts non-empty values by column. Use it to check completeness. It cannot localize a modification or substitute for spectrum matching.",
     "crumbs": [
       "PTM",
-      "PSM Explorer"
+      "Upload files"
     ]
   },
   {
-    "objectID": "content/PTM/PSM_Explorer.html#what-to-verify",
-    "href": "content/PTM/PSM_Explorer.html#what-to-verify",
-    "title": "PSM Explorer",
-    "section": "What to verify",
-    "text": "What to verify\nBefore using a spectrum in a manuscript, check the modified sequence/site position, precursor charge and m/z, spectrum/run identifier, matched b/y series, mass tolerance, and whether the modification is truly localized.\n\n\n\n\n\n\nWarning\n\n\n\nDo not interpret a PTM site as uniquely localized when the underlying search result does not provide site-localization evidence. Keep original PSM metadata with the exported spectrum.",
+    "objectID": "content/PTM/PSM_Explorer.html#troubleshooting",
+    "href": "content/PTM/PSM_Explorer.html#troubleshooting",
+    "title": "PTM uploads",
+    "section": "Troubleshooting",
+    "text": "Troubleshooting\n\nNo spectrum match. Check that the mzIdentML and MGF files use compatible spectrum identifiers and came from the same run.\nFew matched ions. Verify the sequence, charge, modification assignments, fragmentation mode and mass tolerance against the acquisition and search settings.\nMissing packages. Install the spectrum dependencies in the R library used by ProtVis, then restart R.\n\nif (!requireNamespace(\"BiocManager\", quietly = TRUE)) install.packages(\"BiocManager\")\nBiocManager::install(c(\"PSMatch\", \"Spectra\", \"MsBackendMgf\", \"BiocParallel\"))",
     "crumbs": [
       "PTM",
-      "PSM Explorer"
-    ]
-  },
-  {
-    "objectID": "content/PTM/PSM_Explorer.html#relationship-to-ptm-analysis",
-    "href": "content/PTM/PSM_Explorer.html#relationship-to-ptm-analysis",
-    "title": "PSM Explorer",
-    "section": "Relationship to PTM analysis",
-    "text": "Relationship to PTM analysis\nPTM analysis summarizes modification-centric results at the analysis level. PSM Explorer is the evidence-inspection layer for individual peptide-spectrum matches. Use the two together when a key PTM conclusion needs spectrum-level support.",
-    "crumbs": [
-      "PTM",
-      "PSM Explorer"
+      "Upload files"
     ]
   },
   {
@@ -2817,7 +2795,7 @@
     "href": "content/Downstream_analysis/Overview.html#protein-counts-and-cumulative-abundance",
     "title": "Overview & QC",
     "section": "Protein counts and cumulative abundance",
-    "text": "Protein counts and cumulative abundance\nData summary → Protein abundance has separate Protein counts (Figure 4C) and Cumulative abundance tabs. For counts, choose Before imputation after within-group processing, set Count by to group and confirm the detection threshold and identification evidence. In the study preset, the corrected matrix preserves detected proteins; for other data use the detection rule appropriate to the experiment. Export Count table, Per-sample counts and the PDF. For general abundance curves, rank a genuinely linear intensity matrix or unshifted log2 data with an explicitly known scale. Centered/row-shifted normalized values cannot recover original abundance shares.\nFor Figure 4D specifically, open Data summary → Overview → Show additional analysis tools → Cumulative protein abundance. In Data source, choose B73/Y12 precursor MS1 intensity (Figure 4D); Automatic also selects this source for the bundled manuscript reporter project. This uses ProtVisDatabase 0.1.7’s checksum-verified six-channel MS1 data, not Step6 or the general Protein abundance matrix. B73 curves are orange solid, Y12 curves blue dashed. Each channel is ranked independently after excluding non-positive intensities. The six channels have 9,498 / 9,859 / 9,872 / 6,644 / 9,613 / 9,321 ranked protein groups, respectively. These six distinct curves are not 30 independent reporter-sample measurements.\nUse Active expression matrix for general datasets (accession mean or sample modes). If the paper intensity file is missing or changed, update ProtVisDatabase; the paper route does not silently substitute a normalized matrix. The separate Figure 4D reference · PDF coordinates option in Protein abundance is a legacy audit tool, not the current source-data reproduction.\nFor Figure 4I, select the built-in UMAP and its direct Download PDF rather than relying on the bulk Analysis.pdf, whose renderer may differ. Use the correlation module’s direct export for Fig. 4J and record the correlation matrix and sample order.",
+    "text": "Protein counts and cumulative abundance\nData summary → Protein abundance has separate Protein counts (Figure 4C) and Cumulative abundance tabs. For counts, choose Before imputation after Noise correction, set Count by to group and confirm the detection threshold and identification evidence. In the study preset, the corrected matrix preserves detected proteins; for other data use the detection rule appropriate to the experiment. Export Count table, Per-sample counts and the PDF. For general abundance curves, rank a genuinely linear intensity matrix or unshifted log2 data with an explicitly known scale. Centered/row-shifted normalized values cannot recover original abundance shares.\n\nFigure 4D from precursor MS1 intensities\n\nLoad the bundled reporter study. Open Data summary → Overview and enable Show additional analysis tools. Click LOAD DATA if needed.\nExpand Cumulative protein abundance. Keep Data source → Automatic. For this study, Automatic reads the six precursor MS1 channels from ProtVisDatabase 0.1.7. There is no separate Figure 4D option in this selector.\nClick Run Cumulative Abundance. The panel starts without a plot. Run it again after changing the dataset, source or curve mode.\nCheck for three orange solid B73 curves and three blue dashed Y12 curves. Ranking positive intensities independently yields 9,498, 9,859 and 9,872 protein groups for B73 and 6,644, 9,613 and 9,321 for Y12.\n\nThe six MS1 channels represent six runs. The 30 reporter samples and the Step6 normalized matrix measure different quantities.\nUse Active expression matrix for general datasets (accession mean or sample modes). If the paper intensity file is missing or changed, update ProtVisDatabase; the paper route does not silently substitute a normalized matrix. The separate Figure 4D reference · PDF coordinates option in Protein abundance is a legacy audit tool, not the current source-data reproduction.\nFor Figure 4I, select the built-in UMAP and its direct Download PDF rather than relying on the bulk Analysis.pdf, whose renderer may differ. Use the correlation module’s direct export for Fig. 4J and record the correlation matrix and sample order.",
     "crumbs": [
       "Downstream analysis",
       "Data summary · Overview"
@@ -2960,7 +2938,7 @@
     "href": "content/reproducibility/ProtVis_dataset.html#assay-registry",
     "title": "ProtVis_dataset schema v4",
     "section": "Assay registry",
-    "text": "Assay registry\nSearch workflows can retain PSM- and peptide-level assays separately from the active protein matrix. This allows Sage/FragPipe evidence and PSM Explorer workflows to coexist with protein-level quantitation without forcing every evidence type into expression_data.",
+    "text": "Assay registry\nSearch workflows can retain PSM- and peptide-level assays separately from the active protein matrix. This allows Sage/FragPipe evidence and PTM spectrum inspection to coexist with protein-level quantitation without forcing every evidence type into expression_data.",
     "crumbs": [
       "Reproducible workflow",
       "ProtVis_dataset schema v4"
@@ -4139,7 +4117,7 @@
     "href": "content/Pre_processing/data_imputation.html#gui-workflow",
     "title": "Data imputation",
     "section": "GUI workflow",
-    "text": "GUI workflow\n\n\n\n\n\n\nFigure 1: Earlier Data Imputation interface in ProtVis. The current 0.9.16 app keeps the same load/visualize/run workflow but replaces the old q/MinProb area with an explicit Random seed and removes Zero from the method list.\n\n\n\n\nLoad data from the active Step4/project state.\nVisualize missing values before filling anything.\nSelect the method and confirm the random seed.\nClick Run imputation.\nCompare original versus imputed tables/visualizations.\n\nProtVis warns when rows contain more than 50% missing values because similarity-based kNN estimates can become unstable.\n\n\n\n\n\n\nImportantRecommended DEP does not use Step5 imputed values\n\n\n\nImputation is still useful for heatmaps, complete-matrix QC, normalization and other methods that require complete data. The default Recommended DEP inferential workflow instead uses Step4 intensities and a detection filter (Step4 can include earlier within-group filling) to avoid turning imputed values into artificial statistical evidence.",
+    "text": "GUI workflow\n\n\n\n\n\n\nFigure 1: Earlier Data Imputation interface in ProtVis. The current 0.9.16 app keeps the same load/visualize/run workflow but replaces the old q/MinProb area with an explicit Random seed and removes Zero from the method list.\n\n\n\n\nUnder Show additional analysis tools, click Load data after Data Transformation.\nVisualize missing values before filling anything.\nSelect the method and confirm the random seed.\nClick Run imputation.\nIn Visualize missing values, compare Original Data and Imputed Data with their adjacent plots. Scroll wide matrices inside the panels. Use Download for the original and imputed plots.\n\nProtVis warns when rows contain more than 50% missing values because similarity-based kNN estimates can become unstable.\n\n\n\n\n\n\nImportantRecommended DEP does not use Step5 imputed values\n\n\n\nImputation is still useful for heatmaps, complete-matrix QC, normalization and other methods that require complete data. The default Recommended DEP inferential workflow instead uses Step4 intensities and a detection filter (Step4 can include earlier within-group filling) to avoid turning imputed values into artificial statistical evidence.",
     "crumbs": [
       "Pre-processing",
       "Data imputation"
@@ -4172,7 +4150,7 @@
     "href": "content/Pre_processing/data_imputation.html#step-by-step-use",
     "title": "Data imputation",
     "section": "Step-by-step use",
-    "text": "Step-by-step use\n\nLoad data after transformation and confirm the incoming scale and sample IDs.\nVisualize missing values; distinguish scattered missingness from entire missing groups or poor samples.\nSelect a method. The GUI starts with kNN; this is an interface default, not a universal recommendation.\nSet Random seed (default 12345), then Run imputation.\nCompare original and imputed matrices/distributions; inspect whether observed values stayed unchanged.\nUse the module’s export/save action to commit the result to ProtVis_dataset and create Step5. Processing report is generated for that saved run.\nInspect missing values remaining, filled counts per sample and shifts in sample medians before continuing.\n\nThe engine input removes entirely missing rows/columns, so a filled matrix need not have the same dimensions as the original input. This removal should not be mistaken for successful recovery of entirely absent proteins. High missingness can trigger a kNN warning.\nThe GUI calls kNN without overriding its engine arguments. The impute manual documents defaults including k=10, rowmax=0.5, colmax=0.8 and an internal rng.seed. Thus recording the GUI seed alone does not imply that all kNN random behavior uses that seed; record the package version and call as well.",
+    "text": "Step-by-step use\n\nLoad data after transformation and confirm the incoming scale and sample IDs.\nVisualize missing values; distinguish scattered missingness from entire missing groups or poor samples.\nSelect a method. The GUI starts with kNN; this is an interface default, not a universal recommendation.\nSet Random seed (default 12345), then Run imputation.\nCompare original and imputed matrices/distributions; inspect whether observed values stayed unchanged.\nConfirm that Step5 was saved and check Processing report. Downloading a plot is optional.\nInspect missing values remaining, filled counts per sample and shifts in sample medians before continuing.\n\nThe engine input removes entirely missing rows/columns, so a filled matrix need not have the same dimensions as the original input. This removal should not be mistaken for successful recovery of entirely absent proteins. High missingness can trigger a kNN warning.\nThe GUI calls kNN without overriding its engine arguments. The impute manual documents defaults including k=10, rowmax=0.5, colmax=0.8 and an internal rng.seed. Thus recording the GUI seed alone does not imply that all kNN random behavior uses that seed; record the package version and call as well.",
     "crumbs": [
       "Pre-processing",
       "Data imputation"
@@ -4194,7 +4172,7 @@
     "href": "content/Pre_processing/data_normalization.html",
     "title": "Data normalization",
     "section": "",
-    "text": "This chapter describes the dev code checked on 11 October 2026. The current selector contains Median centering, Median centering + positive-value shift, and Median subtraction. Earlier documentation listed Quantile, VSN, Cyclic Loess, RLR and Compare all methods; those controls are not present in the checked module and should not be treated as available GUI features.\nLoad the Step5/active quantitative matrix. Establish its scale first: subtracting medians on raw and logarithmic intensities has different interpretations. For a typical intensity workflow, use an appropriate logarithmic transform before imputation and normalization.",
+    "text": "For the bundled B73/Y12 study, click Run Normalization in the main panel. ProtVis subtracts each sample median, shifts each protein by 5 plus the absolute minimum of its centered values, then restores missing positions from the corrected matrix to 1. This last rule depends on the original missingness mask.\nFor manual settings, enable Show additional analysis tools. The detailed controls run one method at a time. Compare the original and processed distributions within that run.\nLoad the Step5/active quantitative matrix. Establish its scale first: subtracting medians on raw and logarithmic intensities has different interpretations. For a typical intensity workflow, use an appropriate logarithmic transform before imputation and normalization.",
     "crumbs": [
       "Pre-processing",
       "Data normalization"
@@ -4205,7 +4183,7 @@
     "href": "content/Pre_processing/data_normalization.html#verified-interface-and-input",
     "title": "Data normalization",
     "section": "",
-    "text": "This chapter describes the dev code checked on 11 October 2026. The current selector contains Median centering, Median centering + positive-value shift, and Median subtraction. Earlier documentation listed Quantile, VSN, Cyclic Loess, RLR and Compare all methods; those controls are not present in the checked module and should not be treated as available GUI features.\nLoad the Step5/active quantitative matrix. Establish its scale first: subtracting medians on raw and logarithmic intensities has different interpretations. For a typical intensity workflow, use an appropriate logarithmic transform before imputation and normalization.",
+    "text": "For the bundled B73/Y12 study, click Run Normalization in the main panel. ProtVis subtracts each sample median, shifts each protein by 5 plus the absolute minimum of its centered values, then restores missing positions from the corrected matrix to 1. This last rule depends on the original missingness mask.\nFor manual settings, enable Show additional analysis tools. The detailed controls run one method at a time. Compare the original and processed distributions within that run.\nLoad the Step5/active quantitative matrix. Establish its scale first: subtracting medians on raw and logarithmic intensities has different interpretations. For a typical intensity workflow, use an appropriate logarithmic transform before imputation and normalization.",
     "crumbs": [
       "Pre-processing",
       "Data normalization"
@@ -4216,7 +4194,7 @@
     "href": "content/Pre_processing/data_normalization.html#methods-and-scenarios",
     "title": "Data normalization",
     "section": "Methods and scenarios",
-    "text": "Methods and scenarios\n\n\n\n\n\n\n\n\nGUI choice\nImplementation\nWhen to use\n\n\n\n\nMedian centering\nSource-aware Auto: MaxQuant selects the archived positive-shift preset; other sources select median centering\nSource-specific reproduction after checking the resolved method\n\n\nMedian subtraction\ny_ij = x_ij - median_i(x_ij) for each sample j\nExplicit median centering on an established scale\n\n\nMedian centering + positive-value shift\nSample median subtraction followed by the historical row shift\nReproducing the archived MaxQuant workflow\n\n\n\n\nMedian subtraction\nEach sample column has its median subtracted, ignoring NA. For columns [1,2,3] and [3,4,5], results are [-1,0,1] in both columns. On a log2 scale, subtracting a sample offset corresponds to multiplicative adjustment on the intensity scale. Negative centered values are valid and must not be reclassified as undetected raw values.\nThis can address overall sample offsets when the distributional assumption is reasonable. It may remove a real global biological shift if most proteins change together; use acquisition information, controls and experimental expectations to assess that assumption. Similar boxplots after centering are partly guaranteed by the calculation and are not independent validation.\n\n\nArchived positive-value shift\nThe preset requires a fully finite, imputed matrix. First compute sample-centered values c_ij. For each protein row i:\n\nCompute offset_i = abs(min_j(c_ij)) + 5.\nFor an exactly zero centered entry, output 1.\nFor other entries, output c_ij + offset_i.\n\nFor a centered protein profile [-2,0,3], the offset is 7 and the output is [5,1,10]. The special zero mapping means this is not simply adding the same constant to all entries. It changes ordering and differences in some rows; it is a compatibility rule, not a general statistical normalization standard. Do not interpret its output as original intensities or directly back-transform it as ordinary log2 abundance.",
+    "text": "Methods and scenarios\n\n\n\n\n\n\n\n\nGUI choice\nImplementation\nWhen to use\n\n\n\n\nMedian centering\nSource-aware Auto: MaxQuant selects the archived positive-shift preset; other sources select median centering\nSource-specific reproduction after checking the resolved method\n\n\nMedian\ny_ij = x_ij - median_i(x_ij) for each sample j\nExplicit centering on an established scale\n\n\nMedian centering + positive-value shift\nSample median subtraction followed by a positive shift and special handling of zeros\nUse only when this specific transformation is intended\n\n\nQuantile, VSN, Cyclic Loess, RLR and proteiNorm options\nMethod-specific scale and dependency requirements\nCheck Input data scale before running\n\n\n\n\nMedian subtraction\nEach sample column has its median subtracted, ignoring NA. For columns [1,2,3] and [3,4,5], results are [-1,0,1] in both columns. On a log2 scale, subtracting a sample offset corresponds to multiplicative adjustment on the intensity scale. Negative centered values are valid and must not be reclassified as undetected raw values.\nThis can address overall sample offsets when the distributional assumption is reasonable. It may remove a real global biological shift if most proteins change together; use acquisition information, controls and experimental expectations to assess that assumption. Similar boxplots after centering are partly guaranteed by the calculation and are not independent validation.\n\n\nPositive shift in the detailed workspace\nThe preset requires a fully finite, imputed matrix. First compute sample-centered values c_ij. For each protein row i:\n\nCompute offset_i = abs(min_j(c_ij)) + 5.\nFor an exactly zero centered entry, output 1.\nFor other entries, output c_ij + offset_i.\n\nFor a centered protein profile [-2,0,3], the offset is 7 and the output is [5,1,10]. The special zero mapping means this is not simply adding the same constant to all entries. It changes ordering and differences in some rows; it is a compatibility rule, not a general statistical normalization standard. Do not interpret its output as original intensities or directly back-transform it as ordinary log2 abundance.",
     "crumbs": [
       "Pre-processing",
       "Data normalization"
@@ -4227,18 +4205,18 @@
     "href": "content/Pre_processing/data_normalization.html#gui-steps",
     "title": "Data normalization",
     "section": "GUI steps",
-    "text": "GUI steps\n\nClick Load data and confirm sample mapping and upstream processing.\nSelect Median subtraction for an explicit centering operation, or choose the source-aware/archived preset when reproducing that workflow.\nClick the run-normalization button.\nReview original/normalized tables and distributions; download diagnostic PDFs when needed.\nOpen Processing report to inspect dimensions, finite/missing counts, median, minimum, maximum and changes by sample.\nConfirm the resolved method, save the project and check which matrix each downstream module consumes.",
+    "text": "GUI steps\n\nClick Load data and confirm the sample mapping and Input data scale.\nInspect the matrix and sample distributions in Original data. Select a Normalization method.\nClick Run selected normalization and check the resolved method in the status message.\nOpen Selected method. Compare the normalized matrix and distributions against Original data.\nUse Download original PDF and Download normalized PDF to retain both views.\nConfirm the resolved method, save the project and check which matrix each downstream module consumes.",
     "crumbs": [
       "Pre-processing",
       "Data normalization"
     ]
   },
   {
-    "objectID": "content/Pre_processing/data_normalization.html#interpreting-the-report",
-    "href": "content/Pre_processing/data_normalization.html#interpreting-the-report",
+    "objectID": "content/Pre_processing/data_normalization.html#interpreting-the-distributions",
+    "href": "content/Pre_processing/data_normalization.html#interpreting-the-distributions",
     "title": "Data normalization",
-    "section": "Interpreting the report",
-    "text": "Interpreting the report\nMedian subtraction generally changes observed values without filling missing ones. Sample medians should be approximately zero where a finite median can be calculated. The positive-shift preset changes the scale again, so final medians need not be zero. Missingness should remain stable for ordinary centering; newly non-finite values warrant inspection of entirely missing columns or input problems.\nThe report counts finite values, including zero/negative values. It is deliberately different from raw positive-detection counts in Within-group Processing. State the method and input scale when describing the resulting range.",
+    "section": "Interpreting the distributions",
+    "text": "Interpreting the distributions\nMedian subtraction generally changes observed values without filling missing ones. Sample medians should be approximately zero where a finite median can be calculated. The positive-shift preset changes the scale again, so final medians need not be zero. Missingness should remain stable for ordinary centering; newly non-finite values warrant inspection of entirely missing columns or input problems.\nFor a numerical check, compare finite counts and medians on the input and output matrices. Preserve the original detection mask for later interpretation.",
     "crumbs": [
       "Pre-processing",
       "Data normalization"
@@ -4249,7 +4227,7 @@
     "href": "content/Pre_processing/data_normalization.html#output-and-differential-analysis",
     "title": "Data normalization",
     "section": "Output and differential analysis",
-    "text": "Output and differential analysis\nThe completed matrix/report is saved in ProtVis_dataset; report history is appended. The compatibility snapshot is Step6_data_normalization.rda.\nThe cookbook’s Recommended DEP workflow uses observed Step4 data rather than automatically substituting Step6. Check the running DEP module and saved provenance. Step4 is pre-imputation-module data, but may contain earlier filling if the Within-group Processing method performed it. Preserve the original matrix for presence/absence evidence and analyses requiring strictly observed measurements.\nNormalization module · Archived preset implementation.",
+    "text": "Output and differential analysis\nThe detailed workspace saves the normalized matrix in the project. The compatibility snapshot is Step6_data_normalization.rda.\nThe cookbook’s Recommended DEP workflow uses observed Step4 data rather than automatically substituting Step6. Check the running DEP module and saved provenance. Step4 is pre-imputation-module data, but may contain earlier filling if the Noise correction method performed it. Preserve the original matrix for presence/absence evidence and analyses requiring strictly observed measurements.\nNormalization module · Archived preset implementation.",
     "crumbs": [
       "Pre-processing",
       "Data normalization"
@@ -4260,7 +4238,7 @@
     "href": "content/Pre_processing/Pre_processing.html",
     "title": "Pre-processing workflow",
     "section": "",
-    "text": "After Search/import has produced a real protein-by-sample matrix, the GUI presents:\nWithin-group Processing → Data Transformation → Data Imputation → Data Normalization\nSchema v4 appends every successful stage as a new run. The active matrix advances through the workflow, while prior matrix states remain recoverable.",
+    "text": "After Search/import has produced a real protein-by-sample matrix, the GUI presents:\nNoise correction → Data Transformation → Data Imputation → Data Normalization\nUse the Run button at the top of each page, then expand Results. The main controls use the active project. Show additional analysis tools opens the detailed workspace, where Load data reads the current matrix. Choose one route per stage to avoid repeating a calculation.",
     "crumbs": [
       "Pre-processing",
       "Workflow overview"
@@ -4271,7 +4249,7 @@
     "href": "content/Pre_processing/Pre_processing.html#shared-workflow",
     "title": "Pre-processing workflow",
     "section": "",
-    "text": "After Search/import has produced a real protein-by-sample matrix, the GUI presents:\nWithin-group Processing → Data Transformation → Data Imputation → Data Normalization\nSchema v4 appends every successful stage as a new run. The active matrix advances through the workflow, while prior matrix states remain recoverable.",
+    "text": "After Search/import has produced a real protein-by-sample matrix, the GUI presents:\nNoise correction → Data Transformation → Data Imputation → Data Normalization\nUse the Run button at the top of each page, then expand Results. The main controls use the active project. Show additional analysis tools opens the detailed workspace, where Load data reads the current matrix. Choose one route per stage to avoid repeating a calculation.",
     "crumbs": [
       "Pre-processing",
       "Workflow overview"
@@ -4282,18 +4260,18 @@
     "href": "content/Pre_processing/Pre_processing.html#source-aware-defaults",
     "title": "Pre-processing workflow",
     "section": "Source-aware defaults",
-    "text": "Source-aware defaults\nProtVis 0.9.16 can resolve Auto (source recommended) settings. For MaxQuant, the archived-compatible preset is:\nreplicate correction → log2(intensity × 1e7) → kNN (GUI seed 12345; engine defaults also apply) → sample-median normalization + historical row shift\nFor other sources, defaults are more conservative and can be changed explicitly in the module.",
+    "text": "Source-aware defaults\nFor the bundled Maxquant_Export.xlsx study, keep the main controls at their preset values.\nThe study applies replicate correction, log₂ transformation with a 10⁷ intensity factor, kNN imputation (seed 12345) and sample median centering with the historical shift. The study restores the missing positions in the corrected matrix to 1 after shifting.\nFor other sources, defaults are more conservative and can be changed explicitly in the module.",
     "crumbs": [
       "Pre-processing",
       "Workflow overview"
     ]
   },
   {
-    "objectID": "content/Pre_processing/Pre_processing.html#within-group-processing",
-    "href": "content/Pre_processing/Pre_processing.html#within-group-processing",
+    "objectID": "content/Pre_processing/Pre_processing.html#noise-correction",
+    "href": "content/Pre_processing/Pre_processing.html#noise-correction",
     "title": "Pre-processing workflow",
-    "section": "1. Within-group Processing",
-    "text": "1. Within-group Processing\nWithin-group Processing performs replicate-aware correction when _1/_2/_3 sample suffixes are available, removes all-zero proteins in that replicate workflow, and safely collapses duplicated protein IDs before reshaping. If recognizable replicate suffixes are absent, the validated matrix is retained without forcing replicate correction.\nThe dropdown also offers Replicate filtering (at least two detected) with optional group mean filling, unchecked by default.\nRead Within-group Processing.",
+    "section": "1. Noise correction",
+    "text": "1. Noise correction\nThe study preset retains groups with at least two detected replicates. For other projects, check Maximum missing fraction and the method used for the source.\nUnder Show additional analysis tools, use Existing method or Replicate filtering (at least two detected) for explicit replicate rules.\nRead Noise correction.",
     "crumbs": [
       "Pre-processing",
       "Workflow overview"
@@ -4304,7 +4282,7 @@
     "href": "content/Pre_processing/Pre_processing.html#data-transformation",
     "title": "Pre-processing workflow",
     "section": "2. Data Transformation",
-    "text": "2. Data Transformation\nThe current menu includes Auto (source recommended), MaxQuant: log2(x × 1e7), log2, None, log10, plus advanced Z-score/scale/center options. The transformation method is stored with the project. Establish the matrix scale before choosing normalization.\nRead Data transformation.",
+    "text": "2. Data Transformation\nFor the study use Run Transformation. In the additional tools, log2 transformation uses the source default. Choose direct or scaled log2 explicitly if needed. Check the input scale first.\nRead Data transformation.",
     "crumbs": [
       "Pre-processing",
       "Workflow overview"
@@ -4315,7 +4293,7 @@
     "href": "content/Pre_processing/Pre_processing.html#data-imputation",
     "title": "Pre-processing workflow",
     "section": "3. Data Imputation",
-    "text": "3. Data Imputation\nThe current GUI offers kNN, RF, Mean, Median, and Minimum. It no longer exposes Zero or MinProb/q controls. A Random seed is explicit (default 12345) so stochastic/reproducibility-sensitive methods can be repeated.\nRead Data imputation.",
+    "text": "3. Data Imputation\nFor the study use Run Imputation. The additional tools offer kNN, RF, Mean, Median and Minimum. Record the random seed when relevant.\nRead Data imputation.",
     "crumbs": [
       "Pre-processing",
       "Workflow overview"
@@ -4326,7 +4304,7 @@
     "href": "content/Pre_processing/Pre_processing.html#data-normalization",
     "title": "Pre-processing workflow",
     "section": "4. Data Normalization",
-    "text": "4. Data Normalization\nThe verified GUI supports sample median subtraction and a source-aware archived positive-shift preset. See the method-specific chapter for formulas, assumptions and reporting.\nRead Data normalization.",
+    "text": "4. Data Normalization\nFor the study use Run Normalization. In the additional tools, inspect the matrix and distributions under Original data and Selected method.\nRead Data normalization.",
     "crumbs": [
       "Pre-processing",
       "Workflow overview"
@@ -4337,7 +4315,7 @@
     "href": "content/Pre_processing/Pre_processing.html#important-change-for-differential-analysis",
     "title": "Pre-processing workflow",
     "section": "Important change for differential analysis",
-    "text": "Important change for differential analysis\n\n\n\n\n\n\nImportantImputation is not the default inferential input\n\n\n\nRecommended DEP deliberately uses Step4 transformed data before the dedicated Imputation module, which may already contain filling from Within-group Processing, then applies its own sample-median centering and detection filter. Step5/Step6 remain important for complete-matrix visualization, QC and analyses that explicitly require imputed/normalized data, but they do not force imputed values into the default DEP model.",
+    "text": "Important change for differential analysis\n\n\n\n\n\n\nImportantImputation is not the default inferential input\n\n\n\nRecommended DEP deliberately uses Step4 transformed data before the dedicated Imputation module, which may already contain filling from Noise correction, then applies its own sample-median centering and detection filter. Step5/Step6 remain important for complete-matrix visualization, QC and analyses that explicitly require imputed/normalized data, but they do not force imputed values into the default DEP model.",
     "crumbs": [
       "Pre-processing",
       "Workflow overview"
@@ -4348,7 +4326,7 @@
     "href": "content/Pre_processing/Pre_processing.html#compatibility-snapshots",
     "title": "Pre-processing workflow",
     "section": "Compatibility snapshots",
-    "text": "Compatibility snapshots\n\n\n\nStage\nFile\n\n\n\n\nInput/search handoff\nStep2_remove_unreliable_peptide.rda\n\n\nSage compatibility\nStep2_sage_database_search.rda\n\n\nWithin-group Processing\nStep3_correct_noise.rda\n\n\nTransformation\nStep4_data_transformed.rda\n\n\nImputation\nStep5_data_imputation.rda\n\n\nNormalization\nStep6_data_normalization.rda\n\n\n\nBefore downstream analysis, inspect Project Dashboard and confirm the current/active run, sample mapping, missingness and workflow validity.",
+    "text": "Compatibility snapshots\n\n\n\nStage\nFile\n\n\n\n\nInput/search handoff\nStep2_remove_unreliable_peptide.rda\n\n\nSage compatibility\nStep2_sage_database_search.rda\n\n\nNoise correction\nStep3_correct_noise.rda\n\n\nTransformation\nStep4_data_transformed.rda\n\n\nImputation\nStep5_data_imputation.rda\n\n\nNormalization\nStep6_data_normalization.rda\n\n\n\nBefore downstream analysis, inspect Project Dashboard and confirm the current/active run, sample mapping, missingness and workflow validity.",
     "crumbs": [
       "Pre-processing",
       "Workflow overview"
@@ -4359,7 +4337,7 @@
     "href": "content/Pre_processing/Pre_processing.html#reporting-each-stage",
     "title": "Pre-processing workflow",
     "section": "Reporting each stage",
-    "text": "Reporting each stage\nOpen Processing report after completing a saved run. The chapters explain which counts reflect filling, masking, removal or a scale change. Record the resolved method and input/output scale; changes in missing percentage or distribution alone do not prove improved biological validity.",
+    "text": "Reporting each stage\nUse Results for stage outputs. In detailed workspaces with a Processing report, review which values were filled, masked or removed. Record the resolved method and input and output scales.",
     "crumbs": [
       "Pre-processing",
       "Workflow overview"
@@ -4706,17 +4684,27 @@
     "href": "index.html",
     "title": "ProtVis Cookbook",
     "section": "",
-    "text": "Install ProtVis · Try a built-in example · Reproduce the study\nThis guide follows ProtVis 0.9.16 (dev · ea1a005) with ProtVisDatabase 0.1.7 (ca09403). These are the current documentation pins, not the manuscript’s historical environment (R 4.5.3, ProtVis 0.9.16, ProtVisDatabase 0.1.4). Install the current versions. Select a figure to enlarge it.",
+    "text": "ProtVis is an R/Shiny app for analyzing and visualizing proteomics data. Its end-to-end workflow helps researchers answer biological questions by linking raw mass spectra to changes in protein abundance and enriched pathways.\nInstall ProtVis · Try a built-in example · Reproduce the study\nThis guide covers ProtVis v0.9.16 (dev · f8c8155) and ProtVisDatabase 0.1.7 (ca09403). See Installation for the exact revisions and the earlier manuscript environment.",
     "crumbs": [
       "Home"
     ]
   },
   {
-    "objectID": "index.html#start-with-your-data",
-    "href": "index.html#start-with-your-data",
+    "objectID": "index.html#from-spectra-to-pathways",
+    "href": "index.html#from-spectra-to-pathways",
     "title": "ProtVis Cookbook",
     "section": "",
-    "text": "Install ProtVis · Try a built-in example · Reproduce the study",
+    "text": "ProtVis is an R/Shiny app for analyzing and visualizing proteomics data. Its end-to-end workflow helps researchers answer biological questions by linking raw mass spectra to changes in protein abundance and enriched pathways.\nInstall ProtVis · Try a built-in example · Reproduce the study",
+    "crumbs": [
+      "Home"
+    ]
+  },
+  {
+    "objectID": "index.html#choose-a-starting-point",
+    "href": "index.html#choose-a-starting-point",
+    "title": "ProtVis Cookbook",
+    "section": "Choose a starting point",
+    "text": "Choose a starting point\nThe homepage shows the installed version beside ProtVis. Select New project to register files or try the B73/Y12 example, Data input to map a table, or Resume project to open Project init → Save and restore. Open user guide opens this Cookbook in a new tab.\n\n\n\nWhat you have\nWhere to start\n\n\n\n\nInstrument files or mzML and FASTA\nProject init, then Sage or FragPipe\n\n\nA software export or a quantitative matrix\nProject init → Data input · Figure 2\n\n\nA saved analysis\nResume project · Figure 3\n\n\nThe B73/Y12 study\nLoad the built-in example · Reproduce the figures and tables\n\n\nA peptide identification and its MS/MS spectrum\nPTM → Example · PTM → Upload files",
     "crumbs": [
       "Home"
     ]
@@ -4736,7 +4724,7 @@
     "href": "index.html#from-import-to-interpretation",
     "title": "ProtVis Cookbook",
     "section": "From import to interpretation",
-    "text": "From import to interpretation\n\nOpen Project Dashboard. Check sample IDs, group assignments and missing values before preprocessing.\nUse Data summary → Overview to examine sample agreement and variation. Use Protein abundance for identification counts and matrix-based curves, or the Overview MS1 source for Figure 4D.\nDefine a contrast in DEP analysis. For a selected protein list use enrichment analysis. For a ranked comparison see GSEA.\nIn Toolkits → Results & candidates, select a run and source table. Save candidate IDs, open the first ID in Protein Workbench or send a numeric selection to Multi-omics.\n\n\n\n\n\n\n\nImportantRecommended DEP does not depend on imputed values\n\n\n\nThe current Recommended DEP workflow intentionally uses the observed Step4 log2 matrix before KNN/RF imputation, applies optional sample median centering and detection filtering, and keeps presence/absence candidates as a separate evidence stream. Imputation remains useful for visualization and analyses that explicitly require a complete matrix.",
+    "text": "From import to interpretation\n\nOpen Project Dashboard. Check sample IDs, group assignments and missing values before preprocessing.\nUse Data summary → Overview to examine sample agreement and variation. Use Protein abundance for identification counts and matrix-based curves, or Overview → Cumulative protein abundance → Automatic → Run Cumulative Abundance for Figure 4D in the bundled study.\nDefine a contrast in DEP analysis. For a selected protein list use enrichment analysis. For a ranked comparison see GSEA.\nIn Toolkits → Results & candidates, select a run and source table. Save candidate IDs, open the first ID in Protein Workbench or send a numeric selection to Multi-omics.\n\n\n\n\n\n\n\nImportantRecommended DEP uses the matrix before the imputation stage\n\n\n\nIn the detailed DEP workflow, Recommended DEP uses the Step4 log2 matrix before kNN or RF imputation. Earlier replicate correction may already have filled some entries. Check the original detection mask for presence/absence questions. The bundled study uses the historical normalized matrix when you choose Dataset default. Imputation remains useful for visualization and analyses that explicitly require a complete matrix.",
     "crumbs": [
       "Home"
     ]

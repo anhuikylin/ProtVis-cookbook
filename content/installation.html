@@ -473,7 +473,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../content/Pre_processing/correct_noise.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Within-group Processing</span></a>
+ <span class="menu-text">Noise correction</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -599,13 +599,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../content/PTM/PTM.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PTM analysis</span></a>
+ <span class="menu-text">Example</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../content/PTM/PSM_Explorer.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PSM Explorer</span></a>
+ <span class="menu-text">Upload files</span></a>
   </div>
 </li>
       </ul>
@@ -781,7 +781,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="recommended-environment" class="level2">
 <h2 class="anchored" data-anchor-id="recommended-environment">Recommended environment</h2>
-<p>ProtVis is an R package with a Shiny interface and headless backend. Use a recent R installation and a writable package library. On Windows, Rtools may be required when a dependency must be compiled from source.</p>
+<p>ProtVis requires R 4.1.0 or later. Use a recent R release and a writable package library. On Windows, install the matching Rtools if a dependency must be compiled from source.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -824,12 +824,12 @@ Note
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"anhuikylin/ProtVis@dev"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For the exact current Cookbook baseline, pin both packages instead of mixing historical and development revisions:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"anhuikylin/ProtVisDatabase@ca09403a738afe7915cb4553d4f16cdc8fb96c8a"</span>, <span class="at">upgrade =</span> <span class="st">"never"</span>)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"anhuikylin/ProtVis@ea1a0054b5279f715bb3943d71aefbb3493d0ece"</span>, <span class="at">upgrade =</span> <span class="st">"never"</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"anhuikylin/ProtVis@f8c815550e371d20d8208f46daf7b15b9955b7d1"</span>, <span class="at">upgrade =</span> <span class="st">"never"</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.character</span>(<span class="fu">packageVersion</span>(<span class="st">"ProtVis"</span>)) <span class="sc">==</span> <span class="st">"0.9.16"</span>,</span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">packageVersion</span>(<span class="st">"ProtVisDatabase"</span>) <span class="sc">&gt;=</span> <span class="st">"0.1.7"</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Restart R after updating both packages. The app’s package version remains 0.9.16 across these development commits; record the RemoteSha to distinguish revisions.</p>
+<p>Restart R after updating. The label beside <strong>ProtVis</strong> shows the installed package version. Different development commits can share v0.9.16, so use <code>RemoteSha</code> above to identify the revision.</p>
 </section>
 <section id="updating-an-existing-installation" class="level2">
 <h2 class="anchored" data-anchor-id="updating-an-existing-installation">Updating an existing installation</h2>
@@ -894,7 +894,7 @@ Note
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">run_ProtVis</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>or:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>ProtVis<span class="sc">::</span><span class="fu">run_ProtVis</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>After launch, open <strong>Project init → Data input</strong> to <a href="../content/data_import/data_import.html#try">test a built-in example</a>. <strong>Project Dashboard</strong> is in <strong>Data summary</strong>. Selecting Raw in <strong>Project init</strong> reveals <strong>Search</strong>.</p>
+<p>On the homepage, choose <strong>New project</strong> for the <a href="../content/Project_init/Project_init.html#load-the-manuscript-example">B73/Y12 example</a>, <strong>Data input</strong> for <a href="../content/data_import/data_import.html#try">mapped examples</a>, or <strong>Resume project</strong> to reopen a checkpoint. Selecting <strong>Raw</strong> in Project init reveals <strong>Search</strong>. Find <strong>Project Dashboard</strong> under <strong>Data summary</strong>.</p>
 </section>
 <section id="headless-check" class="level2">
 <h2 class="anchored" data-anchor-id="headless-check">Headless check</h2>

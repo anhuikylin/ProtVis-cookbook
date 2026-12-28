@@ -476,7 +476,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../content/Pre_processing/correct_noise.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Within-group Processing</span></a>
+ <span class="menu-text">Noise correction</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -602,13 +602,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../content/PTM/PTM.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PTM analysis</span></a>
+ <span class="menu-text">Example</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../content/PTM/PSM_Explorer.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PSM Explorer</span></a>
+ <span class="menu-text">Upload files</span></a>
   </div>
 </li>
       </ul>
@@ -750,7 +750,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#inputs" id="toc-inputs" class="nav-link" data-scroll-target="#inputs">Unified input and data management</a></li>
   <li><a href="#protvis_dataset-schema-v4" id="toc-protvis_dataset-schema-v4" class="nav-link" data-scroll-target="#protvis_dataset-schema-v4">ProtVis_dataset schema v4</a></li>
-  <li><a href="#recommended-dep-is-now-the-default" id="toc-recommended-dep-is-now-the-default" class="nav-link" data-scroll-target="#recommended-dep-is-now-the-default">Recommended DEP is now the default</a></li>
+  <li><a href="#which-matrix-does-dep-use" id="toc-which-matrix-does-dep-use" class="nav-link" data-scroll-target="#which-matrix-does-dep-use">Which matrix does DEP use?</a></li>
   <li><a href="#choosing-a-workflow" id="toc-choosing-a-workflow" class="nav-link" data-scroll-target="#choosing-a-workflow">Choosing a workflow</a></li>
   <li><a href="#recovery" id="toc-recovery" class="nav-link" data-scroll-target="#recovery">Project-wide QC and recovery</a></li>
   <li><a href="#scripted-analysis" id="toc-scripted-analysis" class="nav-link" data-scroll-target="#scripted-analysis">Scripted analysis</a></li>
@@ -787,17 +787,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="what-is-protvis" class="level2">
 <h2 class="anchored" data-anchor-id="what-is-protvis">What is ProtVis?</h2>
-<p><strong>ProtVis</strong> is an interactive R/Shiny platform for proteomics and metaproteomics processing, statistical analysis, biological interpretation and scientific visualization. The current application uses <code>ProtVis_dataset</code> schema v4 as its canonical project state, so quantitative data, sample/protein metadata, annotations, search evidence, analysis runs, artifacts and provenance remain connected.</p>
+<p>ProtVis is an R/Shiny app for analyzing and visualizing proteomics data. Its end-to-end workflow helps researchers answer biological questions by linking raw mass spectra to changes in protein abundance and enriched pathways.</p>
+<p>The same <code>ProtVis_dataset</code> keeps protein assignments, sample metadata, intermediate matrices and processing settings together. Inspect a result, return to a checkpoint or extend an analysis without rebuilding the project.</p>
 <p>ProtVis supports both GUI-driven exploration and scripted/headless execution. The Shiny app and CLI share the same import, search, processing, checkpoint, provenance and export backends.</p>
 </section>
 <section id="current-navigation" class="level2">
 <h2 class="anchored" data-anchor-id="current-navigation">Current navigation</h2>
-<p>The top-level application now contains:</p>
+<p>Choose <strong>New project</strong>, <strong>Data input</strong> or <strong>Resume project</strong> on the homepage to open the corresponding tab under <strong>Project init</strong>.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Area</th>
@@ -814,40 +811,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>Raw-project database search with <strong>Sage</strong> or <strong>FragPipe</strong></td>
 </tr>
 <tr class="odd">
-<td><strong>Project</strong></td>
-<td>Data input, Publication reproduction, Pipeline and export, Dataset explorer, Results &amp; candidates, Project Dashboard</td>
+<td><strong>Pre-processing</strong></td>
+<td>MaxQuant Output Preparation when applicable, <a href="../content/Pre_processing/correct_noise.html">Noise correction</a>, Data Transformation, Data Imputation and Data Normalization</td>
 </tr>
 <tr class="even">
 <td><strong>Data summary</strong></td>
-<td>Overview, Protein counts &amp; cumulative abundance</td>
+<td>Project Dashboard, Dataset explorer, Overview and Protein abundance</td>
 </tr>
 <tr class="odd">
-<td><strong>Pre-processing</strong></td>
-<td>MaxQuant preparation when applicable, noise correction, transformation, imputation and normalization</td>
+<td><strong>Downstream analysis</strong></td>
+<td>DEP analysis, Enrichment analysis, GSEA analysis, Correlation network and Pathview</td>
 </tr>
 <tr class="even">
-<td><strong>Downstream analysis</strong></td>
-<td>DEP, enrichment, GSEA and Pathview</td>
-</tr>
-<tr class="odd">
 <td><strong>Multi-omics</strong></td>
 <td>expression profile, WGCNA, metaproteomics, nine quadrant, co-enrichment and Venn</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>PTM</strong></td>
-<td>modification-centric analysis</td>
-</tr>
-<tr class="odd">
-<td><strong>PSM Explorer</strong></td>
-<td>Protein → Peptide → PSM → MS/MS evidence inspection</td>
+<td>Inspect peptide–spectrum matches in <a href="../content/PTM/PTM.html">Example</a> or <a href="../content/PTM/PSM_Explorer.html">Upload files</a></td>
 </tr>
 <tr class="even">
-<td><strong>Toolkits → Release data</strong></td>
-<td>convert working-stage <code>.rda</code> content to shareable tables</td>
+<td><strong>Toolkits</strong></td>
+<td>Results &amp; candidates, Protein Workbench, protein and transcriptome utilities, and Release data</td>
 </tr>
 <tr class="odd">
-<td><strong>Toolkits</strong></td>
-<td>protein extraction, subcellular localization, background construction, structure/network/plot utilities and DEG analysis</td>
+<td><strong>Help</strong></td>
+<td>Workflow guidance and troubleshooting</td>
 </tr>
 </tbody>
 </table>
@@ -906,9 +895,9 @@ Figure&nbsp;1: Schematic representation of ProtVis_dataset and its connected ana
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>dataset <span class="ot">&lt;-</span> <span class="fu">protvis_activate_result</span>(dataset, run_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Optional <code>as_QFeatures()</code> / <code>from_QFeatures()</code> helpers connect ProtVis with the Bioconductor QFeatures ecosystem.</p>
 </section>
-<section id="recommended-dep-is-now-the-default" class="level2">
-<h2 class="anchored" data-anchor-id="recommended-dep-is-now-the-default">Recommended DEP is now the default</h2>
-<p>The current DEP module no longer treats an imputed normalized matrix as the default inferential input. <strong>Recommended DEP</strong> uses the observed Step4 log2 matrix, optional sample median centering, a detection filter, robust trend limma statistics and BH FDR control. It also preserves proteins detected only in one group as a separate presence/absence candidate stream.</p>
+<section id="which-matrix-does-dep-use" class="level2">
+<h2 class="anchored" data-anchor-id="which-matrix-does-dep-use">Which matrix does DEP use?</h2>
+<p>For the bundled reporter project, <strong>Dataset default</strong> runs the five historical limma comparisons. For new experiments, <strong>Show additional analysis tools → DEP workflow → Recommended DEP</strong> uses transformed Step4 data before the dedicated imputation stage, with optional sample median centering, detection filtering, limma and BH correction. Check for earlier replicate filling when interpreting presence or absence.</p>
 </section>
 <section id="choosing-a-workflow" class="level2">
 <h2 class="anchored" data-anchor-id="choosing-a-workflow">Choosing a workflow</h2>

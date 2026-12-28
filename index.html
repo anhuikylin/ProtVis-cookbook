@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="A practical, reproducible user guide for ProtVis proteomics analysis.">
+<meta name="description" content="Follow the ProtVis workflow from raw mass spectra to protein abundance, pathway analysis and biological interpretation.">
 
 <title>ProtVis Cookbook</title>
 <style>
@@ -440,7 +440,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./content/Pre_processing/correct_noise.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Within-group Processing</span></a>
+ <span class="menu-text">Noise correction</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -566,13 +566,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./content/PTM/PTM.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PTM analysis</span></a>
+ <span class="menu-text">Example</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./content/PTM/PSM_Explorer.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PSM Explorer</span></a>
+ <span class="menu-text">Upload files</span></a>
   </div>
 </li>
       </ul>
@@ -705,7 +705,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#start-with-your-data" id="toc-start-with-your-data" class="nav-link active" data-scroll-target="#start-with-your-data">Start with your data</a></li>
+  <li><a href="#from-spectra-to-pathways" id="toc-from-spectra-to-pathways" class="nav-link active" data-scroll-target="#from-spectra-to-pathways">From spectra to pathways</a></li>
+  <li><a href="#choose-a-starting-point" id="toc-choose-a-starting-point" class="nav-link" data-scroll-target="#choose-a-starting-point">Choose a starting point</a></li>
   <li><a href="#protvis-at-a-glance" id="toc-protvis-at-a-glance" class="nav-link" data-scroll-target="#protvis-at-a-glance">ProtVis at a glance</a></li>
   <li><a href="#from-import-to-interpretation" id="toc-from-import-to-interpretation" class="nav-link" data-scroll-target="#from-import-to-interpretation">From import to interpretation</a></li>
   <li><a href="#reproducibility-by-design" id="toc-reproducibility-by-design" class="nav-link" data-scroll-target="#reproducibility-by-design">Reproducibility by design</a></li>
@@ -723,7 +724,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    A practical, reproducible user guide for ProtVis proteomics analysis.
+    Follow the ProtVis workflow from raw mass spectra to protein abundance, pathway analysis and biological interpretation.
   </div>
 </div>
 
@@ -740,11 +741,15 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="start-with-your-data" class="level2 hero">
-<h2 class="anchored" data-anchor-id="start-with-your-data">Start with your data</h2>
+<section id="from-spectra-to-pathways" class="level2 hero">
+<h2 class="anchored" data-anchor-id="from-spectra-to-pathways">From spectra to pathways</h2>
+<p>ProtVis is an R/Shiny app for analyzing and visualizing proteomics data. Its end-to-end workflow helps researchers answer biological questions by linking raw mass spectra to changes in protein abundance and enriched pathways.</p>
 <p><a href="./content/installation.html">Install ProtVis</a> · <a href="./content/data_import/data_import.html#try">Try a built-in example</a> · <a href="./content/reproducibility/publication.html">Reproduce the study</a></p>
 </section>
-<p>This guide follows <strong>ProtVis 0.9.16</strong> (<a href="https://github.com/anhuikylin/ProtVis/tree/ea1a0054b5279f715bb3943d71aefbb3493d0ece">dev · ea1a005</a>) with <strong>ProtVisDatabase 0.1.7</strong> (<a href="https://github.com/anhuikylin/ProtVisDatabase/tree/ca09403a738afe7915cb4553d4f16cdc8fb96c8a">ca09403</a>). These are the current documentation pins, not the manuscript’s historical environment (R 4.5.3, ProtVis 0.9.16, ProtVisDatabase 0.1.4). <a href="./content/installation.html#clean-installation-of-the-development-versions">Install the current versions</a>. Select a figure to enlarge it.</p>
+<p>This guide covers <strong>ProtVis v0.9.16</strong> (<a href="https://github.com/anhuikylin/ProtVis/tree/f8c815550e371d20d8208f46daf7b15b9955b7d1">dev · f8c8155</a>) and <strong>ProtVisDatabase 0.1.7</strong> (<a href="https://github.com/anhuikylin/ProtVisDatabase/tree/ca09403a738afe7915cb4553d4f16cdc8fb96c8a">ca09403</a>). See <a href="./content/installation.html">Installation</a> for the exact revisions and the earlier manuscript environment.</p>
+<section id="choose-a-starting-point" class="level2">
+<h2 class="anchored" data-anchor-id="choose-a-starting-point">Choose a starting point</h2>
+<p>The homepage shows the installed version beside <strong>ProtVis</strong>. Select <strong>New project</strong> to register files or try the B73/Y12 example, <strong>Data input</strong> to map a table, or <strong>Resume project</strong> to open <strong>Project init → Save and restore</strong>. <strong>Open user guide</strong> opens this Cookbook in a new tab.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -763,14 +768,19 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>A saved analysis</td>
-<td><a href="./content/reproducibility/checkpoints.html#explorer">Data summary → Dataset explorer</a> · <a href="./content/introduce.html#recovery">Figure 3</a></td>
+<td><a href="./content/reproducibility/checkpoints.html#explorer">Resume project</a> · <a href="./content/introduce.html#recovery">Figure 3</a></td>
 </tr>
 <tr class="even">
-<td>The three B73/Y12 study files</td>
-<td><a href="./content/reproducibility/publication.html">Publication reproduction in R</a></td>
+<td>The B73/Y12 study</td>
+<td><a href="./content/Project_init/Project_init.html#load-the-manuscript-example">Load the built-in example</a> · <a href="./content/reproducibility/publication.html">Reproduce the figures and tables</a></td>
+</tr>
+<tr class="odd">
+<td>A peptide identification and its MS/MS spectrum</td>
+<td><a href="./content/PTM/PTM.html">PTM → Example</a> · <a href="./content/PTM/PSM_Explorer.html">PTM → Upload files</a></td>
 </tr>
 </tbody>
 </table>
+</section>
 <section id="protvis-at-a-glance" class="level2">
 <h2 class="anchored" data-anchor-id="protvis-at-a-glance">ProtVis at a glance</h2>
 <p>The current workflow has two principal entry routes. <strong>Raw LC-MS data + FASTA</strong> enter through <strong>Search</strong>, where ProtVis provides <strong>Sage</strong> and <strong>FragPipe</strong> backends. Quantitative outputs from mainstream proteomics software or a user-defined matrix enter through source-specific import/parsing. Both routes converge on the same <code>ProtVis_dataset</code> schema v4.</p>
@@ -785,7 +795,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="from-import-to-interpretation">From import to interpretation</h2>
 <ol type="1">
 <li>Open <a href="./content/reproducibility/Project_Dashboard.html">Project Dashboard</a>. Check sample IDs, group assignments and missing values before <a href="./content/Pre_processing/Pre_processing.html">preprocessing</a>.</li>
-<li>Use <a href="./content/Downstream_analysis/Overview.html">Data summary → Overview</a> to examine sample agreement and variation. Use <a href="./content/Downstream_analysis/Overview.html#protein-counts-and-cumulative-abundance">Protein abundance</a> for identification counts and matrix-based curves, or the Overview MS1 source for Figure 4D.</li>
+<li>Use <a href="./content/Downstream_analysis/Overview.html">Data summary → Overview</a> to examine sample agreement and variation. Use <a href="./content/Downstream_analysis/Overview.html#protein-counts-and-cumulative-abundance">Protein abundance</a> for identification counts and matrix-based curves, or <strong>Overview → Cumulative protein abundance → Automatic → Run Cumulative Abundance</strong> for Figure 4D in the bundled study.</li>
 <li>Define a contrast in <a href="./content/Downstream_analysis/DEP_analysis.html">DEP analysis</a>. For a selected protein list use <a href="./content/Downstream_analysis/Enrichment_analysis.html">enrichment analysis</a>. For a ranked comparison see <a href="./content/Downstream_analysis/GSEA.html">GSEA</a>.</li>
 <li>In <strong>Toolkits → Results &amp; candidates</strong>, select a run and source table. Save candidate IDs, open the first ID in Protein Workbench or send a numeric selection to <a href="./content/Multi_omics_data/Multi_omics_data.html">Multi-omics</a>.</li>
 </ol>
@@ -795,11 +805,11 @@ ul.task-list li input[type="checkbox"] {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>Recommended DEP does not depend on imputed values
+<span class="screen-reader-only">Important</span>Recommended DEP uses the matrix before the imputation stage
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The current Recommended DEP workflow intentionally uses the observed Step4 log2 matrix before KNN/RF imputation, applies optional sample median centering and detection filtering, and keeps presence/absence candidates as a separate evidence stream. Imputation remains useful for visualization and analyses that explicitly require a complete matrix.</p>
+<p>In the detailed DEP workflow, <strong>Recommended DEP</strong> uses the Step4 log2 matrix before kNN or RF imputation. Earlier replicate correction may already have filled some entries. Check the original detection mask for presence/absence questions. The bundled study uses the historical normalized matrix when you choose <strong>Dataset default</strong>. Imputation remains useful for visualization and analyses that explicitly require a complete matrix.</p>
 </div>
 </div>
 </section>

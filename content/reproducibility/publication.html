@@ -473,7 +473,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/Pre_processing/correct_noise.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Within-group Processing</span></a>
+ <span class="menu-text">Noise correction</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -599,13 +599,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/PTM/PTM.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PTM analysis</span></a>
+ <span class="menu-text">Example</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../content/PTM/PSM_Explorer.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">PSM Explorer</span></a>
+ <span class="menu-text">Upload files</span></a>
   </div>
 </li>
       </ul>
@@ -808,11 +808,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="run-the-study-from-the-gui" class="level2">
 <h2 class="anchored" data-anchor-id="run-the-study-from-the-gui">Run the study from the GUI</h2>
 <ol type="1">
-<li>In <strong>Project init → New project</strong>, load <code>Maxquant_Export.xlsx</code>, review the 30-sample preview, then initialize the project.</li>
-<li>Run the ordinary preprocessing stages in order, keeping the bundled study defaults.</li>
-<li>See <a href="../../content/Downstream_analysis/Overview.html#protein-counts-and-cumulative-abundance">Overview &amp; QC</a> for Figure 4C, the separate six-channel MS1 source for 4D, and direct UMAP/correlation plots.</li>
-<li>Use <strong>Downstream analysis → DEP analysis</strong>, with <strong>Dataset default</strong> for the integrated archived limma comparisons. Check five matched stages.</li>
-<li>Use <strong>GSEA analysis</strong> and the <a href="../../content/Downstream_analysis/GSEA.html#six-manuscript-combinations-and-custom-pathways">six study combinations</a> after the appropriate DEP fits. Export individual tables and plots, preserving the run settings.</li>
+<li>In <strong>Project init → New project</strong>, choose <strong>MaxQuant — Maxquant_Export.xlsx</strong> and click <strong>Load selected built-in example</strong>. Confirm 30 samples and 12,300 input rows. The loader activates the study.</li>
+<li>In <strong>Pre-processing</strong>, use the main <strong>Run</strong> button on each page in order. <a href="../../content/Pre_processing/correct_noise.html">Noise correction</a> → Data Transformation → Data Imputation → Data Normalization. Inspect <strong>Results</strong> after each run. Keep the study defaults and run each stage once.</li>
+<li>Open <strong>Data summary → Overview</strong>. Run <strong>PCA, UMAP and correlation</strong> for the tissue subsets and sample plots. For Figure 4C open <strong>Protein abundance</strong>. For <a href="../../content/Downstream_analysis/Overview.html#protein-counts-and-cumulative-abundance">Figure 4D</a>, return to <strong>Overview → Cumulative protein abundance</strong>, leave <strong>Automatic</strong> selected and click <strong>Run Cumulative Abundance</strong>.</li>
+<li>In <a href="../../content/Downstream_analysis/DEP_analysis.html">DEP analysis</a>, keep <strong>Dataset default</strong> and click <strong>Run Differential analysis</strong>. Check the five B73 minus Y12 comparisons before continuing. The separate <strong>Recommended DEP</strong> mode uses a different matrix.</li>
+<li>In <strong>Enrichment analysis</strong>, click <strong>Run KEGG enrichment</strong> for the study background. In <strong>GSEA analysis</strong>, keep the bundled sets and 50,000 permutations, then click <strong>Run GSEA</strong>. Inspect the two shoot stages and three gene sets. See <a href="../../content/Downstream_analysis/GSEA.html#six-manuscript-combinations-and-custom-pathways">six combinations and custom pathways</a> for the additional plotting controls.</li>
+<li>Download tables and figures from each result panel or use <strong>Toolkits → Release data</strong> for a combined export. Record the package commits and parameters with the outputs.</li>
 </ol>
 </section>
 <section id="run-the-same-profile-in-r" class="level2">
@@ -844,7 +845,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Missing observations.</strong> The study profile median-centers each sample in the rounded S5 matrix. It adds five plus the absolute minimum of each centered protein profile and assigns 1 to positions missing in S4. The common shift cancels when both groups have complete measurements. When one group is missing, the contrast depends on the assigned baseline and cannot establish a measured abundance ratio. Genotype and labeling chemistry are confounded.</p>
 <p><strong>Differential abundance.</strong> S8 retains the native limma B statistic and reports the study-specific prior separately as <code>B_fixed_prior</code>. Classification uses adjusted P and logFC.</p>
 <p><strong>GSEA.</strong> This profile ranks proteins by B73 − Y12 log₂ fold change. Each test resets the PCG64 stream to seed 42. NES uses the magnitude of the mean same-sign null score. The historical nominal P value is <code>(tail_count + 1) / (permutations + 1)</code>, where the tail is chosen from the observed score. It is unadjusted for multiple testing. No direction was prespecified; this observed-tail calculation can overstate significance and is not a two-sided test. Use it for historical reproduction rather than new inferential claims. Setting <code>permutations = 0L</code> skips null estimation.</p>
-<p>The two module lists preserve study membership and cannot independently validate the original annotation. See <a href="../../content/Downstream_analysis/GSEA.html">GSEA analysis</a> for the separate Root_VE example and <a href="https://github.com/anhuikylin/ProtVis/tree/ea1a0054b5279f715bb3943d71aefbb3493d0ece/dev/publication">the source and reference checks</a> for the test procedure.</p>
+<p>The two module lists preserve study membership and cannot independently validate the original annotation. See <a href="../../content/Downstream_analysis/GSEA.html">GSEA analysis</a> for the separate Root_VE example and <a href="https://github.com/anhuikylin/ProtVis/tree/f8c815550e371d20d8208f46daf7b15b9955b7d1/dev/publication">the source and reference checks</a> for the test procedure.</p>
 
 
 </section>
