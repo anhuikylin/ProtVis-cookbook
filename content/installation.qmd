@@ -5,7 +5,7 @@ description: "Install ProtVis 0.9.16 from the active development repository and 
 
 ## Recommended environment
 
-ProtVis is an R package with a Shiny interface and headless backend. Use a recent R installation and a writable package library. On Windows, Rtools may be required when a dependency must be compiled from source.
+ProtVis requires R 4.1.0 or later. Use a recent R release and a writable package library. On Windows, install the matching Rtools if a dependency must be compiled from source.
 
 ::: {.callout-note}
 This cookbook follows **ProtVis 0.9.16** from **`anhuikylin/ProtVis@dev`**. The `dev` branch changes continuously, so record the installed package version and preferably the commit used for a final analysis.
@@ -56,14 +56,14 @@ For the exact current Cookbook baseline, pin both packages instead of mixing his
 
 ```r
 remotes::install_github("anhuikylin/ProtVisDatabase@ca09403a738afe7915cb4553d4f16cdc8fb96c8a", upgrade = "never")
-remotes::install_github("anhuikylin/ProtVis@ea1a0054b5279f715bb3943d71aefbb3493d0ece", upgrade = "never")
+remotes::install_github("anhuikylin/ProtVis@f8c815550e371d20d8208f46daf7b15b9955b7d1", upgrade = "never")
 stopifnot(
   as.character(packageVersion("ProtVis")) == "0.9.16",
   packageVersion("ProtVisDatabase") >= "0.1.7"
 )
 ```
 
-Restart R after updating both packages. The app's package version remains 0.9.16 across these development commits; record the RemoteSha to distinguish revisions.
+Restart R after updating. The label beside **ProtVis** shows the installed package version. Different development commits can share v0.9.16, so use `RemoteSha` above to identify the revision.
 
 ## Updating an existing installation
 
@@ -135,7 +135,7 @@ or:
 ProtVis::run_ProtVis()
 ```
 
-After launch, open **Project init → Data input** to [test a built-in example](data_import/data_import.qmd#try). **Project Dashboard** is in **Data summary**. Selecting Raw in **Project init** reveals **Search**.
+On the homepage, choose **New project** for the [B73/Y12 example](Project_init/Project_init.qmd#load-the-manuscript-example), **Data input** for [mapped examples](data_import/data_import.qmd#try), or **Resume project** to reopen a checkpoint. Selecting **Raw** in Project init reveals **Search**. Find **Project Dashboard** under **Data summary**.
 
 ## Headless check
 

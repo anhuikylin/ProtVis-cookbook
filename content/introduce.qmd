@@ -5,27 +5,27 @@ description: "How the current ProtVis 0.9.16 workflow is organized around search
 
 ## What is ProtVis?
 
-**ProtVis** is an interactive R/Shiny platform for proteomics and metaproteomics processing, statistical analysis, biological interpretation and scientific visualization. The current application uses `ProtVis_dataset` schema v4 as its canonical project state, so quantitative data, sample/protein metadata, annotations, search evidence, analysis runs, artifacts and provenance remain connected.
+ProtVis is an R/Shiny app for analyzing and visualizing proteomics data. Its end-to-end workflow helps researchers answer biological questions by linking raw mass spectra to changes in protein abundance and enriched pathways.
+
+The same `ProtVis_dataset` keeps protein assignments, sample metadata, intermediate matrices and processing settings together. Inspect a result, return to a checkpoint or extend an analysis without rebuilding the project.
 
 ProtVis supports both GUI-driven exploration and scripted/headless execution. The Shiny app and CLI share the same import, search, processing, checkpoint, provenance and export backends.
 
 ## Current navigation
 
-The top-level application now contains:
+Choose **New project**, **Data input** or **Resume project** on the homepage to open the corresponding tab under **Project init**.
 
 | Area | Purpose |
 |---|---|
 | **Project init** | register working directory, metadata, quantitative input or Raw/LC-MS + FASTA context |
 | **Search** | Raw-project database search with **Sage** or **FragPipe** |
-| **Project** | Data input, Publication reproduction, Pipeline and export, Dataset explorer, Results & candidates, Project Dashboard |
-| **Data summary** | Overview, Protein counts & cumulative abundance |
-| **Pre-processing** | MaxQuant preparation when applicable, noise correction, transformation, imputation and normalization |
-| **Downstream analysis** | DEP, enrichment, GSEA and Pathview |
+| **Pre-processing** | MaxQuant Output Preparation when applicable, [Noise correction](Pre_processing/correct_noise.qmd), Data Transformation, Data Imputation and Data Normalization |
+| **Data summary** | Project Dashboard, Dataset explorer, Overview and Protein abundance |
+| **Downstream analysis** | DEP analysis, Enrichment analysis, GSEA analysis, Correlation network and Pathview |
 | **Multi-omics** | expression profile, WGCNA, metaproteomics, nine quadrant, co-enrichment and Venn |
-| **PTM** | modification-centric analysis |
-| **PSM Explorer** | Protein → Peptide → PSM → MS/MS evidence inspection |
-| **Toolkits → Release data** | convert working-stage `.rda` content to shareable tables |
-| **Toolkits** | protein extraction, subcellular localization, background construction, structure/network/plot utilities and DEG analysis |
+| **PTM** | Inspect peptide–spectrum matches in [Example](PTM/PTM.qmd) or [Upload files](PTM/PSM_Explorer.qmd) |
+| **Toolkits** | Results & candidates, Protein Workbench, protein and transcriptome utilities, and Release data |
+| **Help** | Workflow guidance and troubleshooting |
 
 Search remains source-aware: it is shown for the **Raw** route. MaxQuant Output Preparation remains MaxQuant-specific.
 
@@ -77,9 +77,9 @@ dataset <- protvis_activate_result(dataset, run_id)
 
 Optional `as_QFeatures()` / `from_QFeatures()` helpers connect ProtVis with the Bioconductor QFeatures ecosystem.
 
-## Recommended DEP is now the default
+## Which matrix does DEP use?
 
-The current DEP module no longer treats an imputed normalized matrix as the default inferential input. **Recommended DEP** uses the observed Step4 log2 matrix, optional sample median centering, a detection filter, robust trend limma statistics and BH FDR control. It also preserves proteins detected only in one group as a separate presence/absence candidate stream.
+For the bundled reporter project, **Dataset default** runs the five historical limma comparisons. For new experiments, **Show additional analysis tools → DEP workflow → Recommended DEP** uses transformed Step4 data before the dedicated imputation stage, with optional sample median centering, detection filtering, limma and BH correction. Check for earlier replicate filling when interpreting presence or absence.
 
 ## Choosing a workflow
 

@@ -1,15 +1,19 @@
 ---
-title: "Within-group Processing"
+title: "Noise correction"
 description: "Select the original replicate rule or detection filtering with optional within-group mean imputation."
 ---
 
 ## Purpose and prerequisites
 
-**Within-group Processing** replaces the former **Correct Noise** interface name. It processes a protein-by-sample intensity matrix after import, MaxQuant preparation, Sage or FragPipe search. It does not subtract spectral background or estimate instrument noise. Load a completed quantitative matrix; an unfinished search-staging project is insufficient.
+Open **Pre-processing → Noise correction** after importing a protein matrix or completing a database search. This stage filters missing or insufficiently supported measurements. It does not subtract instrument background.
 
-This chapter describes the ProtVis `dev` implementation checked on 11 October 2026. Method names in older screenshots may differ.
+For the bundled B73/Y12 project, click **Run Noise correction** and open **Results · Noise correction** to inspect or download the corrected intensities. Continue to **Data Transformation**. Older notices and the detailed preview may still call this step **Within-group Processing**.
 
-1. Open **Within-group Processing** and click **Load data**.
+For other datasets, **Maximum missing fraction** controls the missingness filter when that method is active. At 0.5 a row with exactly half of its values missing passes. The study preset uses replicate correction instead.
+
+## Additional analysis tools
+
+1. Enable **Show additional analysis tools** and click **Load data**.
 2. Inspect **Sample info** and **Expression Matrix**. Confirm that each column is the intended sample.
 3. Use **Rename Columns** to map source names to sample IDs when required.
 4. Select **Processing method**, then click **Run Processing**.
@@ -53,7 +57,7 @@ With the checkbox selected, only eligible groups are filled, using the actual nu
 
 | Goal | Choice | Reason |
 |---|---|---|
-| Reproduce the archived study | Existing method | Preserve its exact rules |
+| Reproduce the bundled study | Main **Run Noise correction** button | Keep the study settings and sample order |
 | Filter insufficiently supported groups while preserving missingness | Replicate filtering, checkbox off | Separate filtering from filling |
 | Explore a complete group with one sporadic missing repeat | Replicate filtering, checkbox on | Explicit local mean replacement |
 | Investigate group-specific presence/absence | Preserve the original matrix and detection evidence | Masking and filling change detection patterns |
@@ -70,4 +74,4 @@ Compatibility filenames remain `Step2_remove_unreliable_peptide.rda` and `Step3_
 
 ## Implementation reference
 
-[ProtVis within-group module](https://github.com/anhuikylin/ProtVis/blob/dev/R/correct_noise.R).
+[Main stage and study settings](https://github.com/anhuikylin/ProtVis/blob/dev/R/integrated_analysis.R) · [Detailed replicate rules](https://github.com/anhuikylin/ProtVis/blob/dev/R/correct_noise.R)

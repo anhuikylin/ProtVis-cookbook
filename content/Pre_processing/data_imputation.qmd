@@ -35,11 +35,11 @@ ProtVis calls `set.seed()` before imputation. Preserve this value in Methods whe
 
 ![Earlier Data Imputation interface in ProtVis. The current 0.9.16 app keeps the same load/visualize/run workflow but replaces the old q/MinProb area with an explicit Random seed and removes Zero from the method list.](../../images/screenshots/PixPin_2026-09-13_18-22-01.png){#fig-data-imputation-gui fig-alt="ProtVis Data Imputation screenshot showing load, missingness visualization, method selection and input/output panels. Current interface now has Random seed and no q-for-MinProb control." width="100%" fig-align="center"}
 
-1. **Load data** from the active Step4/project state.
+1. Under **Show additional analysis tools**, click **Load data** after Data Transformation.
 2. **Visualize missing values** before filling anything.
 3. Select the method and confirm the random seed.
 4. Click **Run imputation**.
-5. Compare original versus imputed tables/visualizations.
+5. In **Visualize missing values**, compare **Original Data** and **Imputed Data** with their adjacent plots. Scroll wide matrices inside the panels. Use **Download** for the original and imputed plots.
 
 ProtVis warns when rows contain more than 50% missing values because similarity-based kNN estimates can become unstable.
 
@@ -79,7 +79,7 @@ Missingness scattered across samples and consistent with a MAR mechanism can mot
 3. Select a method. The GUI starts with kNN; this is an interface default, not a universal recommendation.
 4. Set **Random seed** (default 12345), then **Run imputation**.
 5. Compare original and imputed matrices/distributions; inspect whether observed values stayed unchanged.
-6. Use the module's export/save action to commit the result to `ProtVis_dataset` and create Step5. **Processing report** is generated for that saved run.
+6. Confirm that Step5 was saved and check **Processing report**. Downloading a plot is optional.
 7. Inspect missing values remaining, filled counts per sample and shifts in sample medians before continuing.
 
 The engine input removes entirely missing rows/columns, so a filled matrix need not have the same dimensions as the original input. This removal should not be mistaken for successful recovery of entirely absent proteins. High missingness can trigger a kNN warning.

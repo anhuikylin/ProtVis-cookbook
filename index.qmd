@@ -1,22 +1,29 @@
 ---
 title: "ProtVis Cookbook"
-description: "A practical, reproducible user guide for ProtVis proteomics analysis."
+description: "Follow the ProtVis workflow from raw mass spectra to protein abundance, pathway analysis and biological interpretation."
 ---
 
 ::: {.hero}
-## Start with your data
+## From spectra to pathways
+
+ProtVis is an R/Shiny app for analyzing and visualizing proteomics data. Its end-to-end workflow helps researchers answer biological questions by linking raw mass spectra to changes in protein abundance and enriched pathways.
 
 [Install ProtVis](content/installation.qmd) · [Try a built-in example](content/data_import/data_import.qmd#try) · [Reproduce the study](content/reproducibility/publication.qmd)
 :::
 
-This guide follows **ProtVis 0.9.16** ([dev · ea1a005](https://github.com/anhuikylin/ProtVis/tree/ea1a0054b5279f715bb3943d71aefbb3493d0ece)) with **ProtVisDatabase 0.1.7** ([ca09403](https://github.com/anhuikylin/ProtVisDatabase/tree/ca09403a738afe7915cb4553d4f16cdc8fb96c8a)). These are the current documentation pins, not the manuscript's historical environment (R 4.5.3, ProtVis 0.9.16, ProtVisDatabase 0.1.4). [Install the current versions](content/installation.qmd#clean-installation-of-the-development-versions). Select a figure to enlarge it.
+This guide covers **ProtVis v0.9.16** ([dev · f8c8155](https://github.com/anhuikylin/ProtVis/tree/f8c815550e371d20d8208f46daf7b15b9955b7d1)) and **ProtVisDatabase 0.1.7** ([ca09403](https://github.com/anhuikylin/ProtVisDatabase/tree/ca09403a738afe7915cb4553d4f16cdc8fb96c8a)). See [Installation](content/installation.qmd) for the exact revisions and the earlier manuscript environment.
+
+## Choose a starting point
+
+The homepage shows the installed version beside **ProtVis**. Select **New project** to register files or try the B73/Y12 example, **Data input** to map a table, or **Resume project** to open **Project init → Save and restore**. **Open user guide** opens this Cookbook in a new tab.
 
 | What you have | Where to start |
 |---|---|
 | Instrument files or mzML and FASTA | [Project init](content/Project_init/Project_init.qmd), then [Sage](content/data_import/raw_sage_search.qmd) or [FragPipe](content/data_import/fragpipe_search.qmd) |
 | A software export or a quantitative matrix | [Project init → Data input](content/data_import/data_import.qmd#upload) · [Figure 2](content/introduce.qmd#inputs) |
-| A saved analysis | [Data summary → Dataset explorer](content/reproducibility/checkpoints.qmd#explorer) · [Figure 3](content/introduce.qmd#recovery) |
-| The three B73/Y12 study files | [Publication reproduction in R](content/reproducibility/publication.qmd) |
+| A saved analysis | [Resume project](content/reproducibility/checkpoints.qmd#explorer) · [Figure 3](content/introduce.qmd#recovery) |
+| The B73/Y12 study | [Load the built-in example](content/Project_init/Project_init.qmd#load-the-manuscript-example) · [Reproduce the figures and tables](content/reproducibility/publication.qmd) |
+| A peptide identification and its MS/MS spectrum | [PTM → Example](content/PTM/PTM.qmd) · [PTM → Upload files](content/PTM/PSM_Explorer.qmd) |
 
 ## ProtVis at a glance
 
@@ -27,13 +34,13 @@ The current workflow has two principal entry routes. **Raw LC-MS data + FASTA** 
 ## From import to interpretation
 
 1. Open [Project Dashboard](content/reproducibility/Project_Dashboard.qmd). Check sample IDs, group assignments and missing values before [preprocessing](content/Pre_processing/Pre_processing.qmd).
-2. Use [Data summary → Overview](content/Downstream_analysis/Overview.qmd) to examine sample agreement and variation. Use [Protein abundance](content/Downstream_analysis/Overview.qmd#protein-counts-and-cumulative-abundance) for identification counts and matrix-based curves, or the Overview MS1 source for Figure 4D.
+2. Use [Data summary → Overview](content/Downstream_analysis/Overview.qmd) to examine sample agreement and variation. Use [Protein abundance](content/Downstream_analysis/Overview.qmd#protein-counts-and-cumulative-abundance) for identification counts and matrix-based curves, or **Overview → Cumulative protein abundance → Automatic → Run Cumulative Abundance** for Figure 4D in the bundled study.
 3. Define a contrast in [DEP analysis](content/Downstream_analysis/DEP_analysis.qmd). For a selected protein list use [enrichment analysis](content/Downstream_analysis/Enrichment_analysis.qmd). For a ranked comparison see [GSEA](content/Downstream_analysis/GSEA.qmd).
 4. In **Toolkits → Results & candidates**, select a run and source table. Save candidate IDs, open the first ID in Protein Workbench or send a numeric selection to [Multi-omics](content/Multi_omics_data/Multi_omics_data.qmd).
 
 ::: {.callout-important}
-## Recommended DEP does not depend on imputed values
-The current Recommended DEP workflow intentionally uses the observed Step4 log2 matrix before KNN/RF imputation, applies optional sample median centering and detection filtering, and keeps presence/absence candidates as a separate evidence stream. Imputation remains useful for visualization and analyses that explicitly require a complete matrix.
+## Recommended DEP uses the matrix before the imputation stage
+In the detailed DEP workflow, **Recommended DEP** uses the Step4 log2 matrix before kNN or RF imputation. Earlier replicate correction may already have filled some entries. Check the original detection mask for presence/absence questions. The bundled study uses the historical normalized matrix when you choose **Dataset default**. Imputation remains useful for visualization and analyses that explicitly require a complete matrix.
 :::
 
 ## Reproducibility by design

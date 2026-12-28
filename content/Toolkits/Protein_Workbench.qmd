@@ -65,7 +65,7 @@ Approximate molecular weight and pI are calculated from the supplied amino-acid 
 
 The **Annotations** tab exposes UniProt sequence features such as regions, active/binding sites, variants and processing features. **PTM & sites** filters PTM-related/site-level annotations, including phospho-, acetyl-, methyl-, ubiquitin-, glyco-, lipid- and related records when those features are present in UniProt.
 
-Absence of a PTM annotation in UniProt does not demonstrate absence of the modification experimentally. Use [PTM analysis](../PTM/PTM.qmd) and [PSM Explorer](../PTM/PSM_Explorer.qmd) when spectrum-level evidence is required.
+Absence of a PTM annotation in UniProt does not demonstrate absence of the modification experimentally. Use [PTM → Example](../PTM/PTM.qmd) or [PTM → Upload files](../PTM/PSM_Explorer.qmd) when spectrum-level evidence is required.
 
 ## Domains
 

@@ -1,46 +1,49 @@
 ---
-title: "PTM analysis"
-description: "Explore modification-oriented summaries and validate a published phosphopeptide spectrum benchmark inside the PTM workspace."
+title: "PTM examples"
+description: "Inspect a peptide–spectrum match in four built-in PTM examples and export the supporting fragment evidence."
 ---
 
-## Current PTM workspace
+## Choose the source
 
-The PTM page now contains two tabs:
+Open **PTM** in the top navigation. **Example** opens the built-in spectra. [Upload files](PSM_Explorer.qmd) accepts your own identifications and spectra. Each tab keeps its own selection, results and display settings while you switch between them.
 
-- **PTM data overview** — upload a CSV/XLSX PTM table, choose peptide/modification settings and generate a summary plot;
-- **PTM spectrum** — use the validated Vac14/PXD001057 phosphopeptide spectrum workflow.
+## Run an example
 
-## PTM data overview
+1. Under **Example → PTM type**, choose a row from the table below. Read the source note before loading the data.
+2. Click **LOAD PSMs**. For the first phosphorylation run, allow time for the public PRIDE files to download. A PSM is a peptide–spectrum match.
+3. Check the selected **Peptide / PSM**. You can search by peptide or spectrum identifier. Selecting a new match updates the plot.
+4. Review **Fragment tolerance (Da)**. To change the tolerance, enter a value and click **VISUALIZE**. The defaults below apply to these examples.
+5. Inspect the fragment assignments and [export the evidence](#results).
 
-Upload a PTM table (`.csv` or `.xlsx`), then configure:
+| PTM type | Example | Default tolerance (Da) |
+|---|---|---:|
+| Phosphorylation | Arabidopsis Vac14, Ser3, PXD001057 | 0.5 |
+| Lysine acetylation (Kac) | Maize PeptideAtlas consensus spectrum | 0.05 |
+| Plant N-glycosylation (HexNAc / ETD) | Arabidopsis Asn117, ETD spectrum | 0.6 |
+| Plant arginine dimethylation | Arabidopsis AGO1, Arg62 | 0.02 |
 
-- optional ion additions/removals;
-- peptide selection;
-- modification type: **Phosphorylation, Ubiquitination, Acetylation, Methylation, Glycosylation**;
-- b/y ion presentation colors.
+## Check the Vac14 match {#ptm-spectrum-vac14-benchmark}
 
-Click **VISUALIZE PTM**. The current overview plot summarizes observed numeric/non-empty values by uploaded column and records the uploaded table plus plot configuration as a project run when an active `ProtVis_dataset` exists.
+For **Phosphorylation**, look for `AT[pS]GVPFSQYK` from Vac14 (`AT2G01690.1`), charge 2+, in run `E1R2_SCX5_soluble` from [PXD001057](https://www.ebi.ac.uk/pride/archive/projects/PXD001057). Confirm the modified residue and inspect the observed fragments flanking Ser3. The theoretical spectrum includes neutral-loss candidates.
 
-Treat this view as a data overview rather than a site-localization statistical model.
+## Read and export the evidence {#results}
 
-## PTM spectrum: Vac14 benchmark
+Both tabs display the same six views.
 
-The built-in spectrum workflow validates a published Arabidopsis phosphopeptide from **PXD001057**:
+| View | What to check |
+|---|---|
+| Annotated spectrum | Observed peaks, fragment labels and ion colors |
+| Validation summary | Protein and peptide, spectrum mapping, precursor mass, charge and tolerance |
+| Matched ions | Which theoretical fragments match observed peaks |
+| Ion coverage | Which backbone cleavages have supporting evidence |
+| Theoretical table | Predicted fragments for the modified sequence |
+| Selected PSM | Original identification fields available for this match |
 
-- protein `AT2G01690.1 (Vac14)`;
-- modified peptide `AT[pS]GVPFSQYK`;
-- phosphosite Ser3;
-- precursor charge 2+;
-- run `E1R2_SCX5_soluble`.
+Save **PDF** or **PNG** for the figure. Use **MATCHED IONS CSV** and **THEORETICAL TABLE CSV** for the numerical evidence. Record the run, spectrum identifier, fragmentation mode and mass tolerance with the files.
 
-ProtVis can obtain/cache the matching public mzIdentML + MGF evidence, calculate PTM-aware theoretical b/y fragments including relevant neutral losses, match observed peaks and render the evidence table/spectrum.
-
-For general uploaded PSM inspection, use the dedicated [PSM Explorer](PSM_Explorer.qmd).
-
-## Biological interpretation
-
-A PTM abundance change can reflect modification occupancy, total-protein abundance, or both. Compare site/peptide evidence with protein-level abundance when possible.
-
-::: {.callout-warning}
-Do not claim a unique modification site when the underlying search result does not localize the site confidently. Preserve the modified sequence, spectrum ID, precursor information and fragment evidence with the figure.
+::: {.callout-note}
+## What the spectrum supports
+A peptide match alone does not establish a unique modification site or a change across biological replicates. The HexNAc example shows a remnant, which cannot identify the intact glycan. A dimethyl mass shift alone cannot distinguish symmetric from asymmetric dimethylation.
 :::
+
+[Inspect your own files](PSM_Explorer.qmd)

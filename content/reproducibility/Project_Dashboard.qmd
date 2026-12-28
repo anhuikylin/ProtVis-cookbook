@@ -17,6 +17,8 @@ A staging Raw project can legitimately have zero proteins before database search
 
 ## Workflow state
 
+The workflow list and **Missing values by sample** plot appear side by side on wide screens and stack on narrow screens. Check the active stage before interpreting the bars. A complete matrix after imputation can hide the original missingness. The workflow label **Within-group Processing / QC filter** corresponds to **Pre-processing → Noise correction**.
+
 The workflow card and tables use the schema-v4 dependency graph. Nodes can be complete, failed or invalidated. When an upstream step is re-run, downstream results that depend on the previous upstream state can be marked invalid instead of being presented as current.
 
 A result can therefore remain in immutable history while no longer being valid for the currently activated data state.

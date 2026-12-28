@@ -5,36 +5,35 @@ description: "Apply source-aware intensity transformations while preserving the 
 
 ## Current methods
 
-The current transformation selector is grouped into:
+For the bundled study choose **Run Transformation** on the main panel. For detailed settings, enable **Show additional analysis tools**. The method selector has two groups.
 
-**Recommended**
+**Transformation**
 
-- **Auto (source recommended)**
-- **MaxQuant: log2(x × 1e7)**
-- **log2**
-- **None**
-- **log10**
+- **log2 transformation** (source default)
+- **Scaled log2 transformation (×10^7)**
+- **log2 transformation (direct)**
+- **No transformation**
+- **log10 transformation**
 
-**Advanced**
+**Scaling**
 
-- **Z-Score**
+- **Z-score standardization**
 - **Scale only**
 - **Center only**
-- **Scale + center**
+- **Scale and center**
 
-For MaxQuant, Auto reproduces the archived preprocessing transform `log2(intensity × 1e7)` and requires positive observed intensities. For other sources, Auto resolves to the source-specific preset.
 
 ## GUI workflow
 
 ![Data Transformation in ProtVis. The page compares the input matrix/distribution with the transformed matrix/distribution.](../../images/screenshots/PixPin_2026-09-13_18-20-14.png){#fig-data-transformation-gui fig-alt="ProtVis Data Transformation page with Load data, transformation selection, Run transformation, input/output tables and boxplots." width="100%" fig-align="center"}
 
 1. Click **Load data** and verify the protein/sample matrix.
-2. Select **Auto** or an explicit method.
+2. Choose **log2 transformation** for the source default or select an explicit method.
 3. Click **Run transformation**.
 4. Compare original and transformed distributions. The **Original Data** and **Transformed Data** tables scroll within their own panels; use horizontal scrolling for additional samples and vertical scrolling to inspect additional rows. The layout does not change the transformation or matrix.
 5. Export the diagnostic PDFs when they are part of the analysis record.
 
-The screenshot predates the newer source-aware Auto/MaxQuant choices, so use the **current control labels in the running app** rather than copying the screenshot's selected method.
+The screenshot shows an earlier interface. Use the labels above for this version.
 
 ## Choosing the scale
 

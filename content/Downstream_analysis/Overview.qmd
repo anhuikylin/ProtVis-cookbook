@@ -46,9 +46,16 @@ The CV panel summarizes protein-level variation across the current normalized da
 
 ## Protein counts and cumulative abundance
 
-**Data summary → Protein abundance** has separate **Protein counts** (Figure 4C) and **Cumulative abundance** tabs. For counts, choose **Before imputation** after within-group processing, set **Count by** to group and confirm the detection threshold and identification evidence. In the study preset, the corrected matrix preserves detected proteins; for other data use the detection rule appropriate to the experiment. Export **Count table**, **Per-sample counts** and the PDF. For general abundance curves, rank a genuinely linear intensity matrix or unshifted log2 data with an explicitly known scale. Centered/row-shifted normalized values cannot recover original abundance shares.
+**Data summary → Protein abundance** has separate **Protein counts** (Figure 4C) and **Cumulative abundance** tabs. For counts, choose **Before imputation** after Noise correction, set **Count by** to group and confirm the detection threshold and identification evidence. In the study preset, the corrected matrix preserves detected proteins; for other data use the detection rule appropriate to the experiment. Export **Count table**, **Per-sample counts** and the PDF. For general abundance curves, rank a genuinely linear intensity matrix or unshifted log2 data with an explicitly known scale. Centered/row-shifted normalized values cannot recover original abundance shares.
 
-**For Figure 4D specifically**, open **Data summary → Overview → Show additional analysis tools → Cumulative protein abundance**. In **Data source**, choose **B73/Y12 precursor MS1 intensity (Figure 4D)**; **Automatic** also selects this source for the bundled manuscript reporter project. This uses ProtVisDatabase 0.1.7's checksum-verified six-channel MS1 data, not Step6 or the general Protein abundance matrix. B73 curves are orange solid, Y12 curves blue dashed. Each channel is ranked independently after excluding non-positive intensities. The six channels have 9,498 / 9,859 / 9,872 / 6,644 / 9,613 / 9,321 ranked protein groups, respectively. These six distinct curves are not 30 independent reporter-sample measurements.
+### Figure 4D from precursor MS1 intensities
+
+1. Load the [bundled reporter study](../Project_init/Project_init.qmd#load-the-manuscript-example). Open **Data summary → Overview** and enable **Show additional analysis tools**. Click **LOAD DATA** if needed.
+2. Expand **Cumulative protein abundance**. Keep **Data source → Automatic**. For this study, Automatic reads the six precursor MS1 channels from ProtVisDatabase 0.1.7. There is no separate Figure 4D option in this selector.
+3. Click **Run Cumulative Abundance**. The panel starts without a plot. Run it again after changing the dataset, source or curve mode.
+4. Check for three orange solid B73 curves and three blue dashed Y12 curves. Ranking positive intensities independently yields 9,498, 9,859 and 9,872 protein groups for B73 and 6,644, 9,613 and 9,321 for Y12.
+
+The six MS1 channels represent six runs. The 30 reporter samples and the Step6 normalized matrix measure different quantities.
 
 Use **Active expression matrix** for general datasets (accession mean or sample modes). If the paper intensity file is missing or changed, update ProtVisDatabase; the paper route does not silently substitute a normalized matrix. The separate **Figure 4D reference · PDF coordinates** option in Protein abundance is a legacy audit tool, not the current source-data reproduction.
 

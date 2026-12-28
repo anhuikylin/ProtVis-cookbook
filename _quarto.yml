@@ -66,7 +66,7 @@ website:
           - href: content/Pre_processing/Pre_processing.qmd
             text: Workflow overview
           - href: content/Pre_processing/correct_noise.qmd
-            text: Within-group Processing
+            text: Noise correction
           - href: content/Pre_processing/data_transformed.qmd
             text: Data transformation
           - href: content/Pre_processing/data_imputation.qmd
@@ -106,9 +106,9 @@ website:
       - section: "PTM"
         contents:
           - href: content/PTM/PTM.qmd
-            text: PTM analysis
+            text: Example
           - href: content/PTM/PSM_Explorer.qmd
-            text: PSM Explorer
+            text: Upload files
       - section: "Toolkits"
         contents:
           - href: content/Toolkits/Toolkits.qmd

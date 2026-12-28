@@ -1,62 +1,42 @@
 ---
-title: "PSM Explorer"
-description: "Inspect Protein → Peptide → PSM → MS/MS evidence with mzIdentML and MGF files, PTM-aware fragment matching and annotated spectra."
+title: "PTM uploads"
+description: "Use paired mzIdentML and MGF files to inspect your own spectra, or upload a CSV or Excel table for an overview."
 ---
-
-## Purpose
-
-**PSM Explorer** is the current spectrum-level evidence browser in ProtVis. It follows the chain:
-
-**Protein → Peptide → PSM → MS/MS spectrum**
-
-Use it when a protein-level abundance result is not enough and you need to inspect the spectrum evidence supporting a peptide or post-translational modification.
 
 ## Required files
 
-The standalone explorer accepts a matching pair of:
+Open **PTM → Upload files**. This tab provides the spectrum browser previously labeled **PSM Explorer**. Use a matching pair from the same run.
 
-- **mzIdentML** (`.mzid` or `.mzid.gz`);
-- **MGF** containing the corresponding spectra.
+| Input | File | Purpose |
+|---|---|---|
+| mzIdentML | `.mzid` or `.mzid.gz` | Peptide identifications, protein assignments, modification positions and masses |
+| MGF | `.mgf` | Experimental MS/MS peaks and spectrum identifiers |
 
-The spectrum identifiers between the two files must be compatible. Files from different runs or exports will not map correctly even when both are individually valid.
+A protein abundance matrix alone cannot provide fragment peaks. For a table summary, use [PTM data overview](#ptm-data-overview).
 
-## Built-in Vac14 benchmark
+## Inspect an uploaded spectrum {#workflow}
 
-ProtVis includes a published phosphopeptide benchmark based on **PXD001057**:
+1. Choose **PTM type**. This sets a starting mass tolerance. Select **Other** when appropriate. ProtVis reads the actual peptide modifications from mzIdentML.
+2. Upload both files. Under **Fragmentation**, choose **CID / HCD (b, y)** or **ETD (c, z)** according to the acquisition method. Check the run metadata rather than inferring fragmentation from the modification type.
+3. Click **LOAD PSMs** and check how many matches were loaded. Search **Peptide / PSM** by peptide or spectrum and select a match.
+4. Set **Fragment tolerance (Da)** for your instrument and review the ion colors. Click **VISUALIZE** to apply a changed tolerance.
+5. Inspect the [six result views and downloads](PTM.qmd#results). Compare the precursor charge, modified sequence and spectrum identifier with the original search output.
 
-- protein: `AT2G01690.1 (Vac14)`;
-- peptide: `AT[pS]GVPFSQYK`;
-- phosphosite: Ser3;
-- precursor charge: 2+.
+Changing the input files, fragmentation mode or PTM type clears the previous upload result. Click **LOAD PSMs** again. You can switch to [Example](PTM.qmd) to compare the display without replacing your uploaded selection.
 
-The example can download/cache its public PRIDE mzIdentML and MGF files and is useful for verifying the local spectrum stack.
+## PTM data overview {#ptm-data-overview}
 
-## Workflow
+Expand **PTM data overview (CSV or Excel)** below the spectrum workspace. Upload a `.csv` or `.xlsx` table, choose the modification label and click **VISUALIZE PTM**. Use **DOWNLOAD** to save the plot.
 
-1. Load the built-in benchmark or upload matching mzIdentML + MGF files.
-2. Parse the PSM table.
-3. Search/filter to a peptide, protein or PSM of interest.
-4. Select the PSM row.
-5. Rebuild the spectrum view for the current selection.
-6. Inspect the annotated spectrum, theoretical fragment coverage and PSM metadata.
-7. Export the spectrum/table used for interpretation.
+The overview counts observed values in numeric columns. If no columns are numeric, it counts non-empty values by column. Use it to check completeness. It cannot localize a modification or substitute for spectrum matching.
 
-ProtVis uses `PSMatch`, `Spectra` and `MsBackendMgf` for this evidence workflow.
+## Troubleshooting
 
-## PTM-aware annotation
+- **No spectrum match.** Check that the mzIdentML and MGF files use compatible spectrum identifiers and came from the same run.
+- **Few matched ions.** Verify the sequence, charge, modification assignments, fragmentation mode and mass tolerance against the acquisition and search settings.
+- **Missing packages.** Install the spectrum dependencies in the R library used by ProtVis, then restart R.
 
-For modified peptides, the explorer calculates theoretical b/y fragments with modification masses included and matches observed peaks within the configured tolerance. The Vac14 benchmark also includes neutral-loss candidates relevant to phosphopeptide fragmentation.
-
-A convincing annotated spectrum supports identification confidence, but it does not establish quantitative significance across biological replicates.
-
-## What to verify
-
-Before using a spectrum in a manuscript, check the modified sequence/site position, precursor charge and m/z, spectrum/run identifier, matched b/y series, mass tolerance, and whether the modification is truly localized.
-
-::: {.callout-warning}
-Do not interpret a PTM site as uniquely localized when the underlying search result does not provide site-localization evidence. Keep original PSM metadata with the exported spectrum.
-:::
-
-## Relationship to PTM analysis
-
-**PTM analysis** summarizes modification-centric results at the analysis level. **PSM Explorer** is the evidence-inspection layer for individual peptide-spectrum matches. Use the two together when a key PTM conclusion needs spectrum-level support.
+```r
+if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
+BiocManager::install(c("PSMatch", "Spectra", "MsBackendMgf", "BiocParallel"))
+```

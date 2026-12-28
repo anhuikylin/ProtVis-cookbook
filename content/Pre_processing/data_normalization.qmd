@@ -1,11 +1,13 @@
 ---
 title: "Data normalization"
-description: "Choose sample median centering or the archived positive-shift preset and interpret before/after reports."
+description: "Run normalization, compare sample distributions and distinguish the study preset from other methods."
 ---
 
 ## Verified interface and input
 
-This chapter describes the `dev` code checked on 11 October 2026. The current selector contains **Median centering**, **Median centering + positive-value shift**, and **Median subtraction**. Earlier documentation listed Quantile, VSN, Cyclic Loess, RLR and Compare all methods; those controls are not present in the checked module and should not be treated as available GUI features.
+For the bundled B73/Y12 study, click **Run Normalization** in the main panel. ProtVis subtracts each sample median, shifts each protein by 5 plus the absolute minimum of its centered values, then restores missing positions from the corrected matrix to 1. This last rule depends on the original missingness mask.
+
+For manual settings, enable **Show additional analysis tools**. The detailed controls run one method at a time. Compare the original and processed distributions within that run.
 
 Load the Step5/active quantitative matrix. Establish its scale first: subtracting medians on raw and logarithmic intensities has different interpretations. For a typical intensity workflow, use an appropriate logarithmic transform before imputation and normalization.
 
@@ -14,8 +16,9 @@ Load the Step5/active quantitative matrix. Establish its scale first: subtractin
 | GUI choice | Implementation | When to use |
 |---|---|---|
 | Median centering | Source-aware Auto: MaxQuant selects the archived positive-shift preset; other sources select median centering | Source-specific reproduction after checking the resolved method |
-| Median subtraction | `y_ij = x_ij - median_i(x_ij)` for each sample j | Explicit median centering on an established scale |
-| Median centering + positive-value shift | Sample median subtraction followed by the historical row shift | Reproducing the archived MaxQuant workflow |
+| Median | `y_ij = x_ij - median_i(x_ij)` for each sample j | Explicit centering on an established scale |
+| Median centering + positive-value shift | Sample median subtraction followed by a positive shift and special handling of zeros | Use only when this specific transformation is intended |
+| Quantile, VSN, Cyclic Loess, RLR and proteiNorm options | Method-specific scale and dependency requirements | Check **Input data scale** before running |
 
 ### Median subtraction
 
@@ -23,7 +26,7 @@ Each sample column has its median subtracted, ignoring NA. For columns `[1,2,3]`
 
 This can address overall sample offsets when the distributional assumption is reasonable. It may remove a real global biological shift if most proteins change together; use acquisition information, controls and experimental expectations to assess that assumption. Similar boxplots after centering are partly guaranteed by the calculation and are not independent validation.
 
-### Archived positive-value shift
+### Positive shift in the detailed workspace
 
 The preset requires a fully finite, imputed matrix. First compute sample-centered values `c_ij`. For each protein row i:
 
@@ -35,23 +38,23 @@ For a centered protein profile `[-2,0,3]`, the offset is 7 and the output is `[5
 
 ## GUI steps
 
-1. Click **Load data** and confirm sample mapping and upstream processing.
-2. Select **Median subtraction** for an explicit centering operation, or choose the source-aware/archived preset when reproducing that workflow.
-3. Click the run-normalization button.
-4. Review original/normalized tables and distributions; download diagnostic PDFs when needed.
-5. Open **Processing report** to inspect dimensions, finite/missing counts, median, minimum, maximum and changes by sample.
+1. Click **Load data** and confirm the sample mapping and **Input data scale**.
+2. Inspect the matrix and sample distributions in **Original data**. Select a **Normalization method**.
+3. Click **Run selected normalization** and check the resolved method in the status message.
+4. Open **Selected method**. Compare the normalized matrix and distributions against **Original data**.
+5. Use **Download original PDF** and **Download normalized PDF** to retain both views.
 6. Confirm the resolved method, save the project and check which matrix each downstream module consumes.
 
-## Interpreting the report
+## Interpreting the distributions
 
 Median subtraction generally changes observed values without filling missing ones. Sample medians should be approximately zero where a finite median can be calculated. The positive-shift preset changes the scale again, so final medians need not be zero. Missingness should remain stable for ordinary centering; newly non-finite values warrant inspection of entirely missing columns or input problems.
 
-The report counts finite values, including zero/negative values. It is deliberately different from raw positive-detection counts in Within-group Processing. State the method and input scale when describing the resulting range.
+For a numerical check, compare finite counts and medians on the input and output matrices. Preserve the original detection mask for later interpretation.
 
 ## Output and differential analysis
 
-The completed matrix/report is saved in `ProtVis_dataset`; report history is appended. The compatibility snapshot is `Step6_data_normalization.rda`.
+The detailed workspace saves the normalized matrix in the project. The compatibility snapshot is `Step6_data_normalization.rda`.
 
-The cookbook's Recommended DEP workflow uses observed Step4 data rather than automatically substituting Step6. Check the running DEP module and saved provenance. Step4 is pre-imputation-module data, but may contain earlier filling if the Within-group Processing method performed it. Preserve the original matrix for presence/absence evidence and analyses requiring strictly observed measurements.
+The cookbook's Recommended DEP workflow uses observed Step4 data rather than automatically substituting Step6. Check the running DEP module and saved provenance. Step4 is pre-imputation-module data, but may contain earlier filling if the Noise correction method performed it. Preserve the original matrix for presence/absence evidence and analyses requiring strictly observed measurements.
 
 [Normalization module](https://github.com/anhuikylin/ProtVis/blob/dev/R/data_normalization.R) · [Archived preset implementation](https://github.com/anhuikylin/ProtVis/blob/dev/R/maxquant_preprocessing_defaults.R).

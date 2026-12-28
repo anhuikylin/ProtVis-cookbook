@@ -5,6 +5,8 @@ description: "Choose the source-specific route that creates or restores the vali
 
 ## Try a built-in example {#try}
 
+For the manuscript workflow, use [New project → Built-in example](../Project_init/Project_init.qmd#load-the-manuscript-example). The steps below cover the separate **Data input** examples.
+
 1. Open **Project init → Data input**. Choose a **Data source** and **Built-in examples**.
 2. Select a **Data level**, then an **Example file** from the available combinations. Check the provenance and use **Download example** to inspect the source file.
 3. Click **Load demo data**. Compare the preview with the file and download the **Import report**.
@@ -39,7 +41,9 @@ If starting from vendor RAW and using Sage, convert to mzML first via the platfo
 
 ## MaxQuant
 
-Selecting MaxQuant exposes **Pre-processing → MaxQuant Output Preparation**. MaxQuant-specific unreliable-evidence handling belongs in this step rather than being applied to every source.
+For a MaxQuant export with its original flags, open **Pre-processing → MaxQuant Output Preparation → Load data**. Review **Only identified by site**, **Potential contaminant** and **Reverse**. Choose the flags to remove, click **Remove** and review **Report** before [Noise correction](../Pre_processing/correct_noise.qmd).
+
+If the original flags are unavailable, a numeric matrix alone cannot recover them. Import the original MaxQuant table if you need flag filtering. The bundled `Maxquant_Export.xlsx` study already applies its filter settings when loaded.
 
 At import, MaxQuant missing sentinels such as `0` and `-8` are converted to missing values so they are not treated as biological abundance.
 

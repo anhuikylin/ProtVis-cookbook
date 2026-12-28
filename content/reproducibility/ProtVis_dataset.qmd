@@ -85,7 +85,7 @@ Use [Project Dashboard](Project_Dashboard.qmd) to inspect the run registry, work
 
 ## Assay registry
 
-Search workflows can retain PSM- and peptide-level assays separately from the active protein matrix. This allows Sage/FragPipe evidence and PSM Explorer workflows to coexist with protein-level quantitation without forcing every evidence type into `expression_data`.
+Search workflows can retain PSM- and peptide-level assays separately from the active protein matrix. This allows Sage/FragPipe evidence and [PTM spectrum inspection](../PTM/PSM_Explorer.qmd) to coexist with protein-level quantitation without forcing every evidence type into `expression_data`.
 
 ## Provenance
 

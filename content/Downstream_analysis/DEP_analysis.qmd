@@ -3,9 +3,9 @@ title: "DEP analysis"
 description: "Run Recommended DEP on observed pre-imputation data, preserve presence/absence evidence, reproduce archived results, or compare advanced proteomics engines."
 ---
 
-## Recommended DEP is the default
+## Choose the DEP workflow
 
-ProtVis 0.9.16 changed the default differential-protein workflow to reduce dependence on imputed values and historical matrix shifts.
+The main **Dataset default** control runs the archived five limma contrasts for the bundled study. For other datasets it defaults to Welch unless a contrast table selects limma. To follow the observed-data analysis below, open **Show additional analysis tools → DEP workflow** and select **Recommended DEP**.
 
 Current Recommended DEP defaults are:
 
@@ -55,7 +55,7 @@ In **Downstream analysis → DEP analysis**, enable **Show additional analysis t
 | B73_Shoot_VE-V2 | Y12_Shoot_VE-V2 |
 | B73_Shoot_V4-V8 | Y12_Shoot_V4-V8 |
 
-Older group names containing dots/underscores or Leaf are matched without renaming the loaded metadata. Legacy short labels (Root_V2, Leaf_VE, Leaf_V4) are only treated as the pooled study stages when all 30 original reporter identifiers and group assignments agree with the manuscript design. If the five pairs cannot be matched, inspect **Sample Info** rather than inventing group assignments. For a different experiment, upload or paste your own comparison table and use **APPLY PASTE** for pasted values.
+If an older project has lost its group labels, ProtVis checks the 30 sample IDs, MaxQuant identifiers and reporter channels against the study design. A complete, unambiguous mapping can restore the study groups for DEP. Look for **Five B73 vs Y12 comparisons loaded** and verify the five rows in **Group Comparison**. If verification fails, ProtVis keeps the existing comparisons. Check **Sample Info** before continuing. For a different experiment, upload or paste your own comparison table and use **APPLY PASTE** for pasted values.
 
 ### Integrated differential analysis
 
