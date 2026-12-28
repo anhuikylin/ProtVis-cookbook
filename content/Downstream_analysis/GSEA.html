@@ -706,7 +706,11 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#choose-the-input-first" id="toc-choose-the-input-first" class="nav-link active" data-scroll-target="#choose-the-input-first">Choose the input first</a></li>
   <li><a href="#standard-gsea" id="toc-standard-gsea" class="nav-link" data-scroll-target="#standard-gsea">Standard GSEA</a></li>
   <li><a href="#built-in-gsea-workflow" id="toc-built-in-gsea-workflow" class="nav-link" data-scroll-target="#built-in-gsea-workflow">Built-in GSEA workflow</a></li>
-  <li><a href="#six-manuscript-combinations-and-custom-pathways" id="toc-six-manuscript-combinations-and-custom-pathways" class="nav-link" data-scroll-target="#six-manuscript-combinations-and-custom-pathways">Six manuscript combinations and custom pathways</a></li>
+  <li><a href="#six-manuscript-combinations-and-custom-pathways" id="toc-six-manuscript-combinations-and-custom-pathways" class="nav-link" data-scroll-target="#six-manuscript-combinations-and-custom-pathways">Six manuscript combinations and custom pathways</a>
+  <ul class="collapse">
+  <li><a href="#check-the-enrichment-direction" id="toc-check-the-enrichment-direction" class="nav-link" data-scroll-target="#check-the-enrichment-direction">Check the enrichment direction</a></li>
+  <li><a href="#why-a-recalculated-score-can-change-sign" id="toc-why-a-recalculated-score-can-change-sign" class="nav-link" data-scroll-target="#why-a-recalculated-score-can-change-sign">Why a recalculated score can change sign</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/edit/main/content/Downstream_analysis/GSEA.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/blob/main/content/Downstream_analysis/GSEA.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/anhuikylin/ProtVis-cookbook/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -740,7 +744,7 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="choose-the-input-first" class="level2">
 <h2 class="anchored" data-anchor-id="choose-the-input-first">Choose the input first</h2>
-<p>Open <strong>Downstream analysis → GSEA analysis</strong> for the first two workflows.</p>
+<p>Open <strong>Downstream analysis → GSEA analysis</strong>. Enable <strong>Show additional analysis tools</strong> to access <strong>Analysis mode</strong>.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -756,14 +760,19 @@ ul.task-list li input[type="checkbox"] {
 <td>DESeq2 followed by clusterProfiler</td>
 </tr>
 <tr class="even">
-<td>Bundled Root_VE example or a stored DEP comparison</td>
-<td>Built-in GSEA workflow</td>
-<td>Bundled or recalculated ranking with fgseaMultilevel</td>
+<td>B73/Y12 Shoot study</td>
+<td>Built-in GSEA workflow → Study reproduction (B73/Y12)</td>
+<td>B73 − Y12 log₂ fold change, 50,000 permutations</td>
 </tr>
 <tr class="odd">
+<td>Stored DEP comparison</td>
+<td>Built-in GSEA workflow → Recalculate from loaded DEP</td>
+<td>KEGG-annotated proteins ranked by the selected metric, tested with fgseaMultilevel</td>
+</tr>
+<tr class="even">
 <td>Corrected reporters, KEGG workbook and study GMT</td>
 <td><a href="../../content/reproducibility/publication.html">Publication reproduction in R</a></td>
-<td>Two shoot rankings by log₂ fold change; historical all-draw, observed-tail nominal P values</td>
+<td>Two shoot rankings by log₂ fold change with historical all-draw, observed-tail nominal P values</td>
 </tr>
 </tbody>
 </table>
@@ -781,53 +790,100 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="built-in-gsea-workflow" class="level2">
 <h2 class="anchored" data-anchor-id="built-in-gsea-workflow">Built-in GSEA workflow</h2>
-<p>Choose <strong>Built-in GSEA workflow</strong> under <strong>Analysis mode</strong> inside the additional analysis tools. <strong>Pathway</strong> is now searchable and supports multiple selections, including KEGG pathways and modules.</p>
-<ul>
-<li>For the Root_VE example, choose <strong>Built-in study and Root_VE data</strong>. The archive applies only to Root_VE map00940; other combinations require DEP results.</li>
-<li>For your own comparisons, click <strong>LOAD PREVIOUS DEP RESULTS</strong>, select the comparisons and a <strong>Focus comparison</strong>, then choose <strong>Recalculate from loaded DEP result</strong>. This also makes Root_VE use your results.</li>
-</ul>
-<p>Use <strong>All tested proteins (GSEA default)</strong> to retain the ranking. Choose the moderated t statistic, log₂ fold change or signed −log₁₀(P-value) under <strong>Ranking metric</strong>. Record the metric, comparison direction, inclusion rule and pathway membership with the result.</p>
-<p>A positive enrichment score places hits toward the top of the descending ranking. Check the group order before naming the enriched genotype. For comparisons across runs, check the ranked universe and the test method as well as the pathway name.</p>
+<p>Choose <strong>Built-in GSEA workflow</strong> under <strong>Analysis mode</strong>. Use <strong>Pathway</strong> to search for one or more KEGG pathways or modules. <strong>GSEA method</strong> determines which proteins enter the ranking and how ProtVis scores them.</p>
 </section>
 <section id="six-manuscript-combinations-and-custom-pathways" class="level2">
 <h2 class="anchored" data-anchor-id="six-manuscript-combinations-and-custom-pathways">Six manuscript combinations and custom pathways</h2>
 <ol type="1">
-<li>Run the five paired B73/Y12 DEP contrasts in the integrated <strong>Dataset default</strong> study workflow, and open <strong>GSEA analysis → Show additional analysis tools</strong>.</li>
-<li>Click <strong>LOAD PREVIOUS DEP RESULTS</strong>. Choose <strong>Select 6 study results</strong> to select the two shoot stages and three study pathways together:</li>
+<li>Follow the <a href="../../content/reproducibility/publication.html">B73/Y12 workflow</a> through normalization and DEP analysis. Keep <strong>Dataset default</strong> for the five paired comparisons.</li>
+<li>Click <strong>LOAD PREVIOUS DEP RESULTS</strong>. Check that <strong>GSEA method</strong> shows <strong>Study reproduction (B73/Y12)</strong>. ProtVis selects this method when it recognizes the study and its Shoot comparisons.</li>
+<li>Click <strong>Select 6 study results</strong>, then <strong>Run Analysis</strong>. The shortcut selects three pathways across two Shoot stages. For one pathway, keep both Shoot comparisons and select just that pathway.</li>
+<li>Use <strong>View result</strong> to choose a pathway. When both study stages are available, the plot shows VE–V2 on the left and V4–V8 on the right. The upper track shows the ranking metric. Black ticks mark pathway members and the green line shows the running enrichment score (ES).</li>
 </ol>
+<section id="check-the-enrichment-direction" class="level3">
+<h3 class="anchored" data-anchor-id="check-the-enrichment-direction">Check the enrichment direction</h3>
+<p>ProtVis ranks proteins from highest to lowest B73 − Y12 log₂ fold change. <strong>Positive ES</strong> indicates enrichment toward B73 and <strong>negative ES</strong> toward Y12. The two rankings contain 11,045 and 11,035 proteins, respectively.</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>KEGG entry</th>
-<th>Shoot VE–V2</th>
-<th>Shoot V4–V8</th>
+<th>Pathway</th>
+<th>Shoot stage</th>
+<th style="text-align: right;">Hits</th>
+<th style="text-align: right;">ES</th>
+<th style="text-align: right;">NES</th>
+<th style="text-align: right;">Nominal P</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>map00940 — Phenylpropanoid biosynthesis</td>
-<td>✓</td>
-<td>✓</td>
+<td>Phenylpropanoid biosynthesis (map00940)</td>
+<td>VE–V2</td>
+<td style="text-align: right;">196</td>
+<td style="text-align: right;">+0.302</td>
+<td style="text-align: right;">+0.83</td>
+<td style="text-align: right;">0.843</td>
 </tr>
 <tr class="even">
-<td>M00039 — Monolignol biosynthesis</td>
-<td>✓</td>
-<td>✓</td>
+<td>Phenylpropanoid biosynthesis (map00940)</td>
+<td>V4–V8</td>
+<td style="text-align: right;">196</td>
+<td style="text-align: right;">+0.304</td>
+<td style="text-align: right;">+0.84</td>
+<td style="text-align: right;">0.817</td>
 </tr>
 <tr class="odd">
-<td>M00137 — Flavanone biosynthesis</td>
-<td>✓</td>
-<td>✓</td>
+<td>Monolignol biosynthesis (M00039)</td>
+<td>VE–V2</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">−0.452</td>
+<td style="text-align: right;">−1.31</td>
+<td style="text-align: right;">0.0062</td>
+</tr>
+<tr class="even">
+<td>Monolignol biosynthesis (M00039)</td>
+<td>V4–V8</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">−0.431</td>
+<td style="text-align: right;">−1.27</td>
+<td style="text-align: right;">0.0103</td>
+</tr>
+<tr class="odd">
+<td>Flavanone biosynthesis (M00137)</td>
+<td>VE–V2</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">−0.479</td>
+<td style="text-align: right;">−1.19</td>
+<td style="text-align: right;">0.049</td>
+</tr>
+<tr class="even">
+<td>Flavanone biosynthesis (M00137)</td>
+<td>V4–V8</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">−0.505</td>
+<td style="text-align: right;">−1.27</td>
+<td style="text-align: right;">0.033</td>
 </tr>
 </tbody>
 </table>
-<ol start="3" type="1">
-<li>Run GSEA. Use <strong>View result</strong> to select an individual comparison/pathway curve. Export <strong>Download Results CSV</strong> and <strong>Download Curve PDF</strong> (multi-page for multiple curves).</li>
-<li>For a custom analysis, select other comparisons and one or more pathway IDs. Use <strong>Recalculate from loaded DEP result</strong> and set ranking metric, protein inclusion and thresholds explicitly.</li>
-</ol>
-<p>The historical shoot route is used only for the matching archived DEP fits. It uses 50,000 permutations and the observed-tail P denominator of all draws; this can overstate significance when the direction was not prespecified. Other pair/pathway combinations use the loaded ranking. Record the source and method in the exported results; do not treat the shortcut as independent validation of new data.</p>
+<p>The positive scores for map00940 are not significant. The study uses historical nominal P values with the tail chosen from the observed ES and all permutations in the denominator. This can overstate significance. Use these values for reproduction only.</p>
+<p><strong>Download Results CSV</strong> saves the results. For all six study combinations, <strong>Download Curve PDF</strong> includes the summary (Figure 5D), paired monolignol and flavanone plots (Figures 5E–F), and the phenylpropanoid plots (Figure S3).</p>
+</section>
+<section id="why-a-recalculated-score-can-change-sign" class="level3">
+<h3 class="anchored" data-anchor-id="why-a-recalculated-score-can-change-sign">Why a recalculated score can change sign</h3>
+<p>For your own data, choose <strong>Recalculate from loaded DEP</strong>. Select the comparisons, <strong>Focus comparison</strong> and pathways. Choose a moderated t statistic, log₂ fold change or signed −log₁₀(P-value). <strong>All tested proteins (GSEA default)</strong> still restricts the ranking to proteins with KEGG annotations. Record the comparison order, ranking metric and filters.</p>
+<p>For example, if M00039 at Shoot V4–V8 gives a positive ES, check the method and the number of ranked proteins. A moderated t ranking on a smaller background can change the direction. To reproduce Figure 5E, select <strong>Study reproduction (B73/Y12)</strong> and click <strong>Run Analysis</strong> again. Changing methods clears the previous plot.</p>
+<p>The bundled <strong>Root_VE</strong> example uses a separate moderated t ranking for map00940. Choose <strong>Recalculate from loaded DEP</strong> to use your own Root_VE data.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
