@@ -51,9 +51,10 @@ The CV panel summarizes protein-level variation across the current normalized da
 ### Figure 4D from precursor MS1 intensities
 
 1. Load the [bundled reporter study](../Project_init/Project_init.qmd#load-the-manuscript-example). Open **Data summary → Overview** and enable **Show additional analysis tools**. Click **LOAD DATA** if needed.
-2. Expand **Cumulative protein abundance**. Keep **Data source → Automatic**. For this study, Automatic reads the six precursor MS1 channels from ProtVisDatabase 0.1.7. There is no separate Figure 4D option in this selector.
+2. Expand **Cumulative protein abundance**. Keep **Data source → Automatic**. For this study, Automatic reads the six precursor MS1 channels from ProtVisDatabase 0.1.7. For restored projects without the original example flag, ProtVis checks the sample design and protein IDs before using the study data.
 3. Click **Run Cumulative Abundance**. The panel starts without a plot. Run it again after changing the dataset, source or curve mode.
-4. Check for three orange solid B73 curves and three blue dashed Y12 curves. Ranking positive intensities independently yields 9,498, 9,859 and 9,872 protein groups for B73 and 6,644, 9,613 and 9,321 for Y12.
+4. Confirm that the plot header reads **Figure 4D · 6 precursor MS1 channels**. If it says **Active expression matrix**, reload the study example and check the source before interpreting the curve.
+5. Check for three orange solid B73 curves and three blue dashed Y12 curves. Ranking positive intensities independently yields 9,498, 9,859 and 9,872 protein groups for B73 and 6,644, 9,613 and 9,321 for Y12.
 
 The six MS1 channels represent six runs. The 30 reporter samples and the Step6 normalized matrix measure different quantities.
 

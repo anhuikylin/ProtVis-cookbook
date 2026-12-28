@@ -35,7 +35,7 @@ The current workflow has two principal entry routes. **Raw LC-MS data + FASTA** 
 
 1. Open [Project Dashboard](content/reproducibility/Project_Dashboard.qmd). Check sample IDs, group assignments and missing values before [preprocessing](content/Pre_processing/Pre_processing.qmd).
 2. Use [Data summary → Overview](content/Downstream_analysis/Overview.qmd) to examine sample agreement and variation. Use [Protein abundance](content/Downstream_analysis/Overview.qmd#protein-counts-and-cumulative-abundance) for identification counts and matrix-based curves, or **Overview → Cumulative protein abundance → Automatic → Run Cumulative Abundance** for Figure 4D in the bundled study.
-3. Define a contrast in [DEP analysis](content/Downstream_analysis/DEP_analysis.qmd). For a selected protein list use [enrichment analysis](content/Downstream_analysis/Enrichment_analysis.qmd). For a ranked comparison see [GSEA](content/Downstream_analysis/GSEA.qmd).
+3. Define a contrast in [DEP analysis](content/Downstream_analysis/DEP_analysis.qmd). For a selected protein list use [enrichment analysis](content/Downstream_analysis/Enrichment_analysis.qmd). For ranked proteins, see [GSEA](content/Downstream_analysis/GSEA.qmd) or [check the six B73/Y12 enrichment scores](content/Downstream_analysis/GSEA.qmd#check-the-enrichment-direction).
 4. In **Toolkits → Results & candidates**, select a run and source table. Save candidate IDs, open the first ID in Protein Workbench or send a numeric selection to [Multi-omics](content/Multi_omics_data/Multi_omics_data.qmd).
 
 ::: {.callout-important}

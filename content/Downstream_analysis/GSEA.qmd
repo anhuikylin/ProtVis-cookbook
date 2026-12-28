@@ -5,13 +5,14 @@ description: "Choose count-based GSEA, multiple KEGG pathways and comparisons, o
 
 ## Choose the input first
 
-Open **Downstream analysis → GSEA analysis** for the first two workflows.
+Open **Downstream analysis → GSEA analysis**. Enable **Show additional analysis tools** to access **Analysis mode**.
 
 | Starting point | Route | Ranking and inference |
 |---|---|---|
 | Count matrix and group labels | Standard GSEA | DESeq2 followed by clusterProfiler |
-| Bundled Root_VE example or a stored DEP comparison | Built-in GSEA workflow | Bundled or recalculated ranking with fgseaMultilevel |
-| Corrected reporters, KEGG workbook and study GMT | [Publication reproduction in R](../reproducibility/publication.qmd) | Two shoot rankings by log₂ fold change; historical all-draw, observed-tail nominal P values |
+| B73/Y12 Shoot study | Built-in GSEA workflow → Study reproduction (B73/Y12) | B73 − Y12 log₂ fold change, 50,000 permutations |
+| Stored DEP comparison | Built-in GSEA workflow → Recalculate from loaded DEP | KEGG-annotated proteins ranked by the selected metric, tested with fgseaMultilevel |
+| Corrected reporters, KEGG workbook and study GMT | [Publication reproduction in R](../reproducibility/publication.qmd) | Two shoot rankings by log₂ fold change with historical all-draw, observed-tail nominal P values |
 
 ## Standard GSEA
 
@@ -27,27 +28,36 @@ Because the standard ranking step uses count-model logic, do not supply already 
 
 ## Built-in GSEA workflow
 
-Choose **Built-in GSEA workflow** under **Analysis mode** inside the additional analysis tools. **Pathway** is now searchable and supports multiple selections, including KEGG pathways and modules.
-
-- For the Root_VE example, choose **Built-in study and Root_VE data**. The archive applies only to Root_VE map00940; other combinations require DEP results.
-- For your own comparisons, click **LOAD PREVIOUS DEP RESULTS**, select the comparisons and a **Focus comparison**, then choose **Recalculate from loaded DEP result**. This also makes Root_VE use your results.
-
-Use **All tested proteins (GSEA default)** to retain the ranking. Choose the moderated t statistic, log₂ fold change or signed −log₁₀(P-value) under **Ranking metric**. Record the metric, comparison direction, inclusion rule and pathway membership with the result.
-
-A positive enrichment score places hits toward the top of the descending ranking. Check the group order before naming the enriched genotype. For comparisons across runs, check the ranked universe and the test method as well as the pathway name.
+Choose **Built-in GSEA workflow** under **Analysis mode**. Use **Pathway** to search for one or more KEGG pathways or modules. **GSEA method** determines which proteins enter the ranking and how ProtVis scores them.
 
 ## Six manuscript combinations and custom pathways
 
-1. Run the five paired B73/Y12 DEP contrasts in the integrated **Dataset default** study workflow, and open **GSEA analysis → Show additional analysis tools**.
-2. Click **LOAD PREVIOUS DEP RESULTS**. Choose **Select 6 study results** to select the two shoot stages and three study pathways together:
+1. Follow the [B73/Y12 workflow](../reproducibility/publication.qmd) through normalization and DEP analysis. Keep **Dataset default** for the five paired comparisons.
+2. Click **LOAD PREVIOUS DEP RESULTS**. Check that **GSEA method** shows **Study reproduction (B73/Y12)**. ProtVis selects this method when it recognizes the study and its Shoot comparisons.
+3. Click **Select 6 study results**, then **Run Analysis**. The shortcut selects three pathways across two Shoot stages. For one pathway, keep both Shoot comparisons and select just that pathway.
+4. Use **View result** to choose a pathway. When both study stages are available, the plot shows VE–V2 on the left and V4–V8 on the right. The upper track shows the ranking metric. Black ticks mark pathway members and the green line shows the running enrichment score (ES).
 
-| KEGG entry | Shoot VE–V2 | Shoot V4–V8 |
-|---|---|---|
-| map00940 — Phenylpropanoid biosynthesis | ✓ | ✓ |
-| M00039 — Monolignol biosynthesis | ✓ | ✓ |
-| M00137 — Flavanone biosynthesis | ✓ | ✓ |
+### Check the enrichment direction
 
-3. Run GSEA. Use **View result** to select an individual comparison/pathway curve. Export **Download Results CSV** and **Download Curve PDF** (multi-page for multiple curves).
-4. For a custom analysis, select other comparisons and one or more pathway IDs. Use **Recalculate from loaded DEP result** and set ranking metric, protein inclusion and thresholds explicitly.
+ProtVis ranks proteins from highest to lowest B73 − Y12 log₂ fold change. **Positive ES** indicates enrichment toward B73 and **negative ES** toward Y12. The two rankings contain 11,045 and 11,035 proteins, respectively.
 
-The historical shoot route is used only for the matching archived DEP fits. It uses 50,000 permutations and the observed-tail P denominator of all draws; this can overstate significance when the direction was not prespecified. Other pair/pathway combinations use the loaded ranking. Record the source and method in the exported results; do not treat the shortcut as independent validation of new data.
+| Pathway | Shoot stage | Hits | ES | NES | Nominal P |
+|---|---|---:|---:|---:|---:|
+| Phenylpropanoid biosynthesis (map00940) | VE–V2 | 196 | +0.302 | +0.83 | 0.843 |
+| Phenylpropanoid biosynthesis (map00940) | V4–V8 | 196 | +0.304 | +0.84 | 0.817 |
+| Monolignol biosynthesis (M00039) | VE–V2 | 65 | −0.452 | −1.31 | 0.0062 |
+| Monolignol biosynthesis (M00039) | V4–V8 | 65 | −0.431 | −1.27 | 0.0103 |
+| Flavanone biosynthesis (M00137) | VE–V2 | 26 | −0.479 | −1.19 | 0.049 |
+| Flavanone biosynthesis (M00137) | V4–V8 | 26 | −0.505 | −1.27 | 0.033 |
+
+The positive scores for map00940 are not significant. The study uses historical nominal P values with the tail chosen from the observed ES and all permutations in the denominator. This can overstate significance. Use these values for reproduction only.
+
+**Download Results CSV** saves the results. For all six study combinations, **Download Curve PDF** includes the summary (Figure 5D), paired monolignol and flavanone plots (Figures 5E–F), and the phenylpropanoid plots (Figure S3).
+
+### Why a recalculated score can change sign
+
+For your own data, choose **Recalculate from loaded DEP**. Select the comparisons, **Focus comparison** and pathways. Choose a moderated t statistic, log₂ fold change or signed −log₁₀(P-value). **All tested proteins (GSEA default)** still restricts the ranking to proteins with KEGG annotations. Record the comparison order, ranking metric and filters.
+
+For example, if M00039 at Shoot V4–V8 gives a positive ES, check the method and the number of ranked proteins. A moderated t ranking on a smaller background can change the direction. To reproduce Figure 5E, select **Study reproduction (B73/Y12)** and click **Run Analysis** again. Changing methods clears the previous plot.
+
+The bundled **Root_VE** example uses a separate moderated t ranking for map00940. Choose **Recalculate from loaded DEP** to use your own Root_VE data.
