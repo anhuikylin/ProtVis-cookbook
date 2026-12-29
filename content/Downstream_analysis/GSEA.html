@@ -802,7 +802,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="six-manuscript-combinations-and-custom-pathways">Six manuscript combinations and custom pathways</h2>
 <ol type="1">
 <li>Follow the <a href="../../content/reproducibility/publication.html">B73/Y12 workflow</a> through normalization and DEP analysis. Keep <strong>Dataset default</strong> for the five paired comparisons.</li>
-<li>Click <strong>LOAD PREVIOUS DEP RESULTS</strong>. Check that <strong>GSEA method</strong> shows <strong>Study reproduction (B73/Y12)</strong>. ProtVis selects this method when it recognizes the study and its Shoot comparisons.</li>
+<li>Click <strong>LOAD PREVIOUS DEP RESULTS</strong>. Check that <strong>GSEA method</strong> shows <strong>Study reproduction (B73/Y12)</strong>. ProtVis selects this method only when the current B73/Y12 study values are verified; otherwise it selects recalculation from loaded DEP.</li>
 <li>Click <strong>Select 6 study results</strong>, then <strong>Run Analysis</strong>. The shortcut selects three pathways across two Shoot stages. For one pathway, keep both Shoot comparisons and select just that pathway.</li>
 <li>Use <strong>View result</strong> to choose a pathway. When both study stages are available, the plot shows VE–V2 on the left and V4–V8 on the right. The upper track shows the ranking metric. Black ticks mark pathway members and the green line shows the running enrichment score (ES).</li>
 </ol>
@@ -885,7 +885,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="why-a-recalculated-score-can-change-sign" class="level3">
 <h3 class="anchored" data-anchor-id="why-a-recalculated-score-can-change-sign">Why a recalculated score can change sign</h3>
 <p>For your own data, choose <strong>Recalculate from loaded DEP</strong>. Select the comparisons, <strong>Focus comparison</strong> and pathways. Choose a moderated t statistic, log₂ fold change or signed −log₁₀(P-value). <strong>All tested proteins (GSEA default)</strong> still restricts the ranking to proteins with KEGG annotations. Record the comparison order, ranking metric and filters.</p>
-<p>For example, if M00039 at Shoot V4–V8 gives a positive ES, check the method and the number of ranked proteins. A moderated t ranking on a smaller background can change the direction. To reproduce Figure 5E, select <strong>Study reproduction (B73/Y12)</strong> and click <strong>Run Analysis</strong> again. Changing methods clears the previous plot.</p>
+<p>For example, if M00039 at Shoot V4–V8 gives a positive ES, check the method and the number of ranked proteins. A moderated t ranking on a smaller background can change the direction. To reproduce Figure 5E, select <strong>Study reproduction (B73/Y12)</strong> and click <strong>Run Analysis</strong> again. Changing methods clears the previous plot. Changing the project, active matrix or DEP run also invalidates the loaded comparisons and cached GSEA output. Load the current DEP results again before running. Clearing the comparison list stops analysis until at least one comparison is selected.</p>
 <p>The bundled <strong>Root_VE</strong> example uses a separate moderated t ranking for map00940. Choose <strong>Recalculate from loaded DEP</strong> to use your own Root_VE data.</p>
 
 

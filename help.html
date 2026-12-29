@@ -848,7 +848,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="plots-and-interpretation">Plots and interpretation</h2>
 <section id="why-is-the-cumulative-abundance-plot-blank-or-nearly-straight" class="level3">
 <h3 class="anchored" data-anchor-id="why-is-the-cumulative-abundance-plot-blank-or-nearly-straight">Why is the cumulative abundance plot blank or nearly straight?</h3>
-<p>In <strong>Data summary → Overview</strong>, expand <strong>Cumulative protein abundance</strong> and click <strong>Run Cumulative Abundance</strong>. Run it again after changing the source. For the study, choose <strong>Automatic</strong> and check for <strong>Figure 4D · 6 precursor MS1 channels</strong> above the plot. A normalized expression matrix cannot reproduce the original MS1 abundance shares. <a href="./content/Downstream_analysis/Overview.html#protein-counts-and-cumulative-abundance">Check Figure 4D</a>.</p>
+<p>In <strong>Data summary → Overview</strong>, expand <strong>Cumulative protein abundance</strong> and click <strong>Run Cumulative Abundance</strong>. Run it again after changing the source. For the study, choose <strong>Automatic</strong> and check for <strong>Figure 4D · 12,300 protein rows · 6 precursor MS1 channels</strong> above the plot. Automatic checks study quantitative values as well as protein and sample identifiers. For user data select <strong>Active expression matrix</strong> and confirm its recorded or declared intensity scale. A normalized expression matrix cannot reproduce the original MS1 abundance shares. <a href="./content/Downstream_analysis/Overview.html#protein-counts-and-cumulative-abundance">Check Figure 4D</a>.</p>
 </section>
 <section id="where-is-the-volcano-plot" class="level3">
 <h3 class="anchored" data-anchor-id="where-is-the-volcano-plot">Where is the volcano plot?</h3>
@@ -856,14 +856,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="why-does-my-gsea-result-point-to-the-other-group" class="level3">
 <h3 class="anchored" data-anchor-id="why-does-my-gsea-result-point-to-the-other-group">Why does my GSEA result point to the other group?</h3>
-<p>Check <strong>GSEA method</strong> and the comparison order. For the <a href="./content/reproducibility/publication.html">B73/Y12 study</a>, choose <strong>Study reproduction (B73/Y12)</strong>, click <strong>Select 6 study results</strong>, then <strong>Run Analysis</strong>. Positive ES favors B73 and negative ES favors Y12. The sign alone does not establish statistical significance.</p>
+<p>Check <strong>GSEA method</strong> and the comparison order. For the <a href="./content/reproducibility/publication.html">B73/Y12 study</a>, choose <strong>Study reproduction (B73/Y12)</strong>, click <strong>Select 6 study results</strong>, then <strong>Run Analysis</strong>. Positive ES favors B73 and negative ES favors Y12. The sign alone does not establish statistical significance. After switching projects or rerunning DEP, reload the current DEP comparisons and select at least one before running GSEA.</p>
 <p><strong>Recalculate from loaded DEP</strong> can use a different ranking metric and a smaller set of proteins. <a href="./content/Downstream_analysis/GSEA.html#check-the-enrichment-direction">Compare all six study scores</a>.</p>
 </section>
 </section>
 <section id="report-a-problem" class="level2">
 <h2 class="anchored" data-anchor-id="report-a-problem">Report a problem</h2>
 <p><a href="https://github.com/anhuikylin/ProtVis/issues/new">Report a ProtVis software issue</a> or <a href="https://github.com/anhuikylin/ProtVis-cookbook/issues/new">suggest a Cookbook correction</a>.</p>
-<p>Include the page name, steps to reproduce the problem, expected result and exact error message. For software issues, mention whether the built-in example reproduces the problem. Run these commands in R to check your environment.</p>
+<p>Include the page name, steps to reproduce the problem, expected result and exact error message. For software issues, mention the installation route (Cookbook installer, historical installer, or development branch) and whether the issue occurs in a newly loaded built-in example or only after restoring a project. Run these commands in R to check your environment.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>R.version.string</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">Sys.info</span>()[[<span class="st">"sysname"</span>]]</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">packageVersion</span>(<span class="st">"ProtVis"</span>)</span>
