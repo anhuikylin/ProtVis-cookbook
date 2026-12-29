@@ -9,7 +9,7 @@ ProtVis currently provides two complementary export mechanisms.
 
 ### Release data GUI
 
-The **Release data** page scans the current working directory for `.rda` stage files. Select one or more files, choose **xlsx** or **csv**, and click **Export**. ProtVis creates a folder per selected stage and exports data-frame-like objects; when a legacy/ProtVis project object is recognized it exports the expression matrix and aligned metadata.
+The **Release data** page scans the current working directory for `.rda` stage files. Select one or more files, choose **xlsx** or **csv**, and click **Export**. ProtVis creates a folder per selected stage and exports data-frame-like objects; for current native ProtVis datasets as well as legacy project objects it exports the expression matrix (including protein IDs) and aligned metadata.
 
 This is convenient for quickly obtaining human-readable stage tables.
 

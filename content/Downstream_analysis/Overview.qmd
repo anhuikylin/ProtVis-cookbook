@@ -51,14 +51,14 @@ The CV panel summarizes protein-level variation across the current normalized da
 ### Figure 4D from precursor MS1 intensities
 
 1. Load the [bundled reporter study](../Project_init/Project_init.qmd#load-the-manuscript-example). Open **Data summary → Overview** and enable **Show additional analysis tools**. Click **LOAD DATA** if needed.
-2. Expand **Cumulative protein abundance**. Keep **Data source → Automatic**. For this study, Automatic reads the six precursor MS1 channels from ProtVisDatabase 0.1.7. For restored projects without the original example flag, ProtVis checks the sample design and protein IDs before using the study data.
-3. Click **Run Cumulative Abundance**. The panel starts without a plot. Run it again after changing the dataset, source or curve mode.
-4. Confirm that the plot header reads **Figure 4D · 6 precursor MS1 channels**. If it says **Active expression matrix**, reload the study example and check the source before interpreting the curve.
+2. Expand **Cumulative protein abundance**. Keep **Data source → Automatic**. For this study, Automatic reads the six precursor MS1 channels from ProtVisDatabase 0.1.7. ProtVis verifies the sample/channel mapping, protein IDs and quantitative values against the archived study stages, including restored projects. Matching names or the original example flag alone are insufficient.
+3. Click **Run Cumulative Abundance**. The panel starts without a plot. Run it again after changing the dataset, source, scale or curve mode.
+4. Confirm that the plot header reads **Figure 4D · 12,300 protein rows · 6 precursor MS1 channels**. If it says **Active expression matrix**, reload the study example and check the source before interpreting the curve.
 5. Check for three orange solid B73 curves and three blue dashed Y12 curves. Ranking positive intensities independently yields 9,498, 9,859 and 9,872 protein groups for B73 and 6,644, 9,613 and 9,321 for Y12.
 
 The six MS1 channels represent six runs. The 30 reporter samples and the Step6 normalized matrix measure different quantities.
 
-Use **Active expression matrix** for general datasets (accession mean or sample modes). If the paper intensity file is missing or changed, update ProtVisDatabase; the paper route does not silently substitute a normalized matrix. The separate **Figure 4D reference · PDF coordinates** option in Protein abundance is a legacy audit tool, not the current source-data reproduction.
+Use **Active expression matrix** for general datasets (accession mean or sample modes). It uses the current expression matrix, not an earlier Noise correction matrix. In **Active matrix scale**, retain **From recorded scale** or declare a verified linear or plain log2 scale for an unknown imported matrix. Normalized/standardized matrices and log2 values with unknown additive offsets cannot recover original abundance. The result header records the source, scale and number of protein rows and channels. If the paper intensity file is missing or changed, update ProtVisDatabase; the paper route does not silently substitute a normalized matrix. The separate **Figure 4D reference · PDF coordinates** option in Protein abundance is a legacy audit tool, not the current source-data reproduction.
 
 For Figure 4I, select the built-in UMAP and its direct **Download PDF** rather than relying on the bulk Analysis.pdf, whose renderer may differ. Use the correlation module's direct export for Fig. 4J and record the correlation matrix and sample order.
 

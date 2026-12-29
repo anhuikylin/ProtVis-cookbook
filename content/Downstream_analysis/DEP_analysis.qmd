@@ -87,7 +87,7 @@ DEP Summary can export both:
 
 Open **DEP result** and select a comparison. The table and plot appear side by side on wide screens and stack on narrow screens. **Bar chart** shows the counts of upregulated, non-significant and downregulated proteins by default. Select **Volcano plot** to inspect individual proteins. Each comparison remembers its own selection.
 
-Expand **Plot settings** to adjust colors and PDF dimensions. **Download PDF** exports the selected chart. Review the heatmap and the separate detection evidence below, then check **DEP summary** across comparisons. Save the significance thresholds and statistical method with your results.
+Expand **Plot settings** to adjust colors and PDF dimensions. **Download PDF** exports the selected chart. Invalid or missing P values are omitted from the volcano; only a valid numerical zero is given a finite plotting floor. The underlying statistics are unchanged. Heatmap preview and PDF use the same data and renderer, with clustering disabled on singleton dimensions. Review the heatmap and the separate detection evidence below, then check **DEP summary** across comparisons. Save the significance thresholds and statistical method with your results.
 
 ## Additional statistical engines
 
