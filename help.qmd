@@ -1,0 +1,63 @@
+---
+title: "Help"
+description: "Find a starting point, troubleshoot a ProtVis project or report a problem."
+---
+
+## Where should I start?
+
+| What you want to do | Open in ProtVis | Guide |
+|---|---|---|
+| Install or update ProtVis | Run `ProtVis::run_ProtVis()` in R after installation | [Installation](content/installation.qmd) |
+| Try the maize example | **Project init → New project** | [Load the example](content/Project_init/Project_init.qmd#load-the-manuscript-example) |
+| Import your own quantification table | **Project init → Data input** | [Data import](content/data_import/data_import.qmd) |
+| Continue a saved project | **Project init → Save and restore** | [Restore a checkpoint](content/reproducibility/checkpoints.qmd#resume-from-the-gui) |
+| Download results together | **Toolkits → Release data** | [Export results](content/Release_data.qmd) |
+
+## Project setup and recovery
+
+### The folder picker does not open
+
+Enter a writable folder under **Working directory path (optional)** and click **Set path**. Check the path displayed next to **Working directory**. If ProtVis runs on a server, use a folder accessible to that server.
+
+### The sample preview is empty
+
+For the B73/Y12 example, select **MaxQuant — Maxquant_Export.xlsx** and click **Load selected built-in example**. The confirmation should show **30 samples** and **12,300 matrix rows**. Check the **Sample Info** and **Expression Matrix** tabs.
+
+For your own files, check that each `sample_id` is unique and that every sample maps to a measurement column. See [sample information](content/Project_init/Project_init.qmd#sample-information).
+
+### Load data does not show my latest results
+
+Check the active project and the last completed stage in the [project dashboard](content/reproducibility/Project_Dashboard.qmd). If you changed an earlier step, rerun the affected stages in order, then click **Load data** on the destination page.
+
+The [pre-processing sequence](content/Pre_processing/Pre_processing.qmd) is **Noise correction → Data Transformation → Data Imputation → Data Normalization**.
+
+## Plots and interpretation
+
+### Why is the cumulative abundance plot blank or nearly straight?
+
+In **Data summary → Overview**, expand **Cumulative protein abundance** and click **Run Cumulative Abundance**. Run it again after changing the source. For the study, choose **Automatic** and check for **Figure 4D · 6 precursor MS1 channels** above the plot. A normalized expression matrix cannot reproduce the original MS1 abundance shares. [Check Figure 4D](content/Downstream_analysis/Overview.qmd#protein-counts-and-cumulative-abundance).
+
+### Where is the volcano plot?
+
+In **DEP result**, select a comparison and switch **Bar chart** to **Volcano plot**. **Download PDF** saves the selected plot. [Review DEP results](content/Downstream_analysis/DEP_analysis.qmd).
+
+### Why does my GSEA result point to the other group?
+
+Check **GSEA method** and the comparison order. For the [B73/Y12 study](content/reproducibility/publication.qmd), choose **Study reproduction (B73/Y12)**, click **Select 6 study results**, then **Run Analysis**. Positive ES favors B73 and negative ES favors Y12. The sign alone does not establish statistical significance.
+
+**Recalculate from loaded DEP** can use a different ranking metric and a smaller set of proteins. [Compare all six study scores](content/Downstream_analysis/GSEA.qmd#check-the-enrichment-direction).
+
+## Report a problem
+
+[Report a ProtVis software issue](https://github.com/anhuikylin/ProtVis/issues/new) or [suggest a Cookbook correction](https://github.com/anhuikylin/ProtVis-cookbook/issues/new).
+
+Include the page name, steps to reproduce the problem, expected result and exact error message. For software issues, mention whether the built-in example reproduces the problem. Run these commands in R to check your environment.
+
+```r
+R.version.string
+Sys.info()[["sysname"]]
+packageVersion("ProtVis")
+packageVersion("ProtVisDatabase")
+```
+
+Remove private file paths, sample identifiers and unpublished data before posting screenshots or logs.

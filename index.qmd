@@ -8,7 +8,7 @@ description: "Follow the ProtVis workflow from raw mass spectra to protein abund
 
 ProtVis is an R/Shiny app for analyzing and visualizing proteomics data. Its end-to-end workflow helps researchers answer biological questions by linking raw mass spectra to changes in protein abundance and enriched pathways.
 
-[Install ProtVis](content/installation.qmd) · [Try a built-in example](content/data_import/data_import.qmd#try) · [Reproduce the study](content/reproducibility/publication.qmd)
+[Install ProtVis](content/installation.qmd) · [Try a built-in example](content/data_import/data_import.qmd#try) · [Reproduce the study](content/reproducibility/publication.qmd) · [Help](help.qmd)
 :::
 
 This guide covers **ProtVis v0.9.16** and **ProtVisDatabase 0.1.7**. See [Installation](content/installation.qmd) for setup instructions.

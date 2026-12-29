@@ -147,6 +147,8 @@ website:
             text: Transcriptome Analysis
           - href: content/Release_data.qmd
             text: Release data
+      - href: help.qmd
+        text: Help
 
 format:
   html:
